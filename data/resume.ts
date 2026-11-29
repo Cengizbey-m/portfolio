@@ -166,7 +166,7 @@ const fullstack: ResumeVariant = {
       "Protect releases with Jest, jest-axe and CI before each Vercel deploy, and own production support.",
     ]),
     puffy([
-      "Launched the bakery's first site (Next.js, live hours, 12 unit tests) and fixed five problems an audit found, from a Google block to a form losing every email and an exposed personal phone number.",
+      "Launched the bakery's first site (Next.js, live open/closed status on Toronto time) and fixed five problems an audit found, from a Google block to a form losing every email and an exposed personal phone number.",
     ]),
   ],
   projects: [
