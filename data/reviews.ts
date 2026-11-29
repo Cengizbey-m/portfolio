@@ -21,7 +21,7 @@ export type Review = {
 export const reviews: Review[] = [
   {
     author: "Bekir Ozel",
-    role: "TheTripMan & Trvoo, client",
+    role: "Owner, TheTripMan & Trvoo",
     recommended: true,
     hoursOnRecord: 0,
     body: "Mr. Cengiz has consistently demonstrated a high level of technical expertise, professionalism, reliability, and commitment. His contributions have been valuable to the continued operation and growth of our platform.",

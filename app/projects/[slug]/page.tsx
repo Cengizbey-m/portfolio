@@ -27,7 +27,7 @@ export async function generateMetadata({
   };
 }
 
-/** "TheTripMan (Client • Booking and Payments Platform)" -> name + kind. */
+/** "Feather (Capstone • AI Market Insights Platform)" -> name + kind. */
 function splitTitle(title: string) {
   const i = title.indexOf(" (");
   if (i === -1) return { name: title, kind: "" };

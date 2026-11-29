@@ -35,10 +35,10 @@ const PER_PROJECT: Record<string, ProjectAch[]> = {
     { id: "lp-personas", title: "13 Easter Eggs", body: "Six critic personas, thirteen hidden easter eggs. Repeat-play tested.", icon: Award, unlocked: true },
   ],
   thetripman: [
-    { id: "tm-shipped", title: "Goes Live", body: "Deployed for a paying client. Real customers book and pay on it.", icon: Rocket, unlocked: true },
+    { id: "tm-shipped", title: "Goes Live", body: "Deployed to production. Real customers book and pay on it.", icon: Rocket, unlocked: true },
     { id: "tm-stripe", title: "Money Moves", body: "Stripe wired end to end. A booking confirms only after the webhook says payment settled.", icon: CheckCircle2, unlocked: true },
     { id: "tm-admin", title: "Made Myself Optional", body: "An admin dashboard so the owner runs daily operations without calling me.", icon: Code2, unlocked: true },
-    { id: "tm-secret", title: "Quiet Room", body: "Production code stays private out of respect for the client.", icon: Lock, unlocked: false },
+    { id: "tm-secret", title: "Quiet Room", body: "Production code stays private out of respect for the business.", icon: Lock, unlocked: false },
   ],
   "capstone-ai-finance": [
     { id: "ca-first", title: "First Place", body: "Judged #1 out of 50+ projects at Sheridan's 2026 capstone showcase. Graded 97/100.", icon: Award, unlocked: true },
@@ -54,7 +54,7 @@ const PER_PROJECT: Record<string, ProjectAch[]> = {
     { id: "fm-auth", title: "Locked Down", body: "JWT auth with role-based access, so admin and member views diverge safely.", icon: Shield, unlocked: false },
   ],
   puffy: [
-    { id: "pf-client", title: "Second Real Client", body: "Designed and shipped a website for a real local patisserie.", icon: Rocket, unlocked: true },
+    { id: "pf-client", title: "Ready Before Opening Day", body: "Designed and shipped the website for a real Toronto patisserie before its doors opened.", icon: Rocket, unlocked: true },
     { id: "pf-mobile", title: "Mobile-First", body: "Designed at phone width first, because that is where local customers actually look.", icon: Eye, unlocked: true },
     { id: "pf-local", title: "Found on Google", body: "A QR-code menu and Google Business listing are in progress to bring walk-ins online.", icon: Network, unlocked: false },
   ],

@@ -9,7 +9,7 @@ export const bio = [
 
 /** Short version for tight spaces (store page, meta descriptions, resume summary). */
 export const bioShort =
-  "Full-stack developer in the GTA. Sheridan SDNE graduate whose capstone ranked #1 of 50+ at the 2026 showcase. I ship production web apps: a live booking and payments platform for a client with a 1.7M-follower audience, and Bloom, a cloud-synced planner. Canadian permanent resident.";
+  "Full-stack developer in the GTA. Sheridan SDNE graduate whose capstone ranked #1 of 50+ at the 2026 showcase. I ship production web apps: a live booking and payments platform for a brand with a 1.7M-follower audience, and Bloom, a cloud-synced planner. Canadian permanent resident.";
 
 export const education = {
   school: "Sheridan College",
@@ -67,9 +67,9 @@ export const credentials = [
   },
   {
     id: "clients",
-    stat: "2 paying",
-    title: "Clients shipped for",
-    body: "A transportation business with a 1.7M-follower audience, and a local patisserie.",
+    stat: "2 businesses",
+    title: "Running on code I maintain",
+    body: "A transportation brand with a 1.7M-follower audience, and a Toronto patisserie.",
     icon: "Briefcase",
   },
   {

@@ -19,10 +19,10 @@ const langs = [
 ];
 
 const builds = [
-  { name: "TheTripMan", note: "Booking + payments for a 1.7M-follower client. Live, solo, revenue-share." },
+  { name: "TheTripMan", note: "Booking + payments for a 1.7M-follower brand. Live, built solo, still maintained." },
   { name: "Le Pathétique", note: "Solo multimodal-AI hackathon build at BearHacks 2026." },
   { name: "Feather (Capstone)", note: "A year-long build, ranked #1 of 50+ at the capstone showcase. Graded 97/100." },
-  { name: "Puffy", note: "A second real client: a website for a local patisserie." },
+  { name: "Puffy", note: "A website for a Toronto patisserie, live at puuffy.ca." },
 ];
 
 export function ReplayShow() {
@@ -36,13 +36,13 @@ export function ReplayShow() {
 
       <Section
         eyebrow="The headline"
-        title="Six builds shipped, two of them for real clients."
+        title="Six builds shipped, two of them running real businesses."
         sub="Not coursework screenshots. Live, deployed software people actually use."
       >
         <div className="grid gap-3 md:grid-cols-3">
           <Stat big to={6} suffix="" label="Projects shipped" />
-          <Stat big to={2} suffix="" label="Real clients" />
-          <Stat big to={94} suffix=" / 100" label="Capstone score" />
+          <Stat big to={2} suffix="" label="Real businesses" />
+          <Stat big to={97} suffix=" / 100" label="Capstone score" />
         </div>
       </Section>
 

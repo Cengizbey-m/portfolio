@@ -27,7 +27,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "TheTripMan (Client • Booking and Payments Platform)",
+    title: "TheTripMan (Booking and Payments Platform)",
     slug: "thetripman",
     tags: ["Web", "Networking"],
     highlight: "Live · taking real payments",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
       "Built the Stripe integration end to end, including webhook handling so a reservation is only confirmed once payment actually settles.",
       "Shipped an authenticated admin dashboard that turned scattered messages into one reservation list the owner can run the business from.",
       "Automated confirmation email and calendar invites, removing the manual follow-up that used to happen for every single booking.",
-      "Running in production on a revenue-share agreement, which means the code has to keep working whether or not I am watching it.",
+      "Running in production with real payments, which means the code has to keep working whether or not I am watching it.",
     ],
     coverImage: "/images/tripman/tm-1.webp",
     gallery: [
@@ -210,10 +210,10 @@ export const projects: Project[] = [
       "A Vercel deployment exists but is still being cleaned up after the hackathon, so the DevPost entry is the source of truth.",
   },
   {
-    title: "Puffy (Client • Patisserie Website)",
+    title: "Puffy (Patisserie Website)",
     slug: "puffy",
     tags: ["Web"],
-    highlight: "Second paying client · still on it",
+    highlight: "Live at puuffy.ca · still on it",
     short:
       "The site for a boutique patisserie on Spadina in Toronto. I built it before the shop opened and still maintain it now that it has. Mobile-first, because nearly everyone finds a dessert shop on a phone.",
     problem:
@@ -242,8 +242,9 @@ export const projects: Project[] = [
       // The brand is "Puffy"; the domain the owner bought is puuffy.ca. Both
       // spellings are correct, for different things.
       liveDemo: "https://www.puuffy.ca",
-      github: "https://github.com/Cengizbey-m/Puffy",
     },
+    confidentialityNote:
+      "The repository is private, so the live site is the source of truth.",
   },
   {
     title: "Formally (Prototype • Fitness and Habit Platform)",

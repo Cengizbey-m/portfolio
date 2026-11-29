@@ -76,7 +76,7 @@ export type ResumeVariant = {
  * ------------------------------------------------------------------ */
 
 const tripman = (bullets: string[]): ResumeRole => ({
-  title: "Contract Full-Stack Developer",
+  title: "Full-Stack Developer",
   org: "TheTripMan",
   location: "Remote, Ontario",
   period: "Aug 2025 - Present",
@@ -88,7 +88,7 @@ const tripman = (bullets: string[]): ResumeRole => ({
 });
 
 const puffy = (bullets: string[]): ResumeRole => ({
-  title: "Freelance Web Developer",
+  title: "Web Developer",
   // The registered name is "Puuffy Bakery & Ice Cream" (sign, cups, Google Maps,
   // Uber Eats and Instagram all spell it that way, and so does puuffy.ca since
   // the 4 Oct 2026 relaunch). The old "Puffy" spelling was mistaken for an
@@ -147,7 +147,7 @@ const fullstack: ResumeVariant = {
   // No school name here: Education already says it, and a summary line spent
   // repeating it is a line not spent on results.
   summary:
-    "Full-stack developer with over a year of production experience. As the only engineer on a booking and payments platform for a brand with a 1.7M-follower audience, I replaced manual bookings with Next.js, PostgreSQL and Stripe (11 to 13 bookings in a peak month). Capstone ranked #1 of 50+.",
+    "Full-stack developer with over a year of production experience. As the only engineer on a booking and payments platform for a brand with a 1.7M-follower audience, I replaced manual bookings with Next.js, PostgreSQL and Stripe. Capstone ranked #1 of 50+.",
   skills: [
     { label: "Languages", items: "TypeScript, JavaScript, Python, SQL, C#, Java, Swift, HTML/CSS" },
     { label: "Frontend", items: "React, Next.js, Angular, Vite, Tailwind CSS, Zustand, TanStack Query, React Hook Form, Zod, PWA" },
@@ -157,7 +157,7 @@ const fullstack: ResumeVariant = {
   ],
   experience: [
     tripman([
-      "Replaced manual phone and direct message bookings for a brand with a 1.7M-follower audience with a Next.js, TypeScript and PostgreSQL platform built solo, now handling 11 to 13 bookings in a peak month.",
+      "Replaced manual phone and direct message bookings for a brand with a 1.7M-follower audience with a Next.js, TypeScript and PostgreSQL platform built solo.",
       "Ended unpaid reservations: a booking is confirmed only after Stripe's signed webhook reports the payment as settled.",
       // No hyphenated compound here on purpose: when one breaks across a line,
       // the PDF text layer extracts it welded together ("directmessage"), which
@@ -225,7 +225,7 @@ const qa: ResumeVariant = {
   ],
   experience: [
     tripman([
-      "Own release quality end to end on a live payments platform handling 11 to 13 bookings in a peak month, with no QA team and no second pair of eyes on any change.",
+      "Own release quality end to end on a live payments platform, with no QA team and no second pair of eyes on any change.",
       "Wrote jest-axe accessibility tests and wired them into CI so a regression fails the build rather than reaching a customer.",
       "Verified the Stripe payment path against real webhook delivery, so a reservation is confirmed only once payment settles rather than when the browser claims it did.",
       "Ship and validate every change against live production traffic, where a defect is a failed customer booking rather than a ticket in a backlog.",
@@ -289,7 +289,7 @@ const solutions: ResumeVariant = {
   ],
   experience: [
     tripman([
-      "Took a non-technical client from a manual phone and message process to a live platform, now handling 11 to 13 bookings in a peak month under an active revenue-share contract.",
+      "Took a non-technical owner from bookings by phone and Instagram message to a live platform where customers book and pay online.",
       "Integrated Stripe Checkout with webhook confirmation, Google Calendar sync, and transactional email, so one booking flows through several third-party services with no manual follow-up.",
       "Built an authenticated admin dashboard so the owner runs the business directly, ending their daily dependency on a developer, and act as their single technical contact for deployment, incident response, and ongoing changes against live traffic.",
     ]),

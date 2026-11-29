@@ -5,7 +5,7 @@ export const profile = {
   role: "Full-Stack Developer",
   headline: "Full-stack developer with a networking background",
   tagline:
-    "I build and ship production web apps end to end. Live client platforms taking real payments, a product with real users, and the networking and security background to understand what runs underneath.",
+    "I build and ship production web apps end to end. Live platforms taking real payments, a product with real users, and the networking and security background to understand what runs underneath.",
   location: "Greater Toronto Area, Canada",
   country: "Canada",
 

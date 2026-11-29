@@ -31,7 +31,7 @@ const features = [
   {
     icon: Award,
     title: "Already runs in production",
-    body: "A client platform taking live Stripe payments and a launched product with real users. Not demos.",
+    body: "A live platform taking Stripe payments and a launched product with real users. Not demos.",
   },
   {
     icon: Globe2,
@@ -97,7 +97,7 @@ export function StoreHero() {
       <p className="text-sm text-muted-foreground md:text-base">
         Full-stack developer in the Greater Toronto Area. Sheridan College graduate whose capstone
         was ranked first out of more than fifty projects. I build and maintain a live booking and
-        payments platform for a client with a 1.7M-follower audience. Canadian permanent resident,
+        payments platform for a brand with a 1.7M-follower audience. Canadian permanent resident,
         available for full-time work now.
       </p>
 
@@ -221,7 +221,7 @@ export function StoreHero() {
         <h2 className="text-lg font-semibold text-foreground">About this product</h2>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">
           A full-stack developer who has already shipped software people pay for. I built and still
-          run a booking and payments platform for a real client, launched a product with cloud sync
+          run a booking and payments platform for a real business, launched a product with cloud sync
           and offline support, and led the evaluation work on a capstone that was judged first out
           of more than fifty. I work well on a team, I take code review seriously, and I would
           rather ask an obvious question than guess quietly.

@@ -27,7 +27,7 @@ export function ProfileComments() {
           {reviews.length}
         </span>
         <span className="ml-auto text-[11px] italic text-muted-foreground">
-          The verified one is a real client quote. The rest are written in good fun.
+          The verified one is real, quoted word for word. The rest are written in good fun.
         </span>
       </div>
 
@@ -47,7 +47,7 @@ export function ProfileComments() {
                 {r.verified ? (
                   <span
                     className="inline-flex translate-y-[2px] items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-300 ring-1 ring-emerald-400/25"
-                    title="A real quote from a real client, reproducible on request"
+                    title="A real quote, word for word, reproducible on request"
                   >
                     <BadgeCheck className="h-3 w-3" /> Verified
                   </span>
