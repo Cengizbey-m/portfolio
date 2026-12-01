@@ -372,16 +372,6 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   transform: translateY(-1px);
 }
 
-/* Skill meter (5 segments) */
-.skill-meter { display: flex; gap: 3px; }
-.skill-seg {
-  height: 6px;
-  width: 14px;
-  border-radius: 2px;
-  background: hsl(0 0% 100% / 0.1);
-}
-.skill-seg--on { background: hsl(var(--steam-link)); box-shadow: 0 0 6px hsl(var(--steam-link) / 0.5); }
-
 /* Hover lift used on game / project tiles (kept name for compatibility) */
 .game-card {
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;

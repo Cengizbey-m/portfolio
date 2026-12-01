@@ -1,63 +1,44 @@
-# TheTripMan
+**Live:** [thetripman.com](https://www.thetripman.com) · **The same company's rider app:** [trvoo.com](https://www.trvoo.com)
 
-**The platform I built:** [thetripman.com](https://www.thetripman.com)
-**The same company's rider app:** [trvoo.com](https://www.trvoo.com)
+## By the numbers
 
-## Summary
+| What | Count |
+| --- | --- |
+| Automated tests (Jest, React Testing Library, jest-axe) | 362, in 33 test files |
+| API routes | 40 |
+| Database models (Prisma) | 13 |
+| TypeScript | about 28,700 lines |
 
-A booking and payments platform I built solo for a transportation business with a
-1.7M-follower audience. It is live, it takes real customer payments, and I still maintain
-it.
+Counted from the repository in November 2026. The code is private, so these numbers are what I can show in its place.
 
-## The problem
+## How a booking gets paid for
 
-The business had reach but no way to convert it. Bookings arrived as Instagram DMs and
-phone calls, payment happened in person or not at all, and nothing was recorded anywhere
-searchable. Every reservation cost the owner a conversation, and no-shows cost real money
-because nothing was collected up front.
+Every ride is paid for up front. That makes the payment path the place where a bug costs someone real money: a customer charged for a ride that never got confirmed, or a ride confirmed that nobody paid for. This is the path as it runs today.
 
-They needed customers to book and pay without a human in the loop, and they needed one
-place to see what was actually scheduled.
+1. **The customer picks a time.** The site has two scheduling modes: an embedded Cal.com scheduler, and a custom calendar built on FullCalendar that checks Google Calendar for busy times. The business switches between them depending on the season.
+2. **The slot is held.** Creating a booking holds the slot for 15 minutes while the customer pays. Every ride also keeps a configurable buffer around it, so two rides cannot be booked back to back.
+3. **The customer pays.** The server creates a Stripe PaymentIntent tagged with the booking's ID. That endpoint refuses expired holds and is rate limited per IP.
+4. **The booking is confirmed.** Only Stripe's own record of a succeeded payment can confirm a booking, and three paths can deliver it: the signed webhook, a check the server runs when the customer lands back on the site, and a "Sync payments with Stripe" button in the admin dashboard. The return check asks Stripe directly and trusts nothing the browser sends.
+5. **The emails go out.** The receipt, the booking confirmation and the owner's alert are sent independently, so a failed receipt does not stop the owner from hearing about the ride. With the custom calendar, the Google Calendar event is created only once the payment has cleared.
 
-## What I built
+There are three confirmation paths because a webhook can be missed, after a domain move for example. The paths can also race each other, so confirming is an atomic compare-and-set on the booking row. Only a booking that is not already paid or refunded can be claimed, and only the call that wins the claim sends the emails. The customer gets one confirmation, whichever path got there first.
 
-**A self-serve booking flow.** Browse services, pick a time, enter details, pay, receive a
-confirmation. No message thread required.
+### When things arrive out of order
 
-**Stripe, wired properly.** Payment is the part that has to be correct. A reservation is
-only confirmed once Stripe's webhook says the payment settled, not when the browser thinks
-it succeeded. That distinction is what stops the database from holding bookings that were
-never actually paid for.
+- Stripe does not promise event order. A declined first card can report its failure after the retry has already succeeded, so the failure handler only touches bookings that are still unpaid.
+- If a hold expires, someone else books and pays for that slot, and then the first customer pays anyway, the late booking is refunded and cancelled instead of confirming two rides for the same time.
+- A payment that cannot be matched to its booking is refunded automatically.
+- Every refund carries an idempotency key built from the PaymentIntent ID, so a redelivered event cannot refund the same payment twice.
+- The webhook rejects anything without a valid Stripe signature. An event for a booking that no longer exists is acknowledged rather than failed, because a failed response makes Stripe retry it for days.
 
-**An admin dashboard.** Authenticated, and built so the owner can manage every reservation
-without contacting me. The goal was to make myself unnecessary for daily operations, which
-is what a business owner actually wants.
+## The merch store
 
-**Automated confirmations.** Transactional email through Resend, with calendar invites for
-both sides. This removed the manual follow-up that previously happened for every booking.
+In fall 2026 I redesigned the site, moved it onto thetripman.com, and added a merch store on Stripe Checkout. It follows the same rule as bookings. When a checkout completes, the order moves from pending to paid and its stock is decremented in one database transaction, and only if the order was still pending. A redelivered webhook cannot take stock twice or send a second confirmation email. When a shopper walks away, Stripe expires the session and the pending order is cancelled.
 
-**Two scheduling modes.** An embedded scheduler and a custom calendar, because the business
-runs differently in peak season than off season.
+## Tests
 
-## Tech
+The webhook, the return check and the PaymentIntent endpoint each have their own test file, and so do the conflict rules, store orders, rate limiting and the admin login. The inquiry form and footer tests also run jest-axe, so an accessibility regression in either one fails the suite.
 
-- Next.js 15 (App Router), TypeScript
-- Tailwind + shadcn/ui
-- Stripe for checkout and webhooks
-- PostgreSQL (Neon) with Prisma
-- Cal.com / FullCalendar / Google Calendar sync
-- Resend for transactional email, GA4 for analytics
-- Vercel, with Jest and jest-axe accessibility tests behind Husky hooks
+## What running it taught me
 
-## Why it matters
-
-This is not coursework. It is a production system for a real business, with real money moving
-through it, and consequences when something breaks. I own it from the schema to the deploy
-button, which means I have had to think about things coursework never asks: what happens
-when a webhook arrives twice, how to change a live schema without downtime, and how to ship
-a fix on a Saturday because bookings do not pause for weekends.
-
-## Notes
-
-The production repository is private for business reasons. Screenshots avoid
-customer and booking data.
+Much of what is on this page was added after launch, in fall 2026, once the site had real traffic. Running it is how I learned that Stripe retries events and does not keep them in order, that a webhook can stop arriving without anything visibly failing, and that the owner needs to fix a stuck booking without waiting for me. The code handles each of those now, so none of them depends on someone watching the logs.

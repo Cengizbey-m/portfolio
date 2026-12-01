@@ -3,7 +3,7 @@ import { StoreHero } from "@/components/store/StoreHero";
 export const metadata = {
   title: "Store · Hire Cengiz",
   description:
-    "Cengiz on sale. -100% cost to ask. Steam-style hire-me page with features, system requirements, screenshots, and add-to-cart.",
+    "Full-stack developer in the GTA who built and runs a live booking and payments platform. Capstone ranked #1 of 50+. Canadian permanent resident, available for full-time work.",
 };
 
 export default function StorePage() {

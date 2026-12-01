@@ -25,35 +25,49 @@ export type Project = {
   confidentialityNote?: string;
 };
 
+/*
+ * Evidence rule, same as the resume: every number and claim below is backed
+ * by the repository, the live site, or the transcript. TheTripMan's numbers
+ * were measured from the repo (33 test files, 362 passing tests, 40 API
+ * routes, 13 Prisma models, about 28,700 lines of TypeScript in src). If the
+ * code changes, measure again before changing a number here.
+ *
+ * Feather: no machine-learning claims. The forecasting services are not in a
+ * repository I can show, so only the gateway, security and CI work is
+ * described as mine.
+ */
 export const projects: Project[] = [
   {
     title: "TheTripMan (Booking and Payments Platform)",
     slug: "thetripman",
-    tags: ["Web", "Networking"],
+    tags: ["Web"],
     highlight: "Live · taking real payments",
     short:
-      "A booking and payments platform I built and still run for a transportation business with a 1.7M-follower audience. Customers book and pay online through Stripe, and the owner manages every reservation from an admin dashboard instead of a phone.",
+      "The booking and payments platform behind thetripman.com, for a transportation brand with a 1.7M-follower audience. Customers book and pay through Stripe, and the owner runs every reservation from an admin dashboard instead of a phone. I built it alone and still run it.",
     problem:
-      "The business had a large social following but no way to convert it. Bookings arrived through DMs and phone calls, payment happened in person, and nothing was tracked. They needed customers to browse services, reserve a time, and pay up front without a developer involved day to day.",
+      "The business had reach but no way to turn it into bookings. Requests arrived as Instagram DMs and phone calls, payment happened in person or not at all, and nothing was recorded anywhere searchable. Every reservation cost the owner a conversation, and a no-show cost real money because nothing was collected up front.",
     role:
-      "Sole developer. I own the product: design, frontend, API, database schema, Stripe integration, deployment, and the maintenance that follows. I still ship changes against live traffic.",
+      "Sole developer since August 2025. Design, frontend, API, database schema, Stripe, deployment, and the production support that comes after. I still ship changes against live traffic.",
     stack: [
       "Next.js 15 (App Router)",
       "TypeScript",
       "Tailwind + shadcn/ui",
-      "Stripe (checkout, webhooks)",
+      "Stripe (Checkout, PaymentIntents, signed webhooks)",
       "PostgreSQL (Neon) + Prisma",
       "Cal.com / FullCalendar / Google Calendar sync",
       "Resend (transactional email)",
-      "GA4",
-      "Vercel + CI",
+      "Jest, React Testing Library, jest-axe",
+      "Zod, bcrypt",
+      "Vercel, GA4",
     ],
     impact: [
-      "Replaced a DM-and-phone booking process with a self-serve flow that takes payment at the time of booking, so the business stops chasing no-shows.",
-      "Built the Stripe integration end to end, including webhook handling so a reservation is only confirmed once payment actually settles.",
-      "Shipped an authenticated admin dashboard that turned scattered messages into one reservation list the owner can run the business from.",
-      "Automated confirmation email and calendar invites, removing the manual follow-up that used to happen for every single booking.",
-      "Running in production with real payments, which means the code has to keep working whether or not I am watching it.",
+      "Replaced DM-and-phone bookings with a self-serve flow that takes payment up front, so a no-show no longer costs the business money.",
+      "Wrote 362 automated tests across 33 files, including jest-axe accessibility checks.",
+      "A booking confirms only when Stripe itself says the payment succeeded. The signed webhook, a server-side check when the customer returns from checkout, and an admin sync button share one atomic claim, so a missed webhook cannot leave a paid customer on pending and only one path sends the emails.",
+      "Payments that cannot be applied, such as a second booking for a slot that is already taken, are refunded automatically under an idempotency key, so the business never keeps money for a ride it did not confirm.",
+      "Built the authenticated admin dashboard (bcrypt-hashed login, Zod-validated input) the owner uses to run every reservation without calling me.",
+      "Paid bookings send a Resend confirmation and create Google Calendar events for both sides, with no manual follow-up.",
+      "Redesigned and relaunched the site in fall 2026, added a merch store on Stripe Checkout, and moved it onto thetripman.com.",
     ],
     coverImage: "/images/tripman/tm-1.webp",
     gallery: [
@@ -77,32 +91,33 @@ export const projects: Project[] = [
   {
     title: "Feather (Capstone • AI Market Insights Platform)",
     slug: "capstone-ai-finance",
-    tags: ["AI/ML", "Web"],
+    tags: ["Web", "AI/ML"],
     highlight: "Ranked #1 of 50+ · still building",
     short:
-      "A year-long capstone that became a real market insights platform: a live prediction model and simulation engine, portfolio and sector analysis, SEC risk extraction, and news sentiment. Judged first overall out of more than fifty projects at Sheridan's 2026 showcase, graded 97/100. The team kept going after graduation and is still building on it. I own the API gateway and the security work behind it.",
+      "A market insights platform my team of four built over a full academic year: market and sector views, what-if portfolios, SEC risk extraction and news sentiment. Judged first of more than fifty projects at Sheridan's 2026 showcase and graded 97/100. I own the API gateway and the security work behind it.",
     problem:
-      "Two problems, and the second one turned out to matter more. Prediction tools usually print a confident number and hide the error rate, so we built an evaluation layer that shows the evidence behind every forecast. Then, auditing the running service, I found the API trusted whatever identity the caller claimed in a header, which meant anyone could read or write any account.",
+      "Partway through the year I tested the running service instead of reading its code, and found that the API trusted whatever identity the caller put in a header. Anyone could read or write any account. Fixing it properly meant putting a gateway in front of the backend, and that became the work I owned for the rest of the project.",
     role:
-      "Team of four, two terms, one full academic year, and still running past it. I own the API gateway that now fronts the backend, the authentication and rate limiting inside it, and the security review of the whole system. Earlier in the project I owned the model evaluation layer and the API contract between the Python service and the React client.",
+      "Team of four, two terms, and still going after graduation. I own the API gateway that fronts the backend, the authentication and rate limiting inside it, and the security review of the whole system. I also co-built the worker that feeds the app market data, and owned the API contract between the Python service and the React client.",
     stack: [
-      "React 18 + TypeScript (Vite), TanStack Query, Zustand, Tailwind",
       "Vercel edge functions (API gateway)",
+      "TypeScript",
       "Firebase Auth (Google sign-in, JWKS token verification)",
-      "FastAPI (Python) + SQLAlchemy reference service",
-      "Google Cloud Run (three services)",
       "Supabase / Neon PostgreSQL with Row Level Security",
-      "scikit-learn (SVR, Random Forest baselines)",
+      "Google Cloud Run (three services)",
+      "FastAPI (Python) reference service",
+      "React 18 + TypeScript (Vite), TanStack Query, Zustand",
       "Alpha Vantage market data",
-      "Docker, GitHub Actions CI/CD, Vitest and pytest",
+      "Docker, GitHub Actions, Vitest, pytest",
     ],
     impact: [
       "Judged #1 out of 50+ capstone projects at the 2026 showcase, graded 97/100 in the final term, up from 94/100 at the prototype stage.",
-      "Found and closed an authentication hole in the running service: the API trusted a client-supplied header as proof of identity, so any caller could read or write any account. I verified it against production before writing a line of the fix.",
+      "Found an authentication hole in the running service and built the fix: the API trusted a client-supplied header as proof of identity, so any caller could read or write any account. I proved it against production with curl before writing a line of the fix.",
       "Built the API gateway that now sits in front of the backend. It verifies Firebase ID tokens against Google's published signing keys, discards client-supplied identity, and rewrites user fields inside request bodies so a spoofed body cannot get past a verified header.",
       "Made the gateway an allowlist rather than a proxy: an unrecognised path returns 404 and never reaches the upstream, because a proxy that forwards anything is an open proxy wearing your domain and your TLS certificate.",
       "Implemented dual-window rate limiting, a short burst budget plus a longer sustained one, with counters in Postgres so every edge instance shares a single number instead of each keeping its own.",
-      "Audited the database and found 12 tables with Row Level Security switched off, including user profiles holding emails and display names. Wrote the migration that enabled it and scoped the user tables to service role only.",
+      "Audited the database and found 12 tables with Row Level Security switched off, including user profiles holding emails and display names. Wrote the migration that turns it on, keeps public reads on market data, and limits the user tables to the service role.",
+      "Co-built the Cloud Run worker that feeds the app market data. My part: pulling from Alpha Vantage, writing to Neon PostgreSQL, scheduling, and caching.",
       "Repaired a CI pipeline that had been failing on every run for months, caused by an unresolvable ESLint config path and a missing test dependency, then cleared the 129 lint errors and 5 test failures hiding behind it.",
       "Wrote the security plan the team works from, with a reproduction command for every finding so nothing rests on my word alone.",
     ],
@@ -128,7 +143,7 @@ export const projects: Project[] = [
     tags: ["Web"],
     highlight: "Live · 7 modules · cloud synced",
     short:
-      "A complete, launched planner holding calendar, tasks, habits, notes, journal, goals, and a focus timer in one place. Sign in with Google and your data follows you: start something on your phone, finish it on your laptop, and keep working with no connection at all.",
+      "A launched planner holding calendar, tasks, habits, notes, journal, goals, and a focus timer in one place. Sign in with Google and your data follows you: start something on your phone, finish it on your laptop, and keep working with no connection at all.",
     problem:
       "Planner apps either sync well and feel like enterprise software, or feel nice and lose your data between devices. I wanted one that does both, and that does not punish you for missing a day.",
     role:
@@ -144,11 +159,12 @@ export const projects: Project[] = [
       "Vercel",
     ],
     impact: [
-      "Shipped a finished product, not a prototype: seven connected modules, three themes, custom accent colours, achievements, and an installable PWA build.",
+      "Seven connected modules, three themes, custom accent colours, achievements, and an installable PWA build, all live.",
       "Built an offline-first sync engine: writes land in local state immediately, then sync to Postgres on a debounce, so the interface never waits on the network.",
       "Wired Realtime subscriptions so a change on one device shows up on every other signed-in device, including theme and settings.",
-      "Secured user data with Row Level Security across 10 Postgres tables, isolating every account at the database level rather than trusting client-side checks.",
-      "Replaced streak counters with a forgiveness-based consistency score, because a single missed day should not erase two months of work.",
+      "Secured user data with Row Level Security on all 19 Postgres tables, isolating every account at the database level rather than trusting client-side checks.",
+      "Rewrote the sync engine after the first version lost data: changes now wait in a queue saved on the device, and a pull from the cloud can no longer overwrite edits that have not been uploaded yet.",
+      "Added a 30-day consistency score next to each habit streak, so one missed day costs a few points instead of wiping out months of progress.",
       "Added a global Ctrl/Cmd+K quick-add that creates a task, event, or note from any screen in about two seconds.",
     ],
     coverImage: "/images/bloom/bl-1.webp",
@@ -175,9 +191,9 @@ export const projects: Project[] = [
     short:
       "Photograph your questionable cooking and a pretentious French critic reviews it out loud, then hands you three recipes to redeem yourself. A multimodal pipeline wrapped in a brutalist newspaper interface.",
     problem:
-      "Hackathon judging happens in a loud room on unreliable Wi-Fi, and most AI demos die the moment an API call hangs. I wanted something genuinely fun that would still work if the network or an API key failed mid-presentation.",
+      "Hackathon judging happens in a loud room on shared Wi-Fi, and an AI demo is only as reliable as the services behind it. I wanted something fun that I could still demo if those services were out of reach.",
     role:
-      "Solo build over one weekend. Persona design, the Vision to Gemini to ElevenLabs pipeline, the interface, and the offline fallback mode.",
+      "Solo build over one weekend. Persona design, the Vision to Gemini to ElevenLabs pipeline, the interface, and the mock mode.",
     stack: [
       "Next.js 16 (App Router)",
       "React 19",
@@ -191,7 +207,8 @@ export const projects: Project[] = [
     ],
     impact: [
       "Chained three separate AI services into one pipeline that turns a photo into spoken audio critique and three tiered recipes.",
-      "Built an offline mock mode that keeps the full demo working when the venue Wi-Fi or an API key fails, which is exactly what a live demo needs.",
+      "Built a mock mode: started without API keys, the app runs on canned critiques and recipes, so a dead venue connection does not end the demo.",
+      "Added a voice fallback: if a critic's ElevenLabs voice is unavailable, speech retries with a backup voice and the interface says so.",
       "Wrote 6 distinct critic personas with 13 hidden easter eggs so repeat use keeps finding new material.",
       "Went from empty repo to working multimodal demo in a single weekend, solo.",
     ],
@@ -210,20 +227,23 @@ export const projects: Project[] = [
       "A Vercel deployment exists but is still being cleaned up after the hackathon, so the DevPost entry is the source of truth.",
   },
   {
-    title: "Puffy (Patisserie Website)",
+    title: "Puuffy (Bakery and Ice Cream Shop Website)",
+    // The shop's registered name is Puuffy Bakery & Ice Cream: the sign, Google
+    // Maps, Uber Eats, Instagram, puuffy.ca and the resume all spell it that
+    // way. The slug keeps the old "puffy" spelling so existing links still work.
     slug: "puffy",
     tags: ["Web"],
     highlight: "Live at puuffy.ca · still on it",
     short:
-      "The site for a boutique patisserie on Spadina in Toronto. I built it before the shop opened and still maintain it now that it has. Mobile-first, because nearly everyone finds a dessert shop on a phone.",
+      "The website for Puuffy Bakery & Ice Cream on Spadina in Toronto. I built it before the shop opened and still maintain it now that it has. Mobile-first, because nearly everyone finds a dessert shop on a phone.",
     problem:
-      "A boutique patisserie preparing to open on Spadina, with nothing online at all. Before a shop opens it has no foot traffic to fall back on, so the site had to do the work a storefront window normally does: say what they make, where they will be, and when they open. The shop has since opened, and the site's job changed with it.",
+      "A bakery preparing to open on Spadina, with nothing online at all. Before a shop opens it has no foot traffic to fall back on, so the site had to do the work a storefront window normally does: say what they make, where they will be, and when they open. The shop has since opened, and the site's job changed with it.",
     role:
       "Sole developer. Design, build, deployment, and the ongoing work since launch: content updates, the Google listing, and what comes next.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     impact: [
       "Took a business from no web presence at all to a site that carried it through opening, first as the only thing a customer could find and now as the place they check before walking in.",
-      "Built the layout mobile-first, since a dessert shop is found on a phone far more often than a desktop.",
+      "Built the layout mobile-first and tuned it for Core Web Vitals, since a dessert shop is found on a phone far more often than on a desktop.",
       "Got the shop onto Google Search and Maps, so it turns up in local search rather than only for people already walking past it.",
       "Relaunched it the week the shop opened: real hours with a live open-or-closed badge computed in Toronto time, one-tap directions, calls and Uber Eats ordering, and LocalBusiness structured data so search shows the same name, address and hours as the Google listing.",
       "Audited the live site during the relaunch and found it was blocked from search engines and its signup form was silently dropping every email. Fixed both, upgraded a framework version with published security advisories, and removed personal contact details that were shipping to every visitor.",
@@ -239,8 +259,6 @@ export const projects: Project[] = [
     ],
     links: {
       caseStudy: "/projects/puffy",
-      // The brand is "Puffy"; the domain the owner bought is puuffy.ca. Both
-      // spellings are correct, for different things.
       liveDemo: "https://www.puuffy.ca",
     },
     confidentialityNote:
@@ -249,14 +267,14 @@ export const projects: Project[] = [
   {
     title: "Formally (Prototype • Fitness and Habit Platform)",
     slug: "formally-prototype",
-    tags: ["Web", "AI/ML"],
-    highlight: "Design system groundwork",
+    tags: ["Web"],
+    highlight: "Prototype · being rebuilt",
     short:
-      "An early product prototype exploring onboarding, habit tracking, and a reusable component system. Private while the product is still in development.",
+      "An early prototype of a fitness and habit platform: onboarding, programs, progress tracking, real-time chat, and an admin panel. Private while I rebuild it as a mobile app.",
     problem:
       "Fitness apps ask for a lot of configuration before they give you anything useful. The prototype tested how much of that setup could be deferred or removed entirely without losing the plan quality.",
     role:
-      "Product and engineering. User flows, the component library, and the frontend architecture underneath it.",
+      "Solo build. User flows, the component library, the Express API, and authentication.",
     stack: [
       "React",
       "Node.js / Express",
@@ -264,12 +282,13 @@ export const projects: Project[] = [
       "JWT auth + role-based access",
       "Socket.io",
       "Tailwind",
-      "Docker",
+      "Docker Compose, GitHub Actions",
     ],
     impact: [
-      "Designed an onboarding flow that gets a user to their first workout with far less setup than the apps it was compared against.",
-      "Built a reusable component library that later became the starting point for how I structure interfaces in other projects.",
-      "Scaffolded JWT authentication with role-based access so admin and member views could diverge safely.",
+      "Built JWT authentication with role-based access for separate admin and member views.",
+      "Added real-time messaging and group chats over Socket.io, plus an admin panel in English and Turkish.",
+      "Ran the API and MongoDB with Docker Compose, and set up GitHub Actions to run the backend and frontend tests on Node 20 and 22, plus a lint job, on every push and pull request to main and dev.",
+      "Built a reusable component library that became the starting point for how I structure interfaces in later projects.",
     ],
     coverImage: "/images/Formally-Home.png",
     gallery: [

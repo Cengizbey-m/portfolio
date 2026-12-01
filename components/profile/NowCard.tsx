@@ -1,9 +1,10 @@
 import { Activity } from "lucide-react";
 
+// Keep these true and current. Update when one of them stops being the case.
 const nowItems = [
-  "Interviewing for full-time developer roles in the GTA",
-  "Maintaining TheTripMan in production and shipping Bloom updates",
-  "Going deeper on testing, Docker, and CI pipelines",
+  "Running thetripman.com in production and shipping Bloom updates",
+  "Rebuilding Formally as a mobile app with Expo and Supabase",
+  "Looking for a full-time developer role, GTA or remote",
 ];
 
 export function NowCard() {

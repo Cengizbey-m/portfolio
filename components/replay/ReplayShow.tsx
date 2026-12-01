@@ -9,20 +9,20 @@ import { unlock } from "@/lib/achievements";
 // A "Spotify Wrapped"-style year recap, built on things that actually
 // happened, not invented stats. Real projects, real grades, real tools.
 
-// Roughly where my keyboard time went. A feel, not a GitHub export.
+// Where the languages showed up. No percentages: there is no export behind a
+// number like that, and this page promises no invented stats.
 const langs = [
-  { name: "TypeScript", pct: 55, color: "bg-[#3178c6]" },
-  { name: "C# / .NET", pct: 18, color: "bg-[#9b6bd6]" },
-  { name: "Python", pct: 15, color: "bg-[#3572A5]" },
-  { name: "SQL", pct: 7, color: "bg-[#e38c00]" },
-  { name: "Other", pct: 5, color: "bg-white/30" },
+  { name: "TypeScript", note: "Almost everything that shipped: TheTripMan, Bloom, Puuffy, Le Pathétique, the Feather gateway." },
+  { name: "SQL", note: "Prisma and PostgreSQL schemas, and the Row Level Security migration on Feather." },
+  { name: "Python", note: "Feather's FastAPI service and the AI & Machine Learning course." },
+  { name: "C# and Java", note: "Coursework: .NET server-side and Enterprise Java." },
 ];
 
 const builds = [
   { name: "TheTripMan", note: "Booking + payments for a 1.7M-follower brand. Live, built solo, still maintained." },
   { name: "Le Pathétique", note: "Solo multimodal-AI hackathon build at BearHacks 2026." },
   { name: "Feather (Capstone)", note: "A year-long build, ranked #1 of 50+ at the capstone showcase. Graded 97/100." },
-  { name: "Puffy", note: "A website for a Toronto patisserie, live at puuffy.ca." },
+  { name: "Puuffy", note: "The website for a Toronto bakery, live at puuffy.ca." },
 ];
 
 export function ReplayShow() {
@@ -36,11 +36,11 @@ export function ReplayShow() {
 
       <Section
         eyebrow="The headline"
-        title="Six builds shipped, two of them running real businesses."
-        sub="Not coursework screenshots. Live, deployed software people actually use."
+        title="Five builds shipped, two of them running real businesses."
+        sub="A payments platform, a planner, a bakery's website, a capstone and a hackathon build, all deployed."
       >
         <div className="grid gap-3 md:grid-cols-3">
-          <Stat big to={6} suffix="" label="Projects shipped" />
+          <Stat big to={5} suffix="" label="Projects shipped" />
           <Stat big to={2} suffix="" label="Real businesses" />
           <Stat big to={97} suffix=" / 100" label="Capstone score" />
         </div>
@@ -49,7 +49,7 @@ export function ReplayShow() {
       <Section
         eyebrow="Biggest build"
         title="TheTripMan went live, and kept running."
-        sub="A booking + payments platform for an influencer-led business, built solo end to end and processing real bookings."
+        sub="A booking and payments platform for a brand with a 1.7M-follower audience, built solo and taking real bookings."
       >
         <ul className="grid gap-3 sm:grid-cols-2">
           {builds.map((b) => (
@@ -67,21 +67,16 @@ export function ReplayShow() {
       <Section
         eyebrow="Where the time went"
         title="TypeScript carried the year."
-        sub="A rough sense of the split. C#/.NET and Python pulled their weight on coursework and ML."
+        sub="Most of what went live was TypeScript. The rest filled in around it."
       >
-        <ul className="space-y-3">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {langs.map((l) => (
-            <li key={l.name}>
-              <div className="mb-1 flex items-center justify-between text-sm">
-                <span className="font-semibold text-foreground">{l.name}</span>
-                <span className="text-muted-foreground tabular-nums">~{l.pct}%</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-black/30 ring-1 ring-white/10">
-                <div
-                  className={`h-full ${l.color} transition-[width] duration-1000`}
-                  style={{ width: `${l.pct}%` }}
-                />
-              </div>
+            <li
+              key={l.name}
+              className="rounded-md border border-border bg-white/5 p-4 ring-1 ring-white/10"
+            >
+              <p className="text-sm font-bold text-foreground">{l.name}</p>
+              <p className="mt-1 text-xs leading-6 text-muted-foreground">{l.note}</p>
             </li>
           ))}
         </ul>
@@ -139,7 +134,7 @@ function Hero() {
   return (
     <section className="overflow-hidden rounded-md border border-border bg-[radial-gradient(900px_320px_at_15%_15%,rgba(102,192,244,0.35),transparent_55%),linear-gradient(180deg,rgba(23,26,33,0.95),rgba(27,40,56,0.95))] p-8 ring-1 ring-white/5">
       <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[hsl(var(--steam-link))]">
-        Year in Code · 2025–26
+        Year in Code · 2025/26
       </p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-white md:text-6xl">
         cengiz, your year

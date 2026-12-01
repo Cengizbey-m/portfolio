@@ -2,35 +2,21 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Download, MessageSquare, Plus, Volume2, VolumeX } from "lucide-react";
+import { MessageSquare, Plus, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isMuted, setMuted, onMuteChange, sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
 
+// Steam's bottom bar, minus the fake "Installing portfolio.exe" download that
+// used to animate here. It moved in the corner of every page and made people
+// wonder whether something was actually downloading.
 export function StatusBar() {
   const [muted, setMutedState] = React.useState(true);
-  const [downloading, setDownloading] = React.useState(true);
-  const [progress, setProgress] = React.useState(0);
 
   React.useEffect(() => {
     setMutedState(isMuted());
     return onMuteChange(setMutedState);
   }, []);
-
-  React.useEffect(() => {
-    if (!downloading) return;
-    const id = setInterval(() => {
-      setProgress((p) => {
-        const next = p + Math.random() * 1.5;
-        if (next >= 100) {
-          setDownloading(false);
-          return 100;
-        }
-        return next;
-      });
-    }, 220);
-    return () => clearInterval(id);
-  }, [downloading]);
 
   function toggleMute() {
     const next = !muted;
@@ -53,37 +39,6 @@ export function StatusBar() {
           <Plus className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Add a project</span>
         </Link>
-
-        <div className="hidden md:flex min-w-0 flex-1 items-center gap-2">
-          <Download className="h-3.5 w-3.5 shrink-0" />
-          {downloading ? (
-            <>
-              <span className="shrink-0 text-[hsl(var(--steam-topbar-foreground))]">
-                Installing portfolio.exe
-              </span>
-              <div className="relative h-2 w-44 overflow-hidden rounded-sm bg-black/40 ring-1 ring-white/10">
-                <div
-                  className="absolute inset-y-0 left-0 download-bar"
-                  style={{ width: `${progress.toFixed(1)}%` }}
-                />
-              </div>
-              <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
-                {progress.toFixed(0)}% · 4.2 MB/s
-              </span>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setProgress(0);
-                setDownloading(true);
-              }}
-              className="rounded px-2 py-0.5 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
-            >
-              Downloads · idle (click to redownload)
-            </button>
-          )}
-        </div>
 
         <div className="ml-auto flex items-center gap-1">
           <button

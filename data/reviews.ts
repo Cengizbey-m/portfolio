@@ -15,9 +15,11 @@ export type Review = {
   verified?: boolean;
 };
 
-// Two of these are a wink. The verified one is a real quote from a real client,
-// taken word for word from a signed engagement letter, and is reproducible on
-// request. Do not add unverified quotes attributed to identifiable people.
+// The verified one is a real quote, word for word from a signed letter, and is
+// reproducible on request. The other is a server, so nobody mistakes it for a
+// person. Never add a joke review written as a human (a "Hiring Manager" one
+// used to sit here and made the real quote look less real), and never add an
+// unverified quote attributed to an identifiable person.
 export const reviews: Review[] = [
   {
     author: "Bekir Ozel",
@@ -31,18 +33,8 @@ export const reviews: Review[] = [
     verified: true,
   },
   {
-    author: "Hiring Manager",
-    role: "Definitely a real person",
-    recommended: true,
-    hoursOnRecord: 247,
-    body: "10/10. Ships features, writes tests when you ask, doesn't argue about tabs vs spaces. Surprisingly good at networking puzzles.",
-    postedAgo: "Posted 3 days ago",
-    helpful: 412,
-    funny: 88,
-  },
-  {
     author: "Production Server",
-    role: "Has been online for 3 months",
+    role: "Online since August 2025",
     recommended: true,
     hoursOnRecord: 2160,
     body: "He set me up properly. Logs are clean, env vars are sane, secrets aren't in git. I'd let him push to main again.",

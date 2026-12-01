@@ -10,18 +10,21 @@ export type StaticNotification = {
   href?: string;
 };
 
+// Every item points somewhere worth reading. No filler ("you've been added as
+// a friend"), no emoji.
 export const staticNotifications: StaticNotification[] = [
   {
-    id: "n-welcome",
+    id: "n-tripman-payments",
     kind: "update",
-    title: "Welcome to Cengiz Portfolio",
-    body: "You've been auto-added as a friend. Look around, there's loot.",
-    when: "just now",
+    title: "Case study: payments on TheTripMan",
+    body: "How a booking confirms only when Stripe says the payment succeeded, and why a missed webhook can't strand a paid customer.",
+    when: "new",
+    href: "/projects/thetripman",
   },
   {
     id: "n-capstone",
     kind: "achievement",
-    title: "Achievement: Ranked #1 of 50+ 🏆",
+    title: "Achievement: Ranked #1 of 50+",
     body: "Feather was judged first overall at Sheridan's 2026 capstone showcase. A year-long build, graded 97/100.",
     when: "new",
     href: "/projects/capstone-ai-finance",
@@ -29,18 +32,10 @@ export const staticNotifications: StaticNotification[] = [
   {
     id: "n-bloom",
     kind: "update",
-    title: "New release: Bloom is live 🌸",
+    title: "Bloom is live",
     body: "A cloud-synced life planner with Google sign-in, offline support, and sync across every device.",
-    when: "new",
-    href: "/projects/bloom",
-  },
-  {
-    id: "n-library",
-    kind: "update",
-    title: "6 projects in your library",
-    body: "TheTripMan, Feather, Le Pathétique, Puffy, Bloom and Formally are ready to launch.",
     when: "today",
-    href: "/library",
+    href: "/projects/bloom",
   },
   {
     id: "n-arcade",
@@ -53,16 +48,9 @@ export const staticNotifications: StaticNotification[] = [
   {
     id: "n-hire",
     kind: "sale",
-    title: "Now available: full-time",
-    body: "Graduated and available for full-time developer roles. Canadian PR, no sponsorship needed.",
+    title: "Available for full-time work",
+    body: "Graduated in August 2026. Canadian PR, no sponsorship needed, GTA or remote.",
     when: "ongoing",
     href: "/store",
-  },
-  {
-    id: "n-friend",
-    kind: "friend",
-    title: "Next.js wants to play",
-    body: "Your favorite framework is online and shipping.",
-    when: "yesterday",
   },
 ];

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Mail, Download, MessageSquare, MapPin } from "lucide-react";
+import { Github, Linkedin, Download, MessageSquare, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { LevelRing } from "@/components/steam/LevelRing";
 import { unlock } from "@/lib/achievements";
@@ -84,14 +84,11 @@ export function ProfileHero() {
             <Link href="/contact" className="steam-btn-soft h-9 text-[14px]">
               <MessageSquare className="h-4 w-4" /> Contact
             </Link>
-            <a className="steam-btn-soft h-9 text-[14px]" href={profile.links.github} target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4" /> GitHub
-            </a>
             <a className="steam-btn-soft h-9 text-[14px]" href={profile.links.linkedin} target="_blank" rel="noreferrer">
               <Linkedin className="h-4 w-4" /> LinkedIn
             </a>
-            <a className="steam-btn-soft h-9 text-[14px]" href={`mailto:${profile.links.email}`}>
-              <Mail className="h-4 w-4" /> Email
+            <a className="steam-btn-soft h-9 text-[14px]" href={profile.links.github} target="_blank" rel="noreferrer">
+              <Github className="h-4 w-4" /> GitHub
             </a>
           </div>
         </div>

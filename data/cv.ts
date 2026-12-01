@@ -2,8 +2,8 @@
 
 export const bio = [
   "I'm Muhammed Cengiz, a full-stack developer in the Greater Toronto Area. I graduated from Sheridan College in August 2026 with a diploma in Software Development and Network Engineering, where my capstone team's product was ranked first out of more than fifty projects at the year-end showcase.",
-  "Most of what I know came from shipping things people actually use. I built and still maintain a booking and payments platform for a transportation business with a 1.7M-follower audience, where real customers pay through Stripe every week. I designed and launched Bloom, a cloud-synced planner with Google sign-in and offline support. I also built a site for a local patisserie that needed a first real web presence.",
-  "The work I like most is owning a feature from the database up: designing the schema, writing the API, building the interface, and getting it deployed without drama. My networking and security coursework means I understand the layer underneath the app, which helps when something breaks in production at an inconvenient hour.",
+  "Most of what I know came from shipping things people actually use. I built and still maintain a booking and payments platform for a transportation business with a 1.7M-follower audience, where real customers pay through Stripe every week. I designed and launched Bloom, a cloud-synced planner with Google sign-in and offline support. I also built and maintain the website for Puuffy, a bakery on Spadina that needed its first real web presence.",
+  "The work I like most is owning a feature from the database up: designing the schema, writing the API, building the interface, and shipping it. My networking and security coursework means I understand the layer underneath the app, which helps when something fails in production and the cause sits below the code.",
   "I'm a Canadian permanent resident, so there's no sponsorship or work-permit paperwork involved. I'm looking for a full-time software developer role on a team where code review is normal and I can keep getting better.",
 ];
 
@@ -55,14 +55,14 @@ export const credentials = [
     id: "capstone",
     stat: "#1 of 50+",
     title: "Top capstone, 2026 showcase",
-    body: "A year-long build judged first overall out of more than fifty projects. I found a critical auth flaw in the live service and built the gateway that closed it.",
+    body: "A year-long build judged first overall out of more than fifty projects. I found a critical auth flaw in the live service and built the gateway that fixes it.",
     icon: "Trophy",
   },
   {
     id: "production",
     stat: "3 live",
     title: "Apps running in production",
-    body: "Not demos. Real users, real payments, and the maintenance that comes after launch.",
+    body: "Live sites, real payments, and the maintenance that comes after launch.",
     icon: "Rocket",
   },
   {

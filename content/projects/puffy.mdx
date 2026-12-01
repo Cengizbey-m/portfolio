@@ -1,54 +1,36 @@
-# Puffy
+## The relaunch audit
 
-**Live site:** [puuffy.ca](https://www.puuffy.ca)
+The site went up in May 2026, months before the shop opened. When the doors opened in
+October, I rebuilt it for a shop that was actually open, and before changing the design I
+checked what the live site was really doing. It had four problems:
 
-## Summary
+- **Search engines were blocked.** robots.txt said `Disallow: /` and the pages were marked
+  `noindex`, so the shop could not appear in search at all. I opened indexing and added a
+  sitemap, a canonical URL, a social sharing image, and LocalBusiness structured data with
+  the opening hours.
+- **The signup form kept nothing.** Its API route never stored an email, so every signup
+  went nowhere. I removed the form instead of leaving a promise the site could not keep.
+- **The framework had published security advisories.** I upgraded Next.js from 16.2.4 to
+  16.3.8, and npm audit reported 0 vulnerabilities afterwards.
+- **A personal phone number was shipping to every visitor** inside the JavaScript bundle. I
+  took it out, along with a link to a domain that no longer existed.
 
-The website for a boutique patisserie on Spadina in Toronto.
-I built it before the shop opened and I still maintain it now that it has. The point of
-having it here is range: I can work with a large influencer-driven business like
-TheTripMan and also take a neighbourhood shop from nothing to a clean, fast online
-presence, then stay with it.
+It is the same habit that found the authentication hole in [Feather](/projects/capstone-ai-finance):
+check what the live system does before trusting what it is supposed to do.
 
-## The problem
+## Open or closed, in Toronto time
 
-The shop had not opened yet. That sounds easier than it is, because a business with no
-storefront has no foot traffic to fall back on: until the doors open, the site is the only
-thing anyone can find. It had to do the job a storefront window normally does, which is
-tell you what they make, where they will be, and when you can turn up.
+Most visitors want one answer: is it open right now. The badge works in Toronto time
+whatever timezone the visitor's phone is set to, refreshes every minute, and says when the
+shop closes or when it opens next.
 
-Since then the doors have opened, and the site's job has changed. It is no longer a
-countdown to a launch, it is the thing people check before they decide to walk in.
+The server cannot know the visitor's current time when it renders the page, so the badge
+renders empty on the server and on the first client render, then fills in right after
+hydration. The server and client HTML stay identical, which avoids a hydration mismatch.
 
-## What I built
+Next to it sit one-tap directions, a call button, and ordering on Uber Eats.
 
-A fast, mobile-first site that answers the three questions customers actually have: what do
-you sell, where are you, and when are you open.
+## Since then
 
-Mobile-first was not a style choice. Almost nobody researches a dessert shop on a desktop.
-The layout was designed at phone width first and expanded from there, and the build was
-kept light so it loads quickly on a phone connection.
-
-The structure is simple enough that the owner can grow into it: menu, location, hours,
-contact. The address and hours are deliberately easy to swap in, because the lease and
-fit-out were still being finished while the site went up.
-
-## Since opening
-
-The shop is on Google Search and Maps now, so it turns up for people searching locally
-rather than only for people already walking down Spadina.
-
-## In progress
-
-- A QR-code menu so customers can scan in-store and browse on their own phone.
-- Menu and content updates as the kitchen's offering settles after opening.
-
-## Tech
-
-Next.js, TypeScript, Tailwind CSS, deployed on Vercel.
-
-## Why it matters
-
-Not every job is a 1.7M-follower brand. Puffy is the project that shows I can scope
-work to what a small business actually needs, ship it cleanly, and keep it practical
-instead of over-engineering a five-page site.
+- Mid-October: redesigned the site around a new photo shoot.
+- November: patched Next.js and React again for newly published security advisories.

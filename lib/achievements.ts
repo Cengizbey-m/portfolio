@@ -6,6 +6,8 @@ const EVENT_NAME = "achievement:unlocked";
 export type AchievementUnlockEvent = {
   id: string;
   at: number;
+  /** Recorded, but no toast or sound. Used for page visits. */
+  silent?: boolean;
 };
 
 function read(): Record<string, number> {
@@ -35,7 +37,7 @@ export function isUnlocked(id: string): boolean {
   return Boolean(read()[id]);
 }
 
-export function unlock(id: string): boolean {
+export function unlock(id: string, options: { silent?: boolean } = {}): boolean {
   if (typeof window === "undefined") return false;
   const map = read();
   if (map[id]) return false;
@@ -43,7 +45,7 @@ export function unlock(id: string): boolean {
   write(map);
   window.dispatchEvent(
     new CustomEvent<AchievementUnlockEvent>(EVENT_NAME, {
-      detail: { id, at: map[id] },
+      detail: { id, at: map[id], silent: options.silent },
     })
   );
   return true;

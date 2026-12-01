@@ -34,6 +34,9 @@ function isActive(pathname: string, href: string) {
  * uppercase sections with a blue underline on the active one, and the green
  * "Install Steam" button on the right, which here is the resume.
  */
+// Breakpoints, measured: the five section links need lg, and the social icons
+// plus the Connect and notification buttons only fit next to them from xl.
+// Below that they move into the menu, so a tablet never scrolls sideways.
 export function SteamTopNav() {
   const pathname = usePathname();
 
@@ -61,7 +64,7 @@ export function SteamTopNav() {
             </span>
           </Link>
 
-          <nav className="hidden h-full items-stretch md:flex" aria-label="Main">
+          <nav className="hidden h-full items-stretch lg:flex" aria-label="Main">
             {nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -91,7 +94,7 @@ export function SteamTopNav() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="hidden h-9 w-9 items-center justify-center rounded-[2px] text-[#b8b6b4] hover:bg-white/5 hover:text-white sm:inline-flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-[2px] text-[#b8b6b4] hover:bg-white/5 hover:text-white sm:inline-flex lg:hidden xl:inline-flex"
           >
             <Github className="h-[1.1rem] w-[1.1rem]" />
           </a>
@@ -100,7 +103,7 @@ export function SteamTopNav() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="hidden h-9 w-9 items-center justify-center rounded-[2px] text-[#b8b6b4] hover:bg-white/5 hover:text-white sm:inline-flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-[2px] text-[#b8b6b4] hover:bg-white/5 hover:text-white sm:inline-flex lg:hidden xl:inline-flex"
           >
             <Linkedin className="h-[1.1rem] w-[1.1rem]" />
           </a>
@@ -111,7 +114,7 @@ export function SteamTopNav() {
             <span>Resume</span>
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             <FriendsBubble />
             <NotificationsMenu />
           </div>

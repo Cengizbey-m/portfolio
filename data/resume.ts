@@ -147,7 +147,7 @@ const fullstack: ResumeVariant = {
   // No school name here: Education already says it, and a summary line spent
   // repeating it is a line not spent on results.
   summary:
-    "Full-stack developer with over a year of production experience. As the only engineer on a booking and payments platform for a brand with a 1.7M-follower audience, I replaced manual bookings with Next.js, PostgreSQL and Stripe. Capstone ranked #1 of 50+.",
+    "Full-stack developer with over a year of production experience: sole engineer of a booking and payments platform that replaced manual bookings for a brand with a 1.7M-follower audience (Next.js, PostgreSQL, Stripe). Capstone ranked #1 of 50+.",
   skills: [
     { label: "Languages", items: "TypeScript, JavaScript, Python, SQL, C#, Java, Swift, HTML/CSS" },
     { label: "Frontend", items: "React, Next.js, Angular, Vite, Tailwind CSS, Zustand, TanStack Query, React Hook Form, Zod, PWA" },
@@ -158,12 +158,12 @@ const fullstack: ResumeVariant = {
   experience: [
     tripman([
       "Replaced manual phone and direct message bookings for a brand with a 1.7M-follower audience with a Next.js, TypeScript and PostgreSQL platform built solo.",
-      "Ended unpaid reservations: a booking is confirmed only after Stripe's signed webhook reports the payment as settled.",
+      "Ended unpaid reservations: a booking confirms only when Stripe itself reports the payment succeeded.",
       // No hyphenated compound here on purpose: when one breaks across a line,
       // the PDF text layer extracts it welded together ("directmessage"), which
       // is exactly the kind of token an ATS fails to match.
       "Built an authenticated admin dashboard over Prisma and PostgreSQL that ended the owner's daily dependency on a developer; paid bookings trigger Resend emails and Google Calendar events.",
-      "Protect releases with Jest, jest-axe and CI before each Vercel deploy, and own production support.",
+      "Wrote 362 Jest and jest-axe tests across 33 files and own production support.",
     ]),
     puffy([
       "Launched the bakery's first site (Next.js, live open/closed status on Toronto time) and fixed five problems an audit found, from a Google block to a form losing every email and an exposed personal phone number.",
@@ -172,15 +172,15 @@ const fullstack: ResumeVariant = {
   projects: [
     feather([
       "Ranked #1 of 50+ projects at the 2026 capstone showcase, graded 97/100 over a full academic year.",
-      "Closed a hole that let any caller read or write any account: built a Vercel Edge gateway with Firebase ID token verification against Google JWKS, a route allowlist and dual-window rate limiting.",
-      "Revived a CI pipeline that had failed for months (129 lint errors, 5 test failures) and enabled Row Level Security on 12 exposed tables.",
+      "Found a hole that let any caller read or write any account and built the fix: a Vercel Edge gateway with Firebase ID token verification against Google JWKS, a route allowlist and dual-window rate limiting.",
+      "Revived a CI pipeline that had failed for months (129 lint errors, 5 test failures) and wrote the Row Level Security fix for 12 exposed tables.",
     ]),
     // One merged bullet rather than two: the sheet has a one-page budget.
     bloom([
-      "Launched a production planner across 7 modules with an offline-first sync layer: writes land in local state before debounced PostgreSQL persistence, with Realtime cross-device sync and Row Level Security isolating every account across 10 tables.",
+      "Launched a production planner across 7 modules with an offline-first sync layer: writes land in local state before debounced PostgreSQL persistence, with Realtime cross-device sync and Row Level Security isolating every account across 19 tables.",
     ]),
     pathetique([
-      "Built solo in one weekend: Google Cloud Vision, Gemini and ElevenLabs turn a photo of a dish into spoken critique and recipes, with an offline fallback that survived venue network outages.",
+      "Built solo in one weekend: Google Cloud Vision, Gemini and ElevenLabs turn a photo of a dish into spoken critique and recipes, with a mock mode that keeps the demo running without API keys.",
     ]),
   ],
 };
@@ -226,7 +226,7 @@ const qa: ResumeVariant = {
   experience: [
     tripman([
       "Own release quality end to end on a live payments platform, with no QA team and no second pair of eyes on any change.",
-      "Wrote jest-axe accessibility tests and wired them into CI so a regression fails the build rather than reaching a customer.",
+      "Wrote jest-axe accessibility checks into the component tests, so an accessibility regression fails the suite.",
       "Verified the Stripe payment path against real webhook delivery, so a reservation is confirmed only once payment settles rather than when the browser claims it did.",
       "Ship and validate every change against live production traffic, where a defect is a failed customer booking rather than a ticket in a backlog.",
     ]),
@@ -238,14 +238,14 @@ const qa: ResumeVariant = {
     feather([
       "Repaired a CI pipeline that had failed on every run for months, tracing it to an unresolvable ESLint config path and a missing test dependency, then clearing the 129 lint errors and 5 test failures behind it.",
       "Found a critical authentication defect by testing the running service rather than reading the code: the API trusted a client-supplied identity header, so any caller could read or write any account. Reproduced it against production first.",
-      "Audited the database, found 12 tables running without Row Level Security including user profile data, and wrote the migration that closed it.",
-      "Wrote the team's security plan with a reproduction command for every finding, so nothing rested on my word. Ranked #1 of 50+ projects at the 2026 Sheridan showcase, graded 97/100.",
+      "Audited the database, found 12 tables running without Row Level Security including user profile data, and wrote the migration to close it.",
+      "Wrote the team's security plan with a reproduction command for every finding, so each one could be checked rather than taken on trust. Ranked #1 of 50+ projects at the 2026 Sheridan showcase, graded 97/100.",
     ]),
     // Le Pathetique is left off this sheet on purpose. A hackathon build is the
     // weakest evidence on a QA-focused page, and the sheet has to stay at one
     // page. It stays on the full-stack variant and on the site.
     bloom([
-      "Launched a production planner across 7 modules, validating an offline-first sync layer that has to survive a dropped connection mid-edit, with Row Level Security isolating every account across 10 PostgreSQL tables.",
+      "Launched a production planner across 7 modules, validating an offline-first sync layer that has to survive a dropped connection mid-edit, with Row Level Security isolating every account across 19 PostgreSQL tables.",
     ]),
   ],
 };
@@ -264,7 +264,7 @@ const solutions: ResumeVariant = {
   sendWhen:
     "Solutions Engineer, Implementation Engineer, Integration Engineer, Technical Consultant, Application Support Engineer, Technical Account Manager (associate level).",
   summary:
-    "Engineer who takes a client from requirements to a live system and then supports it. Delivered a booking and payments platform solo for a transportation business with a 1.7M-follower audience, integrating Stripe, calendar sync, and transactional email, and remain their single technical contact. Networking and Linux background; capstone ranked #1 of 50+ projects.",
+    "Engineer who takes a project from requirements to a live system and then supports it. Delivered a booking and payments platform solo for a transportation business with a 1.7M-follower audience, integrating Stripe, calendar sync, and transactional email, and remains its single technical contact. Networking and Linux background; capstone ranked #1 of 50+ projects.",
   skills: [
     {
       label: "Integration",
@@ -290,7 +290,7 @@ const solutions: ResumeVariant = {
   experience: [
     tripman([
       "Took a non-technical owner from bookings by phone and Instagram message to a live platform where customers book and pay online.",
-      "Integrated Stripe Checkout with webhook confirmation, Google Calendar sync, and transactional email, so one booking flows through several third-party services with no manual follow-up.",
+      "Integrated Stripe payments with webhook confirmation, Google Calendar sync, and transactional email, so one booking flows through several third-party services with no manual follow-up.",
       "Built an authenticated admin dashboard so the owner runs the business directly, ending their daily dependency on a developer, and act as their single technical contact for deployment, incident response, and ongoing changes against live traffic.",
     ]),
     puffy([
@@ -301,10 +301,10 @@ const solutions: ResumeVariant = {
     feather([
       "Designed and built the API gateway fronting the backend: Firebase ID token verification against Google's JWKS, route allowlisting so an unrecognised path never reaches upstream, and dual-window rate limiting.",
       "Integrated three Google Cloud Run services, Firebase Auth, PostgreSQL, and a market data provider behind one contract the React client consumes.",
-      "Identified a critical authentication vulnerability that let any caller read or write any user account, verified it against production, and shipped the gateway that closed it.",
+      "Identified a critical authentication vulnerability that let any caller read or write any user account, verified it against production, and shipped the gateway that fixes it.",
     ]),
     pathetique([
-      "Chained Google Cloud Vision, Gemini, and ElevenLabs into a single multimodal pipeline, with an offline fallback that kept the full demo running through a venue network outage.",
+      "Chained Google Cloud Vision, Gemini, and ElevenLabs into a single multimodal pipeline, with a mock mode that keeps the demo running without API keys.",
     ]),
     // Bloom is left off this sheet on purpose. It is a solo product rather than
     // an integration story, and the sheet has to stay at one page. It stays on

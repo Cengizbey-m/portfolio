@@ -113,24 +113,24 @@ export default async function ProjectStorePage({
           <p className="text-[13px] leading-[1.55] text-[#c6d4df] light:text-foreground">{project.short}</p>
 
           <dl className="grid grid-cols-[96px_1fr] gap-x-2 gap-y-1.5 text-[12px] uppercase">
-            <dt className="text-[#556772]">Status:</dt>
+            <dt className="text-muted-foreground">Status:</dt>
             <dd className="normal-case text-[#66c0f4]">{facts.status}</dd>
-            <dt className="text-[#556772]">Release date:</dt>
-            <dd className="normal-case text-[#8f98a0]">{facts.year}</dd>
-            <dt className="text-[#556772]">Developer:</dt>
+            <dt className="text-muted-foreground">Release date:</dt>
+            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.year}</dd>
+            <dt className="text-muted-foreground">Developer:</dt>
             <dd className="normal-case">
               <Link href="/about" className="text-[#66c0f4] hover:text-white">
                 Muhammed Cengiz
               </Link>
             </dd>
-            <dt className="text-[#556772]">Role:</dt>
-            <dd className="normal-case text-[#8f98a0]">{facts.role}</dd>
-            <dt className="text-[#556772]">Type:</dt>
-            <dd className="normal-case text-[#8f98a0]">{facts.type}</dd>
+            <dt className="text-muted-foreground">Role:</dt>
+            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.role}</dd>
+            <dt className="text-muted-foreground">Type:</dt>
+            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.type}</dd>
           </dl>
 
           <div>
-            <p className="text-[12px] text-[#556772]">Popular tags for this project:</p>
+            <p className="text-[12px] text-muted-foreground">Popular tags for this project:</p>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {tags.map((t) => (
                 <span key={t} className="steam-tag">

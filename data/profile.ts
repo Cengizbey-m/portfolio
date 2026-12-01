@@ -4,15 +4,18 @@ export const profile = {
   realName: "Muhammed Cengiz",
   role: "Full-Stack Developer",
   headline: "Full-stack developer with a networking background",
+  // Two concrete facts, no adjectives. Every claim here has a case study behind it.
   tagline:
-    "I build and ship production web apps end to end. Live platforms taking real payments, a product with real users, and the networking and security background to understand what runs underneath.",
+    "I'm the developer behind thetripman.com, the booking and payments platform for a brand with a 1.7M-follower audience. My capstone team placed first of 50+ at Sheridan, and my part was finding an authentication hole in our live API and building the fix.",
   location: "Greater Toronto Area, Canada",
   country: "Canada",
 
   // Availability
   status: {
     label: "Open to full-time roles",
-    sublabel: "Canadian PR · GTA or remote",
+    // Work status lives in the stats row and the Hire me card; saying it a
+    // third time on the same screen reads as padding.
+    sublabel: "GTA or remote",
     accent: "online" as const,
   },
   availability: {

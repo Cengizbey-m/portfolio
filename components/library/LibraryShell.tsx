@@ -23,6 +23,8 @@ type LibraryItem = {
   caseStudy: string;
   developer: string;
   releaseYear: number;
+  /** Shown instead of releaseYear when set, e.g. "Since Aug 2025". */
+  releaseLabel?: string;
 };
 
 const ARCADE_ITEMS: LibraryItem[] = [
@@ -113,10 +115,14 @@ function projectToItem(p: Project): LibraryItem {
     caseStudy: p.links.caseStudy,
     developer: "Cengiz",
     releaseYear: 2025,
+    // Real dates from lib/projectStats, not a placeholder year for every project.
+    releaseLabel: getProjectFacts(p.slug).year,
   };
 }
 
-const categoryFilters = ["All", "Projects", "Arcade", "Web", "AI/ML", "Networking"] as const;
+// No "Networking" filter: no shipped project carries that tag, so the button
+// led to an empty list. Networking lives on the About page as coursework.
+const categoryFilters = ["All", "Projects", "Arcade", "Web", "AI/ML"] as const;
 type CategoryFilter = (typeof categoryFilters)[number];
 
 export function LibraryShell() {
@@ -318,7 +324,7 @@ function DetailView({ item }: { item: LibraryItem }) {
 
         <aside className="space-y-3">
           <Side label="Developer" value={item.developer} />
-          <Side label="Release date" value={`${item.releaseYear}`} />
+          <Side label="Release date" value={item.releaseLabel ?? `${item.releaseYear}`} />
           <Side label="Genre" value={item.tags.join(", ") || "Misc"} />
           <Side label="Languages" value="English, code" />
           <Side label="Anti-cheat" value="ESLint + TypeScript" />

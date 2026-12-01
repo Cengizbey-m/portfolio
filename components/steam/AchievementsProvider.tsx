@@ -40,14 +40,16 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const [toasts, setToasts] = React.useState<ToastItem[]>([]);
 
-  // Mount: ensure pre-unlocked achievements (welcome) fire toast first time.
+  // Achievements for simply loading a page are recorded silently. A toast
+  // sliding over the resume because someone opened it is an interruption, not
+  // a reward. Toasts are for things people choose to do: games, secrets, cart.
   React.useEffect(() => {
-    achievements.filter((a) => a.preunlocked).forEach((a) => unlock(a.id));
+    achievements.filter((a) => a.preunlocked).forEach((a) => unlock(a.id, { silent: true }));
   }, []);
 
   React.useEffect(() => {
     return onUnlock((e) => {
-      if (e.id === "__reset__") return;
+      if (e.id === "__reset__" || e.silent) return;
       const a = getAchievement(e.id);
       if (!a) return;
       sfx.unlock();
@@ -58,7 +60,7 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
 
   React.useEffect(() => {
     const id = PAGE_ACHIEVEMENTS[pathname];
-    if (id) unlock(id);
+    if (id) unlock(id, { silent: true });
     if (recordPageVisit(pathname)) unlock("all-pages");
   }, [pathname]);
 

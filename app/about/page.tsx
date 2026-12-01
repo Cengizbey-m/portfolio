@@ -10,16 +10,17 @@ export const metadata = {
     "Full-stack developer in the Greater Toronto Area. Sheridan SDNE graduate, capstone ranked #1 of 50+, Canadian permanent resident.",
 };
 
+// Evidence for each of these is on the home page's Skills panel, which links
+// every skill to the project where it was used.
 const strengths = [
   "Full-stack web (Next.js / TypeScript)",
   "API design and integration",
-  "Relational data (Postgres, schema, queries)",
+  "Relational data (PostgreSQL, Prisma)",
   "Payments (Stripe)",
   "Auth and access control",
+  "Testing (Jest, jest-axe)",
   "Networking (IP, subnetting, IPv6)",
   "Linux / UNIX",
-  "Security fundamentals",
-  "AI/ML prototyping (Python)",
 ];
 
 export default function AboutPage() {
@@ -85,7 +86,7 @@ export default function AboutPage() {
               <Badge key={s}>{s}</Badge>
             ))}
           </div>
-          <div className="space-y-2 text-sm text-muted-foreground">
+          <div id="coursework" className="scroll-mt-24 space-y-2 text-sm text-muted-foreground">
             <p className="font-semibold uppercase tracking-[0.08em] text-foreground">
               Relevant coursework
             </p>

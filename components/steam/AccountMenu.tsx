@@ -79,7 +79,7 @@ export function AccountMenu() {
               { href: "/resume", label: "Resume" },
               { href: "/contact", label: "Contact" },
               { href: "/inventory", label: "Trading cards" },
-              { href: "/replay", label: "Year in Code 2025" },
+              { href: "/replay", label: "Year in Code" },
             ].map((item) => (
               <li key={item.href}>
                 <Link

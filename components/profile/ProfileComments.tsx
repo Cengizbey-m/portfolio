@@ -27,7 +27,7 @@ export function ProfileComments() {
           {reviews.length}
         </span>
         <span className="ml-auto text-[11px] italic text-muted-foreground">
-          The verified one is real, quoted word for word. The rest are written in good fun.
+          The verified one is real, quoted word for word. The other one is a server.
         </span>
       </div>
 

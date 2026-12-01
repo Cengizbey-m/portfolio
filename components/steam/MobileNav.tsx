@@ -19,7 +19,7 @@ const secondary = [
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
   { href: "/inventory", label: "Trading cards" },
-  { href: "/replay", label: "Year in Code 2025" },
+  { href: "/replay", label: "Year in Code" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -47,7 +47,7 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen(true)}

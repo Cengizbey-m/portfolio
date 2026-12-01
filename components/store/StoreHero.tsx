@@ -7,12 +7,9 @@ import {
   Heart,
   Tag,
   Star,
-  Award,
   Calendar,
-  Globe2,
   Cpu,
   HardDrive,
-  Zap,
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,26 +19,24 @@ import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
 import { fireConfetti } from "@/lib/confetti";
 
+// Plain statements, each with something on the site that backs it. Written as
+// a list like a Steam "About this game" section, not an icon-card grid.
 const features = [
   {
-    icon: Zap,
-    title: "Ships features end to end",
-    body: "Schema, API, interface, deploy. I do not hand a ticket back because it touches the database.",
+    title: "Ships the whole feature.",
+    body: "Schema, API, interface and deploy. On thetripman.com all of that has been one person, me, since August 2025.",
   },
   {
-    icon: Award,
-    title: "Already runs in production",
-    body: "A live platform taking Stripe payments and a launched product with real users. Not demos.",
+    title: "Supports what I ship.",
+    body: "When a payment or an email goes missing on a live platform, I trace it through the logs and the database to the cause and explain the fix to the owner.",
   },
   {
-    icon: Globe2,
-    title: "Networking underneath",
-    body: "TCP/IP, subnetting, IPv6, and security fundamentals from a network engineering diploma. Useful at 2 AM.",
+    title: "Tests the running system.",
+    body: "On Feather I probed the live API instead of trusting the code, and that is how a header anyone could forge turned up.",
   },
   {
-    icon: Cpu,
-    title: "Honest about AI",
-    body: "Python and multimodal APIs when a model earns its place, and plain code when it does not.",
+    title: "Knows the network underneath.",
+    body: "Subnetting, IPv6, Linux and network security, from a diploma in software development and network engineering.",
   },
 ];
 
@@ -125,8 +120,8 @@ export function StoreHero() {
                 </span>
               </div>
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Includes: production experience, code review habits, and someone who reads the docs.
-                Excludes: crypto, scope creep.
+                Includes: a live payments platform, a first-place capstone, and someone who reads the
+                docs. Excludes: scope creep.
               </p>
 
               <div className="mt-3 flex flex-col gap-2">
@@ -190,7 +185,7 @@ export function StoreHero() {
 
           {/* Tags */}
           <div className="panel p-3">
-            <p className="text-[12px] text-[#556772] light:text-muted-foreground">
+            <p className="text-[12px] text-muted-foreground">
               Popular user-defined tags for this product:
             </p>
             <div className="mt-2 flex flex-wrap gap-1">
@@ -220,28 +215,17 @@ export function StoreHero() {
       <section className="rounded-md border border-border bg-[hsl(var(--steam-panel))] p-4 ring-1 ring-white/5">
         <h2 className="text-lg font-semibold text-foreground">About this product</h2>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">
-          A full-stack developer who has already shipped software people pay for. I built and still
-          run a booking and payments platform for a real business, launched a product with cloud sync
-          and offline support, and led the evaluation work on a capstone that was judged first out
-          of more than fifty. I work well on a team, I take code review seriously, and I would
-          rather ask an obvious question than guess quietly.
+          A full-stack developer whose code already takes real payments. I built the booking and
+          payments platform behind thetripman.com and still maintain it, launched Bloom with offline
+          sync across devices, and on a capstone judged first of more than fifty, I found an
+          authentication hole in our live API and built the fix.
         </p>
-        <ul className="mt-4 grid gap-3 md:grid-cols-2">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <li
-                key={f.title}
-                className="flex gap-3 rounded-sm border border-border bg-white/5 p-3 ring-1 ring-white/10"
-              >
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--steam-link))]" />
-                <div>
-                  <p className="text-sm font-semibold text-foreground">{f.title}</p>
-                  <p className="text-xs leading-6 text-muted-foreground">{f.body}</p>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground marker:text-[hsl(var(--steam-link))]">
+          {features.map((f) => (
+            <li key={f.title}>
+              <span className="font-semibold text-foreground">{f.title}</span> {f.body}
+            </li>
+          ))}
         </ul>
       </section>
 

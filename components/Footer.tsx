@@ -18,7 +18,7 @@ const sections: { title: string; links: { href: string; label: string; external?
       { href: "/resume", label: "Resume" },
       { href: "/contact", label: "Contact" },
       { href: "/inventory", label: "Trading cards" },
-      { href: "/replay", label: "Year in Code 2025" },
+      { href: "/replay", label: "Year in Code" },
     ],
   },
 ];

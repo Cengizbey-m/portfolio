@@ -1,60 +1,33 @@
-# Le Pathétique (BearHacks 2026)
-
-**DevPost:** [devpost.com/software/le-pathetique](https://devpost.com/software/le-pathetique)
-**GitHub:** [github.com/Cengizbey-m/Le-Pathetique](https://github.com/Cengizbey-m/Le-Pathetique)
-
-A pretentious French food critic reviews your cooking out loud, then hands you three
-recipes to redeem yourself. Built solo at BearHacks 2026 over one weekend.
-
-## The pitch
-
-Upload a photo of whatever sad meal you are looking at. The app works out what is actually
-in it, then a French-accented voice delivers a critique somewhere between disappointment
-and fury. Then it offers a way out: three recipes tagged broke, decent, and fancy, so you
-can fix dinner at whatever budget you have.
-
 ## The pipeline
 
-1. Photo upload in the browser.
-2. **Google Cloud Vision** labels what is in the picture, so the model does not confidently
-   review a bouillabaisse when you are holding a granola bar.
-3. **Gemini Flash** takes the labels and the image and writes both the critique and the
-   three recipes in a single multimodal pass.
-4. **ElevenLabs** synthesizes the critique in a French accent.
-5. **Web Audio API** layers in sound effects generated in the browser, with no audio assets
-   to download.
+1. You upload a photo of your dinner in the browser.
+2. **Google Cloud Vision** labels what is in it.
+3. **Gemini Flash** sees the photo itself along with those labels. In one round trip it
+   checks whether the photo is one of the special cases that trigger an easter egg, writes
+   the critique in the chosen critic's voice, and writes three real recipes tiered broke,
+   decent and fancy. If Gemini misses a special case, the Vision labels act as a keyword
+   safety net.
+4. **ElevenLabs** reads the critique aloud in a French accent. If a critic's voice is
+   unavailable, the request retries with a backup voice and the interface says so instead
+   of failing silently.
+5. The **Web Audio API** generates the sound effects in the browser, so there are no audio
+   files to download.
 
-## The decision that saved the demo
+## Planning for a bad network
 
-Hackathon Wi-Fi is a coin flip and API keys have a habit of failing at 2 AM. I built an
-offline mock mode: if Vision or Gemini fails, the app falls back to canned but plausible
-critiques and recipes and the demo continues. Judges never see a spinner that does not
-resolve.
-
-That was the right call for the same reason it would be in production. A user-facing
-feature that depends on three third-party services needs a defined behaviour for when one
-of them is down.
+Hackathon demos happen in a crowded room on shared Wi-Fi. Started without API keys, the app
+switches to a mock mode and runs on canned critiques and recipes, so a dead connection does
+not have to end the demo. The spoken critique still needs ElevenLabs, but the critiques,
+recipes and easter eggs all keep working. Any feature built on three outside services needs
+a decision about what happens when one of them is gone, and I wanted mine made before the
+judges arrived.
 
 ## Other things I am happy with
 
-**Six personas, 13 easter eggs.** Repeat visits surface different critics with different
-voices and hidden interactions, which gives the demo replay value instead of one laugh.
+**Six critics, 13 easter eggs.** Some of the eggs unlock new critics: the Konami code brings
+in a rage-bot, and clicking the masthead seven times brings in a bear. A counter by the
+subscribe button shows how many of the 13 you have found.
 
-**A deliberately ugly interface.** Most hackathon projects share the same look: Tailwind
-defaults, soft shadows, gradient buttons. I went the other way with serif headlines, hard
-borders, and monochrome with a single ink-red accent. It stood out on a table of forty
-similar-looking laptops.
-
-**One call instead of two.** Gemini handles the visual analysis and the creative writing
-together, rather than chaining a separate vision model into an LLM. Fewer moving parts,
-less latency, fewer failure modes.
-
-## Tech
-
-Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, Google Cloud Vision, Gemini
-Flash, ElevenLabs, Web Audio API, Vercel.
-
-## Status
-
-Built solo at BearHacks 2026. A Vercel deployment exists but is still being cleaned up
-after the event, so the DevPost entry is the source of truth. The source is public.
+**An interface that looks like a newspaper.** Most hackathon projects share one look:
+Tailwind defaults, soft shadows, gradient buttons. I went the other way, with serif
+headlines, hard borders, and paper and ink colours with a single red accent.
