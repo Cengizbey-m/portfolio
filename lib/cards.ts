@@ -5,17 +5,55 @@ import { cards } from "@/data/cards";
 const STORAGE_KEY = "cengiz.cards.v1";
 const TIME_KEY = "cengiz.cards.time.v1";
 const EVENT_NAME = "card:dropped";
+const RESET_EVENT = "cards:reset";
 
 export type CardDropEvent = { id: string; at: number };
 
-function readOwned(): Record<string, number> {
-  if (typeof window === "undefined") return {};
+function readOwnedRaw(): string | null {
+  if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function parseOwned(raw: string | null): Record<string, number> {
+  try {
     return raw ? (JSON.parse(raw) as Record<string, number>) : {};
   } catch {
     return {};
   }
+}
+
+function readOwned(): Record<string, number> {
+  return parseOwned(readOwnedRaw());
+}
+
+let ownedSnapshot: { raw: string | null; owned: Record<string, number> } = {
+  raw: null,
+  owned: {},
+};
+
+/**
+ * Owned cards for React.useSyncExternalStore: the same object until the stored
+ * value changes, so reading it on every render cannot loop.
+ */
+export function getOwnedCardsSnapshot(): Record<string, number> {
+  const raw = readOwnedRaw();
+  if (raw !== ownedSnapshot.raw) ownedSnapshot = { raw, owned: parseOwned(raw) };
+  return ownedSnapshot.owned;
+}
+
+/** Calls `onChange` after a drop or a reset. Shaped for React.useSyncExternalStore. */
+export function subscribeCards(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener(EVENT_NAME, onChange);
+  window.addEventListener(RESET_EVENT, onChange);
+  return () => {
+    window.removeEventListener(EVENT_NAME, onChange);
+    window.removeEventListener(RESET_EVENT, onChange);
+  };
 }
 
 function writeOwned(map: Record<string, number>) {
@@ -80,4 +118,5 @@ export function resetCards() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
   window.localStorage.removeItem(TIME_KEY);
+  window.dispatchEvent(new Event(RESET_EVENT));
 }

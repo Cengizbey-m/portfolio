@@ -6,6 +6,7 @@ import { Bell, Trophy, Tag, Users, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { staticNotifications, type StaticNotification } from "@/data/notifications";
 import { sfx } from "@/lib/sound";
+import { useHydrated } from "@/lib/useHydrated";
 
 const ICONS: Record<StaticNotification["kind"], React.ComponentType<{ className?: string }>> = {
   achievement: Trophy,
@@ -32,14 +33,16 @@ function writeSet(s: Set<string>) {
   } catch { /* ignore */ }
 }
 
+const NOTHING_READ: ReadonlySet<string> = new Set();
+
 export function NotificationsMenu() {
   const [open, setOpen] = React.useState(false);
-  const [read, setRead] = React.useState<Set<string>>(new Set());
+  const hydrated = useHydrated();
+  // Read once on the client. Until hydration everything counts as unread, as on
+  // the server, so the badge cannot cause a hydration mismatch.
+  const [savedRead, setRead] = React.useState<ReadonlySet<string>>(readSet);
+  const read = hydrated ? savedRead : NOTHING_READ;
   const ref = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    setRead(readSet());
-  }, []);
 
   React.useEffect(() => {
     if (!open) return;

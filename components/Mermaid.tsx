@@ -5,10 +5,12 @@ import mermaid from "mermaid";
 
 let configured = false;
 
+/** The last render result, tagged with the chart it belongs to. */
+type Rendered = { chart: string; svg: string | null; error: string | null };
+
 export function Mermaid({ chart }: { chart: string }) {
   const id = React.useId();
-  const [svg, setSvg] = React.useState<string | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
+  const [rendered, setRendered] = React.useState<Rendered | null>(null);
 
   React.useEffect(() => {
     if (!configured) {
@@ -26,21 +28,31 @@ export function Mermaid({ chart }: { chart: string }) {
 
     async function run() {
       try {
-        const { svg } = await mermaid.render(`m-${id.replace(/:/g, "")}`, chart);
-        if (!cancelled) setSvg(svg);
+        const out = await mermaid.render(`m-${id.replace(/:/g, "")}`, chart);
+        if (!cancelled) setRendered({ chart, svg: out.svg, error: null });
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Mermaid render failed");
+        if (!cancelled) {
+          setRendered({
+            chart,
+            svg: null,
+            error: e instanceof Error ? e.message : "Mermaid render failed",
+          });
+        }
       }
     }
 
-    setSvg(null);
-    setError(null);
     run();
 
     return () => {
       cancelled = true;
     };
   }, [chart, id]);
+
+  // A result for an older chart counts as nothing yet, so a new chart shows the
+  // loading state again without resetting state inside the effect.
+  const current = rendered?.chart === chart ? rendered : null;
+  const svg = current?.svg ?? null;
+  const error = current?.error ?? null;
 
   if (error) {
     return (

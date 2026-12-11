@@ -4,6 +4,8 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { readStoredInt } from "@/lib/storage";
+import { useHydrated } from "@/lib/useHydrated";
 
 const SYMBOLS = ["{ }", "☕", "🐞", "/24", "▲", "🚀"];
 const BEST_KEY = "cengiz.cachematch.bestmoves.v1";
@@ -28,12 +30,11 @@ export function CacheMatch() {
   const [started, setStarted] = React.useState(false);
   const [won, setWon] = React.useState(false);
   const [seconds, setSeconds] = React.useState(0);
-  const [best, setBest] = React.useState<number | null>(null);
-
-  React.useEffect(() => {
-    const raw = window.localStorage.getItem(BEST_KEY);
-    if (raw) setBest(parseInt(raw, 10) || null);
-  }, []);
+  const hydrated = useHydrated();
+  // Fewest moves so far, saved in localStorage. Shown only after hydration so
+  // the first client render matches the server HTML.
+  const [savedBest, setBest] = React.useState<number | null>(() => readStoredInt(BEST_KEY));
+  const best = hydrated ? savedBest : null;
 
   // Timer (counts up while playing)
   React.useEffect(() => {
@@ -44,23 +45,20 @@ export function CacheMatch() {
 
   const matchedCount = deck.filter((c) => c.matched).length;
 
-  // Win detection
-  React.useEffect(() => {
-    if (started && !won && matchedCount === deck.length) {
-      setWon(true);
-      sfx.unlock();
-      unlock("memory-win");
-      setBest((prev) => {
-        const next = prev === null ? moves : Math.min(prev, moves);
-        try {
-          window.localStorage.setItem(BEST_KEY, String(next));
-        } catch {
-          /* ignore */
-        }
-        return next;
-      });
-    }
-  }, [matchedCount, deck.length, started, won, moves]);
+  function win(finalMoves: number) {
+    setWon(true);
+    sfx.unlock();
+    unlock("memory-win");
+    setBest((prev) => {
+      const next = prev === null ? finalMoves : Math.min(prev, finalMoves);
+      try {
+        window.localStorage.setItem(BEST_KEY, String(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }
 
   function reset() {
     setDeck(buildDeck());
@@ -100,6 +98,9 @@ export function CacheMatch() {
         cur.map((c, i) => (i === index || i === first ? { ...c, matched: true } : c))
       );
       setFirst(null);
+      // The last pair clears the board, so the win is handled here, in the
+      // click, rather than in an effect watching the matched count.
+      if (matchedCount + 2 === deck.length) win(moves + 1);
     } else {
       // No match, flip both back after a beat
       setLock(true);

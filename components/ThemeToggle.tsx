@@ -4,12 +4,12 @@ import * as React from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useHydrated } from "@/lib/useHydrated";
 
 export function ThemeToggle() {
   const { theme, setTheme, systemTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => setMounted(true), []);
+  // The theme is only known on the client: show the neutral label until hydrated.
+  const mounted = useHydrated();
 
   const current = theme === "system" ? systemTheme : theme;
   const isDark = current === "dark";

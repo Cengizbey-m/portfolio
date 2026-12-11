@@ -5,6 +5,8 @@ import { Bug, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { readStoredInt } from "@/lib/storage";
+import { useHydrated } from "@/lib/useHydrated";
 
 const ROUND_SECONDS = 30;
 const ROWS = 3;
@@ -27,72 +29,81 @@ export function WhackABug() {
   const [score, setScore] = React.useState(0);
   const [combo, setCombo] = React.useState(0);
   const [misses, setMisses] = React.useState(0);
-  const [high, setHigh] = React.useState(0);
+  const hydrated = useHydrated();
+  // Saved high score. Shown only after hydration so the first client render
+  // matches the server HTML.
+  const [savedHigh, setHigh] = React.useState(() => readStoredInt(HIGH_KEY) ?? 0);
+  const high = hydrated ? savedHigh : 0;
 
-  React.useEffect(() => {
-    const raw = window.localStorage.getItem(HIGH_KEY);
-    if (raw) setHigh(parseInt(raw, 10) || 0);
-  }, []);
+  // No game logic runs inside a state updater. React may call an updater more
+  // than once (it does in development), which counted whacks and misses twice
+  // or more and unlocked achievements in the middle of a render. The Effect
+  // Events below read the latest state instead.
+
+  // One spawn step: expire old moles, then fill some empty holes.
+  const onSpawnTick = React.useEffectEvent(() => {
+    const next = [...grid];
+    // Expire old
+    const now = performance.now();
+    let escaped = 0;
+    for (let i = 0; i < next.length; i++) {
+      const m = next[i];
+      if (m.kind !== "empty" && now - m.bornAt > m.ttl) {
+        // bug expired = miss
+        if (m.kind === "bug") escaped++;
+        next[i] = { kind: "empty" };
+      }
+    }
+    // Fill some empties
+    const empties = next
+      .map((m, i) => (m.kind === "empty" ? i : -1))
+      .filter((i) => i >= 0);
+    const target = Math.min(5, empties.length);
+    const want = Math.min(target, 3 + Math.floor(Math.random() * 2));
+    for (let k = 0; k < want; k++) {
+      if (!empties.length) break;
+      const idx = empties.splice(Math.floor(Math.random() * empties.length), 1)[0];
+      const isBug = Math.random() > 0.22;
+      next[idx] = isBug
+        ? { kind: "bug", bornAt: now, ttl: 1000 + Math.random() * 600 }
+        : { kind: "feature", bornAt: now, ttl: 900 + Math.random() * 500 };
+    }
+    setGrid(next);
+    if (escaped > 0) {
+      setMisses((x) => x + escaped);
+      setCombo(0);
+    }
+  });
 
   // Spawn loop
   React.useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => {
-      setGrid((g) => {
-        const next = [...g];
-        // Expire old
-        const now = performance.now();
-        for (let i = 0; i < next.length; i++) {
-          const m = next[i];
-          if (m.kind !== "empty" && now - m.bornAt > m.ttl) {
-            // bug expired = miss
-            if (m.kind === "bug") {
-              setMisses((x) => x + 1);
-              setCombo(0);
-            }
-            next[i] = { kind: "empty" };
-          }
-        }
-        // Fill some empties
-        const empties = next
-          .map((m, i) => (m.kind === "empty" ? i : -1))
-          .filter((i) => i >= 0);
-        const target = Math.min(5, empties.length);
-        const want = Math.min(target, 3 + Math.floor(Math.random() * 2));
-        for (let k = 0; k < want; k++) {
-          if (!empties.length) break;
-          const idx = empties.splice(Math.floor(Math.random() * empties.length), 1)[0];
-          const isBug = Math.random() > 0.22;
-          next[idx] = isBug
-            ? { kind: "bug", bornAt: now, ttl: 1000 + Math.random() * 600 }
-            : { kind: "feature", bornAt: now, ttl: 900 + Math.random() * 500 };
-        }
-        return next;
-      });
-    }, 380);
+    const id = setInterval(() => onSpawnTick(), 380);
     return () => clearInterval(id);
   }, [running]);
 
-  // Timer
+  // End of the round: the high score and the achievement use the final score.
+  const onTimeUp = React.useEffectEvent(() => {
+    setRunning(false);
+    sfx.arcadeOver();
+    if (score > high) {
+      setHigh(score);
+      try { window.localStorage.setItem(HIGH_KEY, String(score)); } catch {/* ignore */}
+    }
+    if (score >= 30) unlock("whack-30");
+    setGrid(emptyGrid());
+  });
+
+  // Timer. The round ends inside the tick that reaches zero, so no effect has
+  // to react to `time` hitting 0 afterwards.
   React.useEffect(() => {
     if (!running) return;
-    if (time <= 0) {
-      setRunning(false);
-      sfx.arcadeOver();
-      setScore((s) => {
-        if (s > high) {
-          setHigh(s);
-          try { window.localStorage.setItem(HIGH_KEY, String(s)); } catch {/* ignore */}
-        }
-        if (s >= 30) unlock("whack-30");
-        return s;
-      });
-      setGrid(emptyGrid());
-      return;
-    }
-    const id = setTimeout(() => setTime((t) => t - 1), 1000);
+    const id = setTimeout(() => {
+      setTime((t) => t - 1);
+      if (time <= 1) onTimeUp();
+    }, 1000);
     return () => clearTimeout(id);
-  }, [time, running, high]);
+  }, [time, running]);
 
   function start() {
     setScore(0);
@@ -107,21 +118,22 @@ export function WhackABug() {
 
   function whack(i: number) {
     if (!running) return;
+    // Decide from the grid on screen; the updater below only clears the hole.
+    const m = grid[i];
+    if (m.kind === "empty") return;
+    if (m.kind === "bug") {
+      sfx.arcadeEat();
+      setCombo((c) => c + 1);
+      setScore((s) => s + 1 + Math.floor(combo / 3));
+    } else {
+      sfx.arcadeOver();
+      setMisses((x) => x + 1);
+      setCombo(0);
+      setScore((s) => Math.max(0, s - 2));
+    }
     setGrid((g) => {
       const next = [...g];
-      const m = next[i];
-      if (m.kind === "bug") {
-        sfx.arcadeEat();
-        setCombo((c) => c + 1);
-        setScore((s) => s + 1 + Math.floor(combo / 3));
-        next[i] = { kind: "empty" };
-      } else if (m.kind === "feature") {
-        sfx.arcadeOver();
-        setMisses((x) => x + 1);
-        setCombo(0);
-        setScore((s) => Math.max(0, s - 2));
-        next[i] = { kind: "empty" };
-      }
+      next[i] = { kind: "empty" };
       return next;
     });
   }

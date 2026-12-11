@@ -7,21 +7,20 @@ import { cn } from "@/lib/utils";
 import { isMuted, setMuted, onMuteChange, sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
 
+// Sound is off on the server and during hydration; the stored choice is read after.
+const mutedOnServer = () => true;
+
 // Steam's bottom bar, minus the fake "Installing portfolio.exe" download that
 // used to animate here. It moved in the corner of every page and made people
 // wonder whether something was actually downloading.
 export function StatusBar() {
-  const [muted, setMutedState] = React.useState(true);
-
-  React.useEffect(() => {
-    setMutedState(isMuted());
-    return onMuteChange(setMutedState);
-  }, []);
+  // The mute flag lives in localStorage; setMuted() fires the event that
+  // onMuteChange listens to, which keeps this in sync.
+  const muted = React.useSyncExternalStore(onMuteChange, isMuted, mutedOnServer);
 
   function toggleMute() {
     const next = !muted;
     setMuted(next);
-    setMutedState(next);
     if (!next) sfx.click();
     unlock("toggle-mute");
   }

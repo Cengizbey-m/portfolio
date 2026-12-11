@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { useHydrated } from "@/lib/useHydrated";
 
 type LibraryItem = {
   kind: "project" | "arcade";
@@ -125,19 +126,24 @@ function projectToItem(p: Project): LibraryItem {
 const categoryFilters = ["All", "Projects", "Arcade", "Web", "AI/ML"] as const;
 type CategoryFilter = (typeof categoryFilters)[number];
 
+function readQueryParam(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
 export function LibraryShell() {
   const allItems = React.useMemo<LibraryItem[]>(
     () => [...projects.map(projectToItem), ...ARCADE_ITEMS],
     []
   );
-  const [query, setQuery] = React.useState("");
+  const hydrated = useHydrated();
+  // The store bar's search box lands here as /library?q=term. The term is read
+  // once on the client and applied after hydration, so the first client render
+  // matches the server HTML. Typing in the search box replaces it.
+  const [urlQuery] = React.useState(readQueryParam);
+  const [typedQuery, setTypedQuery] = React.useState<string | null>(null);
+  const query = typedQuery ?? (hydrated ? urlQuery : "");
   const [category, setCategory] = React.useState<CategoryFilter>("All");
-
-  // The store bar's search box lands here as /library?q=term.
-  React.useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) setQuery(q);
-  }, []);
   const [activeSlug, setActiveSlug] = React.useState<string>(allItems[0]?.slug ?? "");
 
   const filtered = React.useMemo(() => {
@@ -153,11 +159,11 @@ export function LibraryShell() {
     });
   }, [allItems, query, category]);
 
-  React.useEffect(() => {
-    if (filtered.length && !filtered.some((f) => f.slug === activeSlug)) {
-      setActiveSlug(filtered[0].slug);
-    }
-  }, [filtered, activeSlug]);
+  // When a search or filter hides the selected item, select the first match.
+  // Adjusted during render rather than in an effect, so there is no extra commit.
+  if (filtered.length && !filtered.some((f) => f.slug === activeSlug)) {
+    setActiveSlug(filtered[0].slug);
+  }
 
   const active = filtered.find((it) => it.slug === activeSlug) ?? filtered[0];
 
@@ -187,7 +193,7 @@ export function LibraryShell() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => setTypedQuery(e.target.value)}
               placeholder="Search library..."
               className="h-9 w-full rounded-sm bg-black/30 pl-8 pr-3 text-sm text-foreground placeholder:text-muted-foreground/70 ring-1 ring-white/10 focus:outline-none focus:ring-[hsl(var(--steam-link))]"
             />

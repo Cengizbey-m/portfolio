@@ -5,6 +5,8 @@ import { Rocket, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { readStoredInt } from "@/lib/storage";
+import { useHydrated } from "@/lib/useHydrated";
 
 const BEST_KEY = "cengiz.shipit.best.v1";
 const BASE_SPEED = 55; // % of track per second
@@ -17,7 +19,11 @@ export function ShipItReflex() {
   const [score, setScore] = React.useState(0);
   const [streak, setStreak] = React.useState(0);
   const [lives, setLives] = React.useState(3);
-  const [best, setBest] = React.useState(0);
+  const hydrated = useHydrated();
+  // Saved best score. Shown only after hydration so the first client render
+  // matches the server HTML.
+  const [savedBest, setBest] = React.useState(() => readStoredInt(BEST_KEY) ?? 0);
+  const best = hydrated ? savedBest : 0;
   const [running, setRunning] = React.useState(false);
   const [result, setResult] = React.useState<"hit" | "miss" | null>(null);
 
@@ -28,18 +34,15 @@ export function ShipItReflex() {
   const lastRef = React.useRef<number | null>(null);
   const runningRef = React.useRef(false);
 
-  React.useEffect(() => {
-    const raw = window.localStorage.getItem(BEST_KEY);
-    if (raw) setBest(parseInt(raw, 10) || 0);
-  }, []);
-
   const stopLoop = React.useCallback(() => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
     lastRef.current = null;
   }, []);
 
-  const loop = React.useCallback((t: number) => {
+  // A named function expression: each frame schedules `frame` itself, so the
+  // callback never reads `loop` before that variable is declared.
+  const loop = React.useCallback(function frame(t: number) {
     if (!runningRef.current) return;
     if (lastRef.current === null) lastRef.current = t;
     const dt = (t - lastRef.current) / 1000;
@@ -54,7 +57,7 @@ export function ShipItReflex() {
     }
     posRef.current = p;
     setPos(p);
-    rafRef.current = requestAnimationFrame(loop);
+    rafRef.current = requestAnimationFrame(frame);
   }, []);
 
   const startLoop = React.useCallback(() => {

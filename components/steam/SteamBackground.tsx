@@ -3,22 +3,26 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { profile } from "@/data/profile";
+import { useHydrated } from "@/lib/useHydrated";
+
+// Only load/autoplay the (multi-MB) video on larger screens, and respect
+// reduced-motion. Mobile gets a lightweight gradient instead, better for
+// data, battery, and Core Web Vitals.
+function deviceSuitsVideo(): boolean {
+  if (typeof window === "undefined") return false;
+  const desktop = window.matchMedia("(min-width: 768px)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return desktop && !reduced;
+}
 
 export function SteamBackground() {
   const bg = profile.background;
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  const [useVideo, setUseVideo] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-    // Only load/autoplay the (multi-MB) video on larger screens, and respect
-    // reduced-motion. Mobile gets a lightweight gradient instead, better for
-    // data, battery, and Core Web Vitals.
-    const desktop = window.matchMedia("(min-width: 768px)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setUseVideo(desktop && !reduced && bg?.type === "video" && !!bg?.src);
-  }, [bg]);
+  const mounted = useHydrated();
+  // Checked once per mount on the client. Video and light wash both stay off
+  // until hydration, so the server HTML and the first client render match.
+  const [videoSuitsDevice] = React.useState(deviceSuitsVideo);
+  const useVideo = mounted && videoSuitsDevice && bg?.type === "video" && !!bg?.src;
 
   const isLight = mounted && resolvedTheme === "light";
 

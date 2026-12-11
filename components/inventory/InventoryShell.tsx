@@ -6,10 +6,10 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { cards as deck } from "@/data/cards";
 import {
-  getOwnedCards,
   getActiveSeconds,
-  onCardDrop,
+  getOwnedCardsSnapshot,
   resetCards,
+  subscribeCards,
   tryDrop,
 } from "@/lib/cards";
 import { TradingCardArt } from "@/components/cards/TradingCardArt";
@@ -17,6 +17,23 @@ import { unlock } from "@/lib/achievements";
 import { sfx } from "@/lib/sound";
 
 const DROP_INTERVAL_S = 90;
+
+// The server has no localStorage, so it renders an empty inventory. Hydration
+// uses the same values, then the stored ones take over.
+const NO_CARDS: Record<string, number> = {};
+const ownedOnServer = () => NO_CARDS;
+const activeSecondsOnServer = () => 0;
+
+// CardDropProvider saves the active time once a second, so poll at that rate.
+// A reset clears it, so re-read right away then too.
+function subscribeActiveSeconds(onChange: () => void) {
+  const tick = window.setInterval(onChange, 1000);
+  const off = subscribeCards(onChange);
+  return () => {
+    window.clearInterval(tick);
+    off();
+  };
+}
 
 function fmtTime(s: number) {
   const m = Math.floor(s / 60);
@@ -26,19 +43,15 @@ function fmtTime(s: number) {
 }
 
 export function InventoryShell() {
-  const [owned, setOwned] = React.useState<Record<string, number>>({});
-  const [activeS, setActiveS] = React.useState(0);
+  const owned = React.useSyncExternalStore(subscribeCards, getOwnedCardsSnapshot, ownedOnServer);
+  const activeS = React.useSyncExternalStore(
+    subscribeActiveSeconds,
+    getActiveSeconds,
+    activeSecondsOnServer
+  );
 
   React.useEffect(() => {
     unlock("open-inventory");
-    setOwned(getOwnedCards());
-    setActiveS(getActiveSeconds());
-    const tick = setInterval(() => setActiveS(getActiveSeconds()), 1000);
-    const off = onCardDrop(() => setOwned(getOwnedCards()));
-    return () => {
-      clearInterval(tick);
-      off();
-    };
   }, []);
 
   const ownedCount = Object.keys(owned).length;
@@ -95,9 +108,8 @@ export function InventoryShell() {
               variant="secondary"
               onClick={() => {
                 sfx.click();
+                // Fires the reset event, so both counts above re-read as empty.
                 resetCards();
-                setOwned({});
-                setActiveS(0);
               }}
               className="normal-case tracking-normal font-medium"
             >

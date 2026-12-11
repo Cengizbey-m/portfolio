@@ -4,6 +4,8 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { readStoredInt } from "@/lib/storage";
+import { useHydrated } from "@/lib/useHydrated";
 
 const COLS = 24;
 const ROWS = 18;
@@ -40,7 +42,11 @@ export function SnakeGame() {
   const [running, setRunning] = React.useState(false);
   const [over, setOver] = React.useState(false);
   const [score, setScore] = React.useState(0);
-  const [high, setHigh] = React.useState(0);
+  const hydrated = useHydrated();
+  // Saved high score. Shown only after hydration so the first client render
+  // matches the server HTML.
+  const [savedHigh, setHigh] = React.useState(() => readStoredInt(HIGH_KEY) ?? 0);
+  const high = hydrated ? savedHigh : 0;
   const [foodMsg, setFoodMsg] = React.useState<string>(COMMIT_MSGS[0]);
 
   const stateRef = React.useRef({
@@ -53,12 +59,6 @@ export function SnakeGame() {
     pendingDir: "right" as Dir,
     food: { x: 14, y: 9 } as Cell,
   });
-
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    const raw = window.localStorage.getItem(HIGH_KEY);
-    if (raw) setHigh(parseInt(raw, 10) || 0);
-  }, []);
 
   const draw = React.useCallback(() => {
     const canvas = canvasRef.current;
@@ -117,56 +117,55 @@ export function SnakeGame() {
     draw();
   }, [draw]);
 
+  // One game step. An Effect Event reads the latest score and high score, so
+  // the high score and the achievement are handled here instead of inside a
+  // state updater, which React may call more than once.
+  const onTick = React.useEffectEvent(() => {
+    const st = stateRef.current;
+    st.dir = st.pendingDir;
+    const head = st.snake[0];
+    const next: Cell = {
+      x: head.x + (st.dir === "left" ? -1 : st.dir === "right" ? 1 : 0),
+      y: head.y + (st.dir === "up" ? -1 : st.dir === "down" ? 1 : 0),
+    };
+
+    if (
+      next.x < 0 ||
+      next.x >= COLS ||
+      next.y < 0 ||
+      next.y >= ROWS ||
+      st.snake.some((s) => s.x === next.x && s.y === next.y)
+    ) {
+      setRunning(false);
+      setOver(true);
+      sfx.arcadeOver();
+      if (score > high) {
+        setHigh(score);
+        try {
+          window.localStorage.setItem(HIGH_KEY, String(score));
+        } catch {/* ignore */}
+      }
+      return;
+    }
+
+    st.snake.unshift(next);
+    if (next.x === st.food.x && next.y === st.food.y) {
+      setScore((s) => s + 1);
+      if (score + 1 >= 50) unlock("snake-score-50");
+      sfx.arcadeEat();
+      st.food = randomFood(st.snake);
+      setFoodMsg(COMMIT_MSGS[Math.floor(Math.random() * COMMIT_MSGS.length)]);
+    } else {
+      st.snake.pop();
+    }
+    draw();
+  });
+
   React.useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => {
-      const st = stateRef.current;
-      st.dir = st.pendingDir;
-      const head = st.snake[0];
-      const next: Cell = {
-        x: head.x + (st.dir === "left" ? -1 : st.dir === "right" ? 1 : 0),
-        y: head.y + (st.dir === "up" ? -1 : st.dir === "down" ? 1 : 0),
-      };
-
-      if (
-        next.x < 0 ||
-        next.x >= COLS ||
-        next.y < 0 ||
-        next.y >= ROWS ||
-        st.snake.some((s) => s.x === next.x && s.y === next.y)
-      ) {
-        setRunning(false);
-        setOver(true);
-        sfx.arcadeOver();
-        setScore((sc) => {
-          if (sc > high) {
-            setHigh(sc);
-            try {
-              window.localStorage.setItem(HIGH_KEY, String(sc));
-            } catch {/* ignore */}
-          }
-          return sc;
-        });
-        return;
-      }
-
-      st.snake.unshift(next);
-      if (next.x === st.food.x && next.y === st.food.y) {
-        setScore((s) => {
-          const ns = s + 1;
-          if (ns >= 50) unlock("snake-score-50");
-          return ns;
-        });
-        sfx.arcadeEat();
-        st.food = randomFood(st.snake);
-        setFoodMsg(COMMIT_MSGS[Math.floor(Math.random() * COMMIT_MSGS.length)]);
-      } else {
-        st.snake.pop();
-      }
-      draw();
-    }, TICK_MS);
+    const id = setInterval(() => onTick(), TICK_MS);
     return () => clearInterval(id);
-  }, [running, draw, high]);
+  }, [running]);
 
   const reset = React.useCallback(() => {
     stateRef.current.snake = [

@@ -4,6 +4,8 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { readStoredInt } from "@/lib/storage";
+import { useHydrated } from "@/lib/useHydrated";
 
 const BEST_KEY = "cengiz.packetecho.best.v1";
 
@@ -23,7 +25,11 @@ function randPad() {
 export function PacketEcho() {
   const [phase, setPhase] = React.useState<Phase>("idle");
   const [level, setLevel] = React.useState(0);
-  const [best, setBest] = React.useState(0);
+  const hydrated = useHydrated();
+  // Saved best length. Shown only after hydration so the first client render
+  // matches the server HTML.
+  const [savedBest, setBest] = React.useState(() => readStoredInt(BEST_KEY) ?? 0);
+  const best = hydrated ? savedBest : 0;
   const [active, setActive] = React.useState<number | null>(null);
 
   const seqRef = React.useRef<number[]>([]);
@@ -34,11 +40,6 @@ export function PacketEcho() {
   React.useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
-
-  React.useEffect(() => {
-    const raw = window.localStorage.getItem(BEST_KEY);
-    if (raw) setBest(parseInt(raw, 10) || 0);
-  }, []);
 
   const clearTimers = React.useCallback(() => {
     timers.current.forEach((t) => window.clearTimeout(t));

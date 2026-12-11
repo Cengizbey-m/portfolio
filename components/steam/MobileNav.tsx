@@ -31,9 +31,14 @@ export function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
 
-  React.useEffect(() => {
+  // Close the drawer when the route changes. Adjusting state during render
+  // instead of in an effect means no frame shows the new page under an open
+  // drawer.
+  const [lastPathname, setLastPathname] = React.useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   React.useEffect(() => {
     if (!open) return;

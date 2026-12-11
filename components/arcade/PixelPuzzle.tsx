@@ -5,6 +5,7 @@ import { Upload, Shuffle, Eye, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
+import { useHydrated } from "@/lib/useHydrated";
 
 /**
  * Classic sliding tile puzzle. The board is N x N tiles with the last one
@@ -24,6 +25,19 @@ const DEFAULT_IMAGE = "/images/tripman/tm-1.webp";
 const BEST_KEY = "cengiz.puzzle.best.v1";
 
 type Board = number[]; // value = original tile index, last index = blank
+
+const NO_BEST: Record<string, number> = {};
+
+/** Fewest moves per board size, as saved in localStorage. */
+function readBestMoves(): Record<string, number> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(BEST_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
 
 function solvedBoard(n: number): Board {
   return Array.from({ length: n * n }, (_, i) => i);
@@ -77,21 +91,15 @@ export function PixelPuzzle() {
   const [started, setStarted] = React.useState(false);
   const [won, setWon] = React.useState(false);
   const [peek, setPeek] = React.useState(false);
-  const [best, setBest] = React.useState<Record<string, number>>({});
+  const hydrated = useHydrated();
+  // Shown only after hydration so the first client render matches the server HTML.
+  const [savedBest, setBest] = React.useState<Record<string, number>>(readBestMoves);
+  const best = hydrated ? savedBest : NO_BEST;
 
   const fileRef = React.useRef<HTMLInputElement>(null);
   const objectUrlRef = React.useRef<string | null>(null);
 
   const blankValue = size * size - 1;
-
-  React.useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(BEST_KEY);
-      if (raw) setBest(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
-  }, []);
 
   // Release the blob URL when we swap images or unmount.
   React.useEffect(() => {
