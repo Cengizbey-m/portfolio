@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 
 type State =
@@ -18,11 +19,36 @@ function isValidEmail(input: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input);
 }
 
+// The name goes into the email subject, so no control characters (line breaks
+// included) and no more than a name's worth of text.
+function cleanName(input: string) {
+  return input.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 100);
+}
+
+// Best effort rate limit, kept in this server instance's memory: a cold start
+// resets it and separate instances count separately. It still stops a script
+// from looping on the form and using up the Resend quota.
+const WINDOW_MS = 10 * 60 * 1000;
+const PER_SENDER = 3;
+const PER_INSTANCE = 20;
+const bySender = new Map<string, number[]>();
+let allSends: number[] = [];
+
+function allowSend(sender: string, now = Date.now()) {
+  allSends = allSends.filter((t) => now - t < WINDOW_MS);
+  const mine = (bySender.get(sender) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (mine.length >= PER_SENDER || allSends.length >= PER_INSTANCE) return false;
+  if (bySender.size > 500) bySender.clear();
+  bySender.set(sender, [...mine, now]);
+  allSends.push(now);
+  return true;
+}
+
 export async function sendContactEmail(
   _prev: State,
   formData: FormData
 ): Promise<State> {
-  const name = String(formData.get("name") ?? "").trim();
+  const name = cleanName(String(formData.get("name") ?? ""));
   const email = String(formData.get("email") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
   const website = String(formData.get("website") ?? "").trim();
@@ -36,7 +62,7 @@ export async function sendContactEmail(
   if (message.length > 4000) {
     return { status: "error", message: "Message is too long (max 4000 characters)." };
   }
-  if (email && !isValidEmail(email)) {
+  if (email && (email.length > 254 || !isValidEmail(email))) {
     return { status: "error", message: "Please enter a valid email address." };
   }
 
@@ -49,6 +75,17 @@ export async function sendContactEmail(
       status: "error",
       message:
         "The contact form is temporarily unavailable. Please email me directly (or reach out on LinkedIn).",
+    };
+  }
+
+  // Vercel sets x-forwarded-for to the visitor's address and overwrites any
+  // value the visitor sends, so it can't be faked to dodge the limit.
+  const h = await headers();
+  const sender = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (!allowSend(sender)) {
+    return {
+      status: "error",
+      message: "That's a few messages in a short time. Please wait a few minutes, or email me directly.",
     };
   }
 
@@ -66,23 +103,11 @@ export async function sendContactEmail(
     // If we don't check this, the UI can show "Sent" even when delivery failed.
     if ((result as { error?: unknown }).error) {
       const err = (result as { error?: unknown }).error as ResendApiError;
-      if (process.env.NODE_ENV !== "production") {
-        // Don't print secrets; just enough to debug locally.
-        console.error("Resend error:", err);
-      }
-
-      // Common: Resend testing-mode restriction
-      if (
-        err?.statusCode === 403 &&
-        err?.name === "validation_error" &&
-        typeof err.message === "string" &&
-        err.message.includes("You can only send testing emails")
-      ) {
-        return {
-          status: "error",
-          message:
-            "Email is still in Resend testing mode. To enable sending, verify a domain in Resend (Domains) or set CONTACT_TO_EMAIL to your Resend account email for testing.",
-        };
+      // The reason goes to the server log (Vercel Logs), never to the visitor:
+      // Resend's messages name settings and addresses.
+      console.error("Contact form: Resend refused the message", err?.statusCode, err?.name);
+      if (process.env.NODE_ENV !== "production" && err?.message) {
+        return { status: "error", message: `Resend: ${err.message}` };
       }
 
       return {
