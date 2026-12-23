@@ -9,3 +9,15 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      # react and react-dom have to move together: the react-dom bump on its own
+      # failed the build (Dec 2026).
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+    ignore:
+      # Node types follow the Node version CI and Vercel run (24), not the newest release.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Next.js 16 type-checks with TypeScript 5; the TypeScript 7 bump failed CI.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
