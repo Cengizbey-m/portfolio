@@ -145,7 +145,10 @@ export function ActivityBox({ slug }: { slug: string }) {
   if (!s) return null;
   const rows: [string, string][] = [
     ["My commits", s.totalCommits !== s.commits ? `${s.commits} of ${s.totalCommits}` : String(s.commits)],
-    ["First commit", formatDate(s.first)],
+    // "in this repo": the git log only covers this repository, so the label must
+    // not read as the project's start date (TheTripMan's page says since Aug 2025;
+    // its repo history starts in Oct 2025).
+    ["First commit in this repo", formatDate(s.first)],
     ["Latest commit", formatDate(s.last)],
   ];
   return (
