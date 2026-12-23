@@ -1,17 +1,18 @@
-# Portfolio — Muhammed Cengiz
+# Portfolio: Muhammed Cengiz
 
-Steam-inspired developer portfolio built with **Next.js (App Router) + TypeScript + Tailwind**.
-Recruiter-first profile, a project "library", a hire-me "store", and a browser arcade.
+My portfolio at [muhammedcengiz.vercel.app](https://muhammedcengiz.vercel.app), built like a Steam page because recruiters
+deserve a little fun too. There's a profile, a project "library", a "hire me" store page and a browser arcade with six
+mini-games (yes, one of them is about subnetting). Built with **Next.js (App Router), TypeScript and Tailwind**.
 
 ## Site map
 
 | Route | What it is |
 | --- | --- |
-| `/` | Profile — hero with links/resume, featured project, projects, skills, about, comments |
+| `/` | Profile: hero with links and resume, featured project, projects, skills, about, comments |
 | `/library` | Steam-style catalog of projects + mini-games (master/detail) |
-| `/library/arcade` | Arcade hub — 6 mini-games |
+| `/library/arcade` | Arcade hub with 6 mini-games |
 | `/library/arcade/{snake,subnet,whack,match,shipit,echo}` | Individual games |
-| `/store` | "Hire me" — Steam store page |
+| `/store` | "Hire me", as a Steam store page |
 | `/projects/[slug]` | Project case studies (MDX) |
 | `/resume`, `/contact`, `/about` | Resume PDF, contact form, full bio |
 
@@ -50,10 +51,10 @@ npm run build
 ## Where to edit content
 
 ### Your info (name, role, links, availability)
-- `data/profile.ts` — name, role, tagline, status, links (GitHub/LinkedIn/email/resume), education, featured project
-- `data/cv.ts` — bio paragraphs, education + coursework, certificates, timeline
-- `data/skills.ts` — skill groups (shown as the profile "Skills" panel) + top-skills chips
-- `data/reviews.ts` — testimonials shown as profile "Comments"
+- `data/profile.ts`: name, role, tagline, status, links (GitHub/LinkedIn/email/resume), education, featured project
+- `data/cv.ts`: bio paragraphs, education + coursework, certificates, timeline
+- `data/skills.ts`: skill groups (shown as the profile "Skills" panel) + top-skills chips
+- `data/reviews.ts`: testimonials shown as profile "Comments"
 
 ### Avatar / banner / background
 - `public/steam/avatar.jpg`, `public/steam/banner.jpg`
@@ -106,7 +107,7 @@ Two things to preserve when editing:
   console.log((h / (297 / 25.4 * 96) * 100).toFixed(1) + '% of A4');
   ```
 
-  Aim for 96–98%. At 100% a one-line reflow silently spills onto page two.
+  Aim for 96 to 98%. At 100% a one-line reflow silently spills onto page two.
 
 ## Contact form (Resend)
 
@@ -132,6 +133,6 @@ Production (Vercel): Project → Settings → Environment Variables → add the 
    - Resend vars if you want the form to send email
 4. Deploy
 
-## Notes (client confidentiality)
+## A note on TheTripMan
 
-For client work like **TheTripMan**, keep production code private and only include safe screenshots and high-level architecture notes.
+Its production code stays private. The portfolio only shows safe screenshots and high-level architecture notes.
