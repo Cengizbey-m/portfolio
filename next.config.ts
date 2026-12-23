@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Off on purpose. With Turbopack's build cache on (the default in Next 16.4),
+    // Vercel restored the previous build's cache and shipped the old compiled
+    // app/globals.css with an otherwise new build (Dec 2026). The site is small,
+    // so a clean compile on every deploy costs little.
+    turbopackFileSystemCacheForBuild: false,
+  },
   // Printed in the footer: which commit is live and when it was built.
   env: {
     BUILD_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? "",
