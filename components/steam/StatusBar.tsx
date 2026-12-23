@@ -34,7 +34,7 @@ export function StatusBar() {
         <Link
           href="/contact"
           title="Have a role or a project in mind? Tell me about it."
-          className="inline-flex items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
+          className="inline-flex min-h-6 items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />
           <span className="hidden sm:inline">Add a project</span>
@@ -46,7 +46,7 @@ export function StatusBar() {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? "Enable sound effects" : "Mute sound effects"}
-            className="inline-flex items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
+            className="inline-flex min-h-6 items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
           >
             {muted ? <VolumeX className="h-3.5 w-3.5" aria-hidden /> : <Volume2 className="h-3.5 w-3.5" aria-hidden />}
             <span className="hidden sm:inline">{muted ? "Sound off" : "Sound on"}</span>

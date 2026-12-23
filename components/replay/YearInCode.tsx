@@ -70,8 +70,8 @@ export function YearInCode() {
       <UnlockOnMount id="watched-replay" />
 
       <header className="panel p-5 sm:p-6">
-        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-          <Link href="/" className="hover:text-white">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+          <Link href="/" className="hover:text-white light:hover:text-foreground">
             Profile
           </Link>
           <span className="px-1.5">&gt;</span>
@@ -80,14 +80,14 @@ export function YearInCode() {
         <h1 className="mt-1 text-[28px] font-normal leading-tight text-white light:text-foreground sm:text-[34px]">
           Year in Code {year.year}
         </h1>
-        <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+        <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
           Steam Replay, except the playtime is commits. Every number on this page comes from the git history of my projects,
           counted on {formatDate(activity.syncedAt)}. Only my own commits count, so Feather shows my share of a team repo.
         </p>
         <dl className="mt-5 grid grid-cols-2 gap-y-4 border-t border-white/5 pt-4 sm:grid-cols-4 light:border-border">
           {summary.map(([k, v]) => (
             <div key={k} className="pr-3">
-              <dt className="text-[13px] text-[#8f98a0]">{k}</dt>
+              <dt className="text-[13px] text-muted-foreground">{k}</dt>
               <dd className="mt-0.5 text-[26px] font-light leading-tight text-white light:text-foreground">{v}</dd>
             </div>
           ))}
@@ -99,7 +99,7 @@ export function YearInCode() {
         <h2 id="by-month" className="profile-heading">
           Month by month
         </h2>
-        <p className="mt-1 text-[14px] text-[#8f98a0]">
+        <p className="mt-1 text-[14px] text-muted-foreground">
           Busiest month: {monthLong(Number(peak.month.slice(5)) - 1)}, with {peak.commits} commits. Hover or tab through the bars
           for each month.
         </p>
@@ -109,7 +109,7 @@ export function YearInCode() {
             {ticks.map((t) => (
               <span
                 key={t}
-                className="absolute right-0 translate-y-1/2 text-[11px] tabular-nums text-[#8f98a0]"
+                className="absolute right-0 translate-y-1/2 text-[11px] tabular-nums text-muted-foreground"
                 style={{ bottom: `${(t / top) * 100}%` }}
               >
                 {t}
@@ -137,7 +137,7 @@ export function YearInCode() {
                         style={{ height: `${h}%` }}
                       >
                         {isPeak ? (
-                          <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[12px] text-[#c6d4df] light:text-foreground" aria-hidden>
+                          <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[12px] text-foreground" aria-hidden>
                             {m.commits}
                           </span>
                         ) : null}
@@ -148,7 +148,7 @@ export function YearInCode() {
                         style={{ bottom: `calc(${h}% + 8px)` }}
                       >
                         <strong className="font-semibold text-white light:text-foreground">{m.commits} commits</strong>
-                        <span className="ml-1.5 text-[#8f98a0]">{name}</span>
+                        <span className="ml-1.5 text-muted-foreground">{name}</span>
                       </span>
                     </span>
                   </li>
@@ -157,7 +157,7 @@ export function YearInCode() {
             </ol>
           </div>
           <span aria-hidden />
-          <div className="mt-2 grid grid-cols-12 text-center text-[11px] text-[#8f98a0]" aria-hidden>
+          <div className="mt-2 grid grid-cols-12 text-center text-[11px] text-muted-foreground" aria-hidden>
             {months.map((m) => (
               <span key={m.month}>{monthName(Number(m.month.slice(5)) - 1).slice(0, 1)}</span>
             ))}
@@ -165,15 +165,15 @@ export function YearInCode() {
         </div>
 
         <details className="mt-4 text-[13px]">
-          <summary className="cursor-pointer text-[#66c0f4] hover:text-white">Show the numbers as a table</summary>
+          <summary className="cursor-pointer text-[hsl(var(--steam-link))] hover:text-white light:hover:text-foreground">Show the numbers as a table</summary>
           <table className="mt-2 w-full max-w-sm border-collapse text-left">
             <thead>
-              <tr className="border-b border-white/10 text-[#8f98a0] light:border-border">
+              <tr className="border-b border-white/10 text-muted-foreground light:border-border">
                 <th className="py-1 font-normal">Month</th>
                 <th className="py-1 text-right font-normal">Commits</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-[#c6d4df] light:text-foreground">
+            <tbody className="tabular-nums text-foreground">
               {months.map((m) => (
                 <tr key={m.month} className="border-b border-white/5 light:border-border/60">
                   <td className="py-1">{monthName(Number(m.month.slice(5)) - 1)}</td>
@@ -184,7 +184,7 @@ export function YearInCode() {
           </table>
         </details>
 
-        <p className="mt-4 text-[14px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+        <p className="mt-4 text-[14px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
           Busiest day: {formatDate(year.busiestDay.date)}, {year.busiestDay.commits} commits. {BUSIEST_NOTE}
         </p>
       </section>
@@ -194,13 +194,13 @@ export function YearInCode() {
         <h2 id="by-project" className="profile-heading">
           Where the commits went
         </h2>
-        <p className="mt-1 text-[14px] text-[#8f98a0]">The share of the year each project took, the way Steam Replay shows playtime.</p>
+        <p className="mt-1 text-[14px] text-muted-foreground">The share of the year each project took, the way Steam Replay shows playtime.</p>
         <ul className="mt-4 space-y-2" aria-label={`Commits per project in ${year.year}`}>
           {rows.map((r) => {
             const pct = Math.round((r.commits / total) * 100);
             return (
               <li key={r.slug} className="grid grid-cols-[104px_1fr] items-center gap-3 sm:grid-cols-[132px_1fr]">
-                <Link href={r.href} className="truncate text-[14px] text-[#c6d4df] hover:text-[#66c0f4] light:text-foreground">
+                <Link href={r.href} className="truncate text-[14px] text-foreground hover:text-[hsl(var(--steam-link))]">
                   {r.name}
                 </Link>
                 <span
@@ -212,13 +212,13 @@ export function YearInCode() {
                     className={`block h-4 rounded-r-[4px] ${SERIES} transition-[filter] group-hover:brightness-125 group-focus-visible:brightness-125`}
                     style={{ width: `${Math.max(2, (r.commits / rowMax) * 78)}%` }}
                   />
-                  <span className="text-[13px] tabular-nums text-[#c6d4df] light:text-foreground">{r.commits}</span>
+                  <span className="text-[13px] tabular-nums text-foreground">{r.commits}</span>
                   <span
                     role="tooltip"
                     className="pointer-events-none absolute -top-8 left-0 z-10 hidden whitespace-nowrap rounded-[3px] bg-[#0e141b] px-2 py-1 text-[12px] shadow-lg ring-1 ring-white/10 group-hover:block group-focus-visible:block light:bg-white light:ring-border"
                   >
                     <strong className="font-semibold text-white light:text-foreground">{pct}% of the year</strong>
-                    <span className="ml-1.5 text-[#8f98a0]">{r.name}</span>
+                    <span className="ml-1.5 text-muted-foreground">{r.name}</span>
                   </span>
                 </span>
               </li>
@@ -226,16 +226,16 @@ export function YearInCode() {
           })}
         </ul>
         <details className="mt-4 text-[13px]">
-          <summary className="cursor-pointer text-[#66c0f4] hover:text-white">Show the numbers as a table</summary>
+          <summary className="cursor-pointer text-[hsl(var(--steam-link))] hover:text-white light:hover:text-foreground">Show the numbers as a table</summary>
           <table className="mt-2 w-full max-w-sm border-collapse text-left">
             <thead>
-              <tr className="border-b border-white/10 text-[#8f98a0] light:border-border">
+              <tr className="border-b border-white/10 text-muted-foreground light:border-border">
                 <th className="py-1 font-normal">Project</th>
                 <th className="py-1 text-right font-normal">Commits</th>
                 <th className="py-1 text-right font-normal">Share</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-[#c6d4df] light:text-foreground">
+            <tbody className="tabular-nums text-foreground">
               {rows.map((r) => (
                 <tr key={r.slug} className="border-b border-white/5 light:border-border/60">
                   <td className="py-1">{r.name}</td>
@@ -255,12 +255,12 @@ export function YearInCode() {
         <ol className="mt-3 divide-y divide-white/5 light:divide-border">
           {milestones.map((m) => (
             <li key={m.date + m.title} className="grid gap-x-4 gap-y-0.5 py-2 sm:grid-cols-[112px_1fr]">
-              <span className="text-[13px] text-[#8f98a0]">{m.when ?? formatDate(m.date)}</span>
-              <span className="text-[14px] leading-6 text-[#c6d4df] light:text-foreground">
-                <Link href={m.href} className="text-[#66c0f4] hover:text-white">
+              <span className="text-[13px] text-muted-foreground">{m.when ?? formatDate(m.date)}</span>
+              <span className="text-[14px] leading-6 text-foreground">
+                <Link href={m.href} className="text-[hsl(var(--steam-link))] hover:text-white light:hover:text-foreground">
                   {m.project}
                 </Link>
-                <span className="text-[#8f98a0]">: </span>
+                <span className="text-muted-foreground">: </span>
                 {m.title}
               </span>
             </li>
@@ -272,7 +272,7 @@ export function YearInCode() {
         <h2 id="fine-print" className="profile-heading">
           What the numbers leave out
         </h2>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.6] text-[#acb2b8] marker:text-[#66c0f4] light:text-muted-foreground">
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.6] text-subtle-foreground marker:text-[hsl(var(--steam-link))] light:text-muted-foreground">
           <li>A commit can be one line or a thousand. This counts how often I shipped, not how much.</li>
           <li>Commits are matched by author name. Work that went in under someone else&apos;s name is not here.</li>
           <li>Private repos count too. Their code stays private; only the dates and counts leave the machine.</li>

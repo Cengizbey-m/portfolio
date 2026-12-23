@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] bg-[linear-gradient(180deg,rgba(71,191,255,0.9),rgba(26,68,194,0.92))] hover:brightness-110",
+          "text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] hover:brightness-110",
         secondary:
           "text-foreground bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(0,0,0,0.12))] ring-1 ring-white/10 hover:bg-white/10",
         ghost:

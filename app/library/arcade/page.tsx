@@ -82,8 +82,8 @@ export default function ArcadeIndexPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-            <Link href="/library" className="hover:text-white">Library</Link>
+          <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+            <Link href="/library" className="hover:text-white light:hover:text-foreground">Library</Link>
             <span className="px-1.5">&gt;</span>
             <span>Arcade</span>
           </nav>
@@ -117,7 +117,7 @@ export default function ArcadeIndexPage() {
                     className="h-14 w-14 transition-transform duration-300 group-hover:scale-110"
                     style={{ color: g.accent }}
                   />
-                  <span className="absolute right-2 top-2 rounded bg-black/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80 ring-1 ring-white/10">
+                  <span className="absolute right-2 top-2 rounded bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 ring-1 ring-white/10">
                     {g.badge}
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export default function ArcadeIndexPage() {
                     {g.title}
                   </p>
                   <p className="flex-1 text-sm leading-6 text-muted-foreground">{g.short}</p>
-                  <span className="mt-1 inline-flex h-9 w-full items-center justify-center gap-2 rounded-sm bg-[linear-gradient(180deg,rgba(102,192,244,0.9),rgba(26,68,194,0.92))] text-xs font-semibold tracking-[0.08em] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition group-hover:brightness-110">
+                  <span className="mt-1 inline-flex h-9 w-full items-center justify-center gap-2 rounded-sm bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] text-xs font-semibold tracking-[0.08em] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition group-hover:brightness-110">
                     ▶ PLAY
                   </span>
                 </div>

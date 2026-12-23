@@ -40,8 +40,8 @@ export default function AboutPage() {
   return (
     <div className="space-y-4">
       <header>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-          <Link href="/" className="hover:text-white">Profile</Link>
+        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+          <Link href="/" className="hover:text-white light:hover:text-foreground">Profile</Link>
           <span className="px-1.5">&gt;</span>
           <span>About</span>
         </nav>
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <h2 id="about-heading" className="steam-heading">About this developer</h2>
             <div className="mt-3 space-y-3">
               {bio.map((p) => (
-                <p key={p.slice(0, 24)} className="text-[15px] leading-[1.65] text-[#acb2b8] light:text-muted-foreground">
+                <p key={p.slice(0, 24)} className="text-[15px] leading-[1.65] text-subtle-foreground light:text-muted-foreground">
                   {p}
                 </p>
               ))}
@@ -65,7 +65,7 @@ export default function AboutPage() {
 
           <section className="panel p-4" aria-labelledby="highlights-heading">
             <h2 id="highlights-heading" className="steam-heading">Highlights</h2>
-            <ul className="mt-3 space-y-3 text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+            <ul className="mt-3 space-y-3 text-[15px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
               <li>
                 <span className="text-white light:text-foreground">Capstone ranked #1 of 50+.</span>{" "}
                 Feather was picked for the showcase round and judged first overall at Sheridan&rsquo;s 2026
@@ -87,7 +87,7 @@ export default function AboutPage() {
 
           <section id="coursework" className="panel scroll-mt-24 p-4" aria-labelledby="coursework-heading">
             <h2 id="coursework-heading" className="steam-heading">Relevant coursework</h2>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.55] text-[#acb2b8] marker:text-[#4b6b85] light:text-muted-foreground">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.55] text-subtle-foreground marker:text-[#4b6b85] light:text-muted-foreground">
               {education.coursework.map((c) => (
                 <li key={c}>{c}</li>
               ))}
@@ -100,8 +100,8 @@ export default function AboutPage() {
             <dl className="space-y-2 text-[14px]">
               {facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[96px_1fr] gap-2">
-                  <dt className="text-[#8f98a0]">{k}</dt>
-                  <dd className="text-[#c6d4df] light:text-foreground">{v}</dd>
+                  <dt className="text-muted-foreground">{k}</dt>
+                  <dd className="text-foreground">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -116,21 +116,21 @@ export default function AboutPage() {
           </section>
 
           <section id="skills" className="panel scroll-mt-24 p-4">
-            <h2 className="text-[13px] text-[#8f98a0]">Tags for this developer:</h2>
+            <h2 className="text-[13px] text-muted-foreground">Tags for this developer:</h2>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {tags.map((t) => (
                 <li key={t} className="steam-tag">{t}</li>
               ))}
             </ul>
-            <p className="mt-3 text-[13px] text-[#8f98a0]">
+            <p className="mt-3 text-[13px] text-muted-foreground">
               Each one is tied to a project in the{" "}
-              <Link href="/#skills" className="text-[#66c0f4] hover:underline">skills panel</Link>.
+              <Link href="/#skills" className="text-[hsl(var(--steam-link))] hover:underline">skills panel</Link>.
             </p>
           </section>
 
           <section id="certificates" className="panel scroll-mt-24 p-4">
-            <h2 className="text-[13px] text-[#8f98a0]">Certificates</h2>
-            <ul className="mt-2 space-y-2 text-[14px] leading-[1.45] text-[#c6d4df] light:text-foreground">
+            <h2 className="text-[13px] text-muted-foreground">Certificates</h2>
+            <ul className="mt-2 space-y-2 text-[14px] leading-[1.45] text-foreground">
               {certificates.map((c) => (
                 <li key={c}>{c}</li>
               ))}

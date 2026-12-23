@@ -154,7 +154,7 @@ export function ShipItReflex() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10 light:bg-white light:ring-border">
         <div className="flex items-center gap-4">
           <span><span className="text-muted-foreground">SCORE</span> <span className="text-foreground">{score}</span></span>
           <span><span className="text-muted-foreground">STREAK</span> <span className="text-[hsl(var(--steam-green))]">x{streak}</span></span>
@@ -172,7 +172,7 @@ export function ShipItReflex() {
 
       {/* Track */}
       <div
-        className={`relative h-16 overflow-hidden rounded-md border bg-[linear-gradient(180deg,rgba(0,0,0,0.3),rgba(0,0,0,0.15))] ring-1 ring-white/5 transition-colors ${
+        className={`relative h-16 overflow-hidden rounded-md border bg-[linear-gradient(180deg,rgba(0,0,0,0.3),rgba(0,0,0,0.15))] ring-1 ring-white/5 light:bg-none light:bg-muted transition-colors ${
           result === "hit"
             ? "border-[hsl(var(--steam-green))]/60"
             : result === "miss"
@@ -182,7 +182,7 @@ export function ShipItReflex() {
       >
         {/* deploy zone */}
         <div
-          className="absolute inset-y-0 bg-[hsl(var(--steam-green))]/20 ring-1 ring-inset ring-[hsl(var(--steam-green))]/50"
+          className="absolute inset-y-0 bg-[hsl(var(--steam-green))]/20 light:bg-[hsl(var(--steam-green))]/10 ring-1 ring-inset ring-[hsl(var(--steam-green))]/50"
           style={{ left: `${zone.start}%`, width: `${zone.width}%` }}
         >
           <span className="absolute left-1/2 top-1 -translate-x-1/2 text-[9px] font-bold uppercase tracking-[0.16em] text-[hsl(var(--steam-green))]">

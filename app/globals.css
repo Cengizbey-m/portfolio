@@ -17,6 +17,7 @@
 
   --muted: 213 28% 20%; /* ~#223244 */
   --muted-foreground: 208 8% 59%; /* #8f98a0 */
+  --subtle-foreground: 210 8% 70%; /* #acb2b8, Steam's lighter grey */
 
   --border: 211 30% 23%; /* ~#2a3f55, Steam keeps edges quiet */
   --ring: 202 86% 68%; /* #66c0f4 */
@@ -38,7 +39,7 @@
   --steam-gold: 41 78% 51%; /* achievements / badges */
   --steam-orange: 22 90% 55%; /* alerts / sales */
   --steam-purple: 269 64% 62%; /* rare items */
-  --steam-red: 0 73% 56%;
+  --steam-red: 0 80% 62%;
 
   /* Topbar-specific text colors (so Light mode remains readable) */
   --steam-topbar-foreground: 206 28% 83%;
@@ -54,7 +55,10 @@
   --card-foreground: 220 20% 14%;
 
   --muted: 215 25% 92%;
-  --muted-foreground: 220 10% 45%;
+  /* Text tokens are dark enough for 4.5:1 on every light surface the site
+     uses (white, #f1f5f8, #e6eaf0), checked Dec 2026. */
+  --muted-foreground: 220 11% 38%;
+  --subtle-foreground: 220 14% 30%;
 
   --border: 215 20% 85%;
   --ring: 206 83% 48%;
@@ -69,13 +73,13 @@
   --steam-topbar: 220 20% 18%;
   --steam-panel: 0 0% 100%;
   --steam-panel-2: 215 25% 92%;
-  --steam-link: 206 83% 42%;
-  --steam-green: 86 53% 36%;
+  --steam-link: 206 85% 35%;
+  --steam-green: 86 60% 25%;
   --steam-green-soft: 86 40% 46%;
-  --steam-gold: 41 78% 44%;
+  --steam-gold: 35 90% 28%;
   --steam-orange: 22 90% 48%;
   --steam-purple: 269 64% 52%;
-  --steam-red: 0 73% 48%;
+  --steam-red: 0 73% 42%;
 
   /* Topbar-specific text colors for contrast on dark topbar */
   --steam-topbar-foreground: 0 0% 98%;
@@ -89,6 +93,7 @@
   --color-card-foreground: hsl(var(--card-foreground));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-subtle-foreground: hsl(var(--subtle-foreground));
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
   --color-primary: hsl(var(--primary));
@@ -101,15 +106,13 @@
   --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, monospace;
 }
 
-html,
-body {
-  height: 100%;
-}
-
 body {
   background: theme(--color-background);
   color: theme(--color-foreground);
-  /* leave room for the bottom Steam status bar */
+  /* Room for the fixed status bar (44px) after the footer. This only works
+     while body grows with the page: an old "html, body { height: 100% }" kept
+     body one screen tall, the padding landed under the first screen, and the
+     bar covered the footer's last lines (fixed Dec 2026). */
   padding-bottom: 44px;
 }
 
@@ -400,14 +403,16 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   gap: 0.4rem;
   border-radius: 2px;
   padding: 0 14px;
-  color: #d2efa9;
-  background: linear-gradient(to right, #75b022 5%, #588a1b 95%);
+  /* Steam's own #d2efa9 on #75b022 is about 2.5:1. White on a deeper green keeps
+     the look and stays above 4.5:1 across the whole button. */
+  color: #fff;
+  background: linear-gradient(to right, #568018 5%, #426612 95%);
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.15);
   transition: color 120ms;
 }
 .steam-btn-green:hover {
   color: #fff;
-  background: linear-gradient(to right, #8ed629 5%, #6aa621 95%);
+  background: linear-gradient(to right, #5e8a1a 5%, #4a7016 95%);
 }
 
 /* The blue "Play" button */
@@ -419,10 +424,10 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   border-radius: 2px;
   padding: 0 14px;
   color: #fff;
-  background: linear-gradient(to right, #47bfff 5%, #1a44c2 95%);
+  background: linear-gradient(to right, #2878cc 5%, #1a44c2 95%);
 }
 .steam-btn-blue:hover {
-  background: linear-gradient(to right, #6fcfff 5%, #2a5ad6 95%);
+  background: linear-gradient(to right, #2f80d4 5%, #1f4ccc 95%);
 }
 
 /* The store's quiet secondary button: tinted blue, fills in on hover */
@@ -494,6 +499,11 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   border-radius: 3px;
   background: linear-gradient(90deg, rgba(62, 103, 150, 0.92) 11%, rgba(58, 120, 177, 0.8) 25%, rgb(15, 33, 110) 100%);
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
+/* The same bar, mixed onto the dark page ahead of time: see-through over a
+   light page it went pale and the white tab labels dropped to 2.6:1. */
+.light .steam-subnav {
+  background: linear-gradient(90deg, #3b628f 11%, #346899 25%, #0f216e 100%);
 }
 
 /* The purchase strip on a store page */

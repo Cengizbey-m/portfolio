@@ -199,7 +199,7 @@ export function LibraryShell() {
               value={query}
               onChange={(e) => setTypedQuery(e.target.value)}
               placeholder="Search library..."
-              className="h-9 w-full rounded-sm bg-black/30 pl-8 pr-3 text-sm text-foreground placeholder:text-muted-foreground/70 ring-1 ring-white/10 focus:outline-none focus:ring-[hsl(var(--steam-link))]"
+              className="h-9 w-full rounded-sm bg-black/30 pl-8 pr-3 light:bg-white light:ring-border text-sm text-foreground placeholder:text-muted-foreground/70 ring-1 ring-white/10 focus:outline-none focus:ring-[hsl(var(--steam-link))]"
             />
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -290,7 +290,7 @@ function DetailView({ item }: { item: LibraryItem }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--steam-panel))] via-transparent to-transparent" />
         <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[12px] text-[#8f98a0]">
+            <p className="text-[12px] text-muted-foreground">
               {isArcade ? "Arcade game, plays in the browser" : "Project"}
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
@@ -391,7 +391,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-sm border border-border bg-white/5 p-3 ring-1 ring-white/10">
-      <p className="flex items-center gap-2 text-[11px] uppercase text-[#8f98a0] light:text-muted-foreground">
+      <p className="flex items-center gap-2 text-[11px] uppercase text-muted-foreground">
         {icon}
         {label}
       </p>
@@ -402,8 +402,8 @@ function Stat({
 
 function Side({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-sm border border-border bg-black/20 p-3 ring-1 ring-white/5">
-      <p className="text-[11px] uppercase text-[#8f98a0] light:text-muted-foreground">
+    <div className="rounded-sm border border-border bg-black/20 p-3 ring-1 ring-white/5 light:bg-muted light:ring-border">
+      <p className="text-[11px] uppercase text-muted-foreground">
         {label}
       </p>
       <p className="mt-1 text-sm text-foreground">{value}</p>

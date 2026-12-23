@@ -19,8 +19,8 @@ export default function BadgesPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <header>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-          <Link href="/" className="hover:text-white">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+          <Link href="/" className="hover:text-white light:hover:text-foreground">
             Profile
           </Link>
           <span className="px-1.5">&gt;</span>
@@ -39,11 +39,11 @@ export default function BadgesPage() {
           <div className="mt-2 h-[8px] w-full overflow-hidden rounded-full bg-[#1a2633] light:bg-border" aria-hidden>
             <div className="h-full rounded-full bg-[linear-gradient(90deg,#47bfff,#1a44c2)]" style={{ width: `${Math.round((intoLevel / step) * 100)}%` }} />
           </div>
-          <p className="mt-1.5 text-[13px] text-[#8f98a0]">
+          <p className="mt-1.5 text-[13px] text-muted-foreground">
             {toNext} XP to level {level + 1}
           </p>
         </div>
-        <div className="space-y-2.5 text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+        <div className="space-y-2.5 text-[15px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
           <p>
             The level is not typed in. It is worked out from the badges below with the same rules Steam uses: every badge level is
             worth 100 XP, Years of Service is worth 50 XP a year, and the first ten profile levels cost 100 XP each, the next ten 200
@@ -53,10 +53,10 @@ export default function BadgesPage() {
             A badge&apos;s level is how much it took. A certificate is level 1. A hackathon or a green build is 2. A launch is 3. A
             diploma or a security find is 4. First place, or running production for someone, is 5.
           </p>
-          <p className="text-[13px] text-[#8f98a0]">
+          <p className="text-[13px] text-muted-foreground">
             The math lives in <span className="font-mono">lib/level.ts</span> and the badges in{" "}
             <span className="font-mono">data/badges.ts</span>, in the{" "}
-            <a href="https://github.com/Cengizbey-m/portfolio" target="_blank" rel="noreferrer" className="text-[#66c0f4] hover:text-white">
+            <a href="https://github.com/Cengizbey-m/portfolio" target="_blank" rel="noreferrer" className="text-[hsl(var(--steam-link))] hover:text-white light:hover:text-foreground">
               public repo
             </a>
             . The emblems are icons by Lorc and Delapouite from game-icons.net (CC BY 3.0), recoloured and set into the badge
@@ -72,10 +72,10 @@ export default function BadgesPage() {
               <BadgeIcon badge={b} size={64} title={false} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[16px] text-white light:text-foreground">{b.name}</span>
-                <span className="block text-[14px] leading-[1.55] text-[#acb2b8] light:text-muted-foreground">{b.description}</span>
+                <span className="block text-[14px] leading-[1.55] text-subtle-foreground light:text-muted-foreground">{b.description}</span>
               </span>
-              <span className="shrink-0 text-right text-[13px] leading-5 text-[#8f98a0]">
-                <span className="block text-[#c6d4df] light:text-foreground">{b.xp} XP</span>
+              <span className="shrink-0 text-right text-[13px] leading-5 text-muted-foreground">
+                <span className="block text-foreground">{b.xp} XP</span>
                 Level {b.level}
                 <br />
                 Earned {formatDate(b.earned)}

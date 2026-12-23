@@ -19,7 +19,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="sm"
-      className="normal-case tracking-normal font-medium"
+      className="normal-case tracking-normal font-medium text-[hsl(var(--steam-topbar-muted))] hover:text-[hsl(var(--steam-topbar-foreground))]"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
     >

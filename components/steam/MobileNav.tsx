@@ -131,7 +131,7 @@ export function MobileNav() {
             <div className="border-t border-border p-3">
               <Link
                 href="/resume"
-                className="mb-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[linear-gradient(180deg,rgba(102,192,244,0.95),rgba(26,68,194,0.95))] text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)]"
+                className="mb-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)]"
               >
                 <FileText className="h-4 w-4" /> View Resume
               </Link>

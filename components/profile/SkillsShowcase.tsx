@@ -45,7 +45,7 @@ export function SkillsShowcase() {
     <section id="skills" className="panel scroll-mt-20" aria-labelledby="skills-heading">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-2 pt-4">
         <h2 id="skills-heading" className="profile-heading">Skills</h2>
-        <p className="text-[13px] text-[#8f98a0] sm:ml-auto">
+        <p className="text-[13px] text-muted-foreground sm:ml-auto">
           Each one links to where I used it.
           <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap">
             <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--steam-green))]" /> live product
@@ -60,7 +60,7 @@ export function SkillsShowcase() {
             <ul className="mt-2.5 space-y-2">
               {group.skills.map((s) => (
                 <li key={s.name} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span className="text-[14px] text-[#c6d4df] light:text-foreground">{s.name}</span>
+                  <span className="text-[14px] text-foreground">{s.name}</span>
                   <span className="flex flex-wrap justify-end gap-1">
                     {s.where.map((r) => (
                       <ReceiptChip key={r} receipt={r} />

@@ -85,12 +85,12 @@ export default async function ProjectStorePage({
     <article className="space-y-6">
       {/* Title block, as on a Steam app page */}
       <header>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-          <Link href="/library" className="hover:text-white">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+          <Link href="/library" className="hover:text-white light:hover:text-foreground">
             All Projects
           </Link>
           <span className="px-1.5">&gt;</span>
-          <Link href="/library" className="hover:text-white">
+          <Link href="/library" className="hover:text-white light:hover:text-foreground">
             {project.tags[0]}
           </Link>
           <span className="px-1.5">&gt;</span>
@@ -99,7 +99,7 @@ export default async function ProjectStorePage({
         <h1 className="mt-1 text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">
           {name}
         </h1>
-        {kind ? <p className="mt-0.5 text-sm text-[#8f98a0]">{kind}</p> : null}
+        {kind ? <p className="mt-0.5 text-sm text-muted-foreground">{kind}</p> : null}
       </header>
 
       {/* Highlights player + capsule column */}
@@ -115,23 +115,23 @@ export default async function ProjectStorePage({
               className="hidden aspect-[460/215] w-full object-cover object-top lg:block"
             />
           ) : null}
-          <p className="text-[14px] leading-[1.55] text-[#c6d4df] light:text-foreground">{project.short}</p>
+          <p className="text-[14px] leading-[1.55] text-foreground">{project.short}</p>
 
           <dl className="grid grid-cols-[96px_1fr] gap-x-2 gap-y-1.5 text-[12px] uppercase">
             <dt className="text-muted-foreground">Status:</dt>
-            <dd className="normal-case text-[#66c0f4]">{facts.status}</dd>
+            <dd className="normal-case text-[hsl(var(--steam-link))]">{facts.status}</dd>
             <dt className="text-muted-foreground">Release date:</dt>
-            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.year}</dd>
+            <dd className="normal-case text-foreground">{facts.year}</dd>
             <dt className="text-muted-foreground">Developer:</dt>
             <dd className="normal-case">
-              <Link href="/about" className="text-[#66c0f4] hover:text-white">
+              <Link href="/about" className="text-[hsl(var(--steam-link))] hover:text-white light:hover:text-foreground">
                 Muhammed Cengiz
               </Link>
             </dd>
             <dt className="text-muted-foreground">Role:</dt>
-            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.role}</dd>
+            <dd className="normal-case text-foreground">{facts.role}</dd>
             <dt className="text-muted-foreground">Type:</dt>
-            <dd className="normal-case text-[#c6d4df] light:text-foreground">{facts.type}</dd>
+            <dd className="normal-case text-foreground">{facts.type}</dd>
           </dl>
 
           <div>
@@ -181,8 +181,8 @@ export default async function ProjectStorePage({
             />
           ) : null}
           {project.confidentialityNote ? (
-            <div className="flex gap-3 rounded-[3px] border border-[#3a4b5c] bg-[rgba(0,0,0,0.25)] p-3 text-[13px] text-[#acb2b8]">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#8f98a0]" />
+            <div className="flex gap-3 rounded-[3px] border border-[#3a4b5c] bg-[rgba(0,0,0,0.25)] p-3 light:border-border light:bg-muted text-[13px] text-subtle-foreground">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <p>
                 <span className="font-semibold text-white light:text-foreground">Notice: </span>
                 {project.confidentialityNote}
@@ -192,7 +192,7 @@ export default async function ProjectStorePage({
 
           <section>
             <h2 className="steam-heading">About this project</h2>
-            <div className="mt-3 space-y-4 text-[15px] leading-[1.65] text-[#acb2b8] light:text-muted-foreground">
+            <div className="mt-3 space-y-4 text-[15px] leading-[1.65] text-subtle-foreground light:text-muted-foreground">
               <div>
                 <h3 className="text-[15px] font-semibold text-white light:text-foreground">The problem</h3>
                 <p className="mt-1">{project.problem}</p>
@@ -203,7 +203,7 @@ export default async function ProjectStorePage({
               </div>
               <div>
                 <h3 className="text-[15px] font-semibold text-white light:text-foreground">What I shipped</h3>
-                <ul className="mt-1 list-disc space-y-1.5 pl-5 marker:text-[#66c0f4]">
+                <ul className="mt-1 list-disc space-y-1.5 pl-5 marker:text-[hsl(var(--steam-link))]">
                   {project.impact.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
@@ -236,7 +236,7 @@ export default async function ProjectStorePage({
             <h2 className="steam-heading">Built with</h2>
             <ul className="mt-3 space-y-1">
               {project.stack.map((s) => (
-                <li key={s} className="rounded-[2px] bg-[rgba(0,0,0,0.2)] px-2.5 py-1.5 text-[13px] leading-5 text-[#c6d4df] light:bg-muted light:text-foreground">
+                <li key={s} className="rounded-[2px] bg-[rgba(0,0,0,0.2)] px-2.5 py-1.5 text-[13px] leading-5 text-foreground light:bg-muted">
                   {s}
                 </li>
               ))}
@@ -287,7 +287,7 @@ function PurchaseStrip({
   return (
     <div className="steam-purchase relative px-4 pb-8 pt-4 sm:pb-9">
       <h2 className="text-[19px] font-normal text-white light:text-foreground">{title}</h2>
-      <p className="mt-0.5 text-[12px] text-[#c6d4df] light:text-muted-foreground">{subtitle}</p>
+      <p className="mt-0.5 text-[12px] text-foreground light:text-muted-foreground">{subtitle}</p>
       <div className="steam-purchase-action absolute -bottom-3.5 right-4 flex items-center">
         <span className="px-3 text-[13px] text-[#c6d4df]">{price}</span>
         <a

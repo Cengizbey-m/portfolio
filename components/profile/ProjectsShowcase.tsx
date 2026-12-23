@@ -15,7 +15,7 @@ export function ProjectsShowcase() {
         <h2 id="projects-heading" className="profile-heading">
           Projects
         </h2>
-        <Link href="/library" className="text-[13px] text-[#8f98a0] hover:text-white">
+        <Link href="/library" className="text-[13px] text-muted-foreground hover:text-white light:hover:text-foreground">
           Open the library
         </Link>
       </div>
@@ -33,16 +33,16 @@ export function ProjectsShowcase() {
               </span>
               <span className="min-w-0">
                 <span className="flex items-baseline gap-2">
-                  <span className="truncate text-[15px] text-white group-hover:text-[#66c0f4] light:text-foreground">{p.name}</span>
+                  <span className="truncate text-[15px] text-white group-hover:text-[hsl(var(--steam-link))] light:text-foreground">{p.name}</span>
                   {p.links.github ? (
-                    <span className="shrink-0 rounded-[2px] bg-[#66c0f4]/15 px-1 text-[12px] leading-4 text-[#66c0f4]">code</span>
+                    <span className="shrink-0 rounded-[2px] bg-[hsl(var(--steam-link))]/15 px-1 text-[12px] leading-4 text-[hsl(var(--steam-link))] light:bg-transparent light:ring-1 light:ring-inset light:ring-[hsl(var(--steam-link))]/40">code</span>
                   ) : null}
                 </span>
-                <span className="block text-[13px] leading-[18px] text-[#acb2b8] light:text-muted-foreground">{p.subtitle}</span>
-                <span className="mt-1 block text-[13px] leading-[18px] text-[#8f98a0]">
+                <span className="block text-[13px] leading-[18px] text-subtle-foreground light:text-muted-foreground">{p.subtitle}</span>
+                <span className="mt-1 block text-[13px] leading-[18px] text-muted-foreground">
                   {p.facts.role} · <span className={statusTone(p.facts.status)}>{p.facts.status}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-[13px] leading-[18px] text-[#8f98a0]">{shortStack(p.stack)}</span>
+                <span className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-muted-foreground">{shortStack(p.stack)}</span>
               </span>
             </Link>
           </li>

@@ -12,7 +12,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <header>
         <h1 className="text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">Contact</h1>
-        <p className="mt-2 text-[15px] text-[#acb2b8] light:text-muted-foreground">
+        <p className="mt-2 text-[15px] text-subtle-foreground light:text-muted-foreground">
           Open to full-time developer roles. Email is fastest; I usually reply within a day.
         </p>
       </header>

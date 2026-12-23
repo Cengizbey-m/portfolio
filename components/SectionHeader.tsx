@@ -15,7 +15,7 @@ export function SectionHeader({
         {title}
       </h2>
       {description ? (
-        <p className="text-[14px] text-[#8f98a0] light:text-muted-foreground">{description}</p>
+        <p className="text-[14px] text-muted-foreground">{description}</p>
       ) : null}
     </div>
   );

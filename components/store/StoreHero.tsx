@@ -63,8 +63,8 @@ export function StoreHero() {
   return (
     <div className="space-y-6">
       <header>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
-          <Link href="/library" className="hover:text-white">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
+          <Link href="/library" className="hover:text-white light:hover:text-foreground">
             All Projects
           </Link>
           <span className="px-1.5">&gt;</span>
@@ -77,7 +77,7 @@ export function StoreHero() {
         </h1>
         <p className="mt-0.5 text-[14px] text-[#90ba3c] light:text-[hsl(var(--steam-green))]">Available now, full-time, GTA or remote</p>
       </header>
-      <p className="max-w-[70ch] text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+      <p className="max-w-[70ch] text-[15px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
         Full-stack developer in the Greater Toronto Area. Sheridan College graduate whose capstone
         was ranked first out of more than fifty projects. I build and maintain a live booking and
         payments platform for a brand with a 1.7M-follower audience. Canadian permanent resident,
@@ -91,7 +91,7 @@ export function StoreHero() {
         <aside className="space-y-3">
           <div className="panel overflow-hidden">
             <div className="border-b border-black/30 p-3">
-              <p className="text-[12px] text-[#8f98a0]">Product</p>
+              <p className="text-[12px] text-muted-foreground">Product</p>
               <p className="text-[16px] text-white light:text-foreground">Cengiz, full-stack edition</p>
             </div>
 
@@ -148,10 +148,10 @@ export function StoreHero() {
 
           {/* Steam's review summary, filled with the one review that is real */}
           <div className="panel p-3">
-            <p className="text-[12px] uppercase text-[#8f98a0]">
-              Critic score: <span className="normal-case text-[#66c0f4] light:text-[hsl(var(--steam-link))]">Ranked #1 of 50+</span>
+            <p className="text-[12px] uppercase text-muted-foreground">
+              Critic score: <span className="normal-case text-[hsl(var(--steam-link))]">Ranked #1 of 50+</span>
             </p>
-            <p className="mt-1.5 text-[13px] leading-5 text-[#acb2b8] light:text-muted-foreground">
+            <p className="mt-1.5 text-[13px] leading-5 text-subtle-foreground light:text-muted-foreground">
               Judged first overall at Sheridan&rsquo;s 2026 capstone showcase after a year of work. Graded 97/100.
             </p>
           </div>
@@ -187,15 +187,15 @@ export function StoreHero() {
       {/* About this product */}
       <section className="panel p-4">
         <h2 className="steam-heading">About this product</h2>
-        <p className="mt-3 text-[15px] leading-[1.65] text-[#acb2b8] light:text-muted-foreground">
+        <p className="mt-3 text-[15px] leading-[1.65] text-subtle-foreground light:text-muted-foreground">
           A full-stack developer whose code already takes real payments. I built the booking and
           payments platform behind thetripman.com and still maintain it, launched Bloom with offline
           sync across devices, and on a capstone judged first of more than fifty, I found an
           authentication hole in our live API and built the fix. Two newer projects are public, so
-          you can read them end to end: <Link href="/projects/cited" className="text-[#66c0f4] hover:underline">Cited</Link> and{" "}
-          <Link href="/projects/landlord" className="text-[#66c0f4] hover:underline">LANdlord</Link>.
+          you can read them end to end: <Link href="/projects/cited" className="text-[hsl(var(--steam-link))] hover:underline">Cited</Link> and{" "}
+          <Link href="/projects/landlord" className="text-[hsl(var(--steam-link))] hover:underline">LANdlord</Link>.
         </p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.6] text-[#acb2b8] marker:text-[hsl(var(--steam-link))] light:text-muted-foreground">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.6] text-subtle-foreground marker:text-[hsl(var(--steam-link))] light:text-muted-foreground">
           {features.map((f) => (
             <li key={f.title}>
               <span className="font-semibold text-foreground">{f.title}</span> {f.body}
@@ -209,21 +209,21 @@ export function StoreHero() {
         <h2 className="steam-heading">System requirements</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           <div className="rounded-[2px] bg-black/20 p-3 light:bg-muted">
-            <p className="text-[12px] uppercase text-[#c6d4df] light:text-foreground">Minimum:</p>
-            <ul className="mt-2 space-y-1 text-[13px] text-[#acb2b8] light:text-muted-foreground">
-              <li><span className="text-[#8f98a0]">Role:</span> full-time developer, junior or new grad</li>
-              <li><span className="text-[#8f98a0]">Location:</span> Greater Toronto Area, or remote</li>
-              <li><span className="text-[#8f98a0]">Sponsorship:</span> not needed, Canadian permanent resident</li>
-              <li><span className="text-[#8f98a0]">Start:</span> available now</li>
+            <p className="text-[12px] uppercase text-foreground">Minimum:</p>
+            <ul className="mt-2 space-y-1 text-[13px] text-subtle-foreground light:text-muted-foreground">
+              <li><span className="text-muted-foreground">Role:</span> full-time developer, junior or new grad</li>
+              <li><span className="text-muted-foreground">Location:</span> Greater Toronto Area, or remote</li>
+              <li><span className="text-muted-foreground">Sponsorship:</span> not needed, Canadian permanent resident</li>
+              <li><span className="text-muted-foreground">Start:</span> available now</li>
             </ul>
           </div>
           <div className="rounded-[2px] bg-black/20 p-3 light:bg-muted">
-            <p className="text-[12px] uppercase text-[#c6d4df] light:text-foreground">Recommended:</p>
-            <ul className="mt-2 space-y-1 text-[13px] text-[#acb2b8] light:text-muted-foreground">
-              <li><span className="text-[#8f98a0]">Stack:</span> TypeScript, React or Next.js, Node.js, PostgreSQL</li>
-              <li><span className="text-[#8f98a0]">Process:</span> code review on pull requests, CI on every push</li>
-              <li><span className="text-[#8f98a0]">Team:</span> senior engineers to learn from</li>
-              <li><span className="text-[#8f98a0]">Product:</span> real users and real feedback</li>
+            <p className="text-[12px] uppercase text-foreground">Recommended:</p>
+            <ul className="mt-2 space-y-1 text-[13px] text-subtle-foreground light:text-muted-foreground">
+              <li><span className="text-muted-foreground">Stack:</span> TypeScript, React or Next.js, Node.js, PostgreSQL</li>
+              <li><span className="text-muted-foreground">Process:</span> code review on pull requests, CI on every push</li>
+              <li><span className="text-muted-foreground">Team:</span> senior engineers to learn from</li>
+              <li><span className="text-muted-foreground">Product:</span> real users and real feedback</li>
             </ul>
           </div>
         </div>

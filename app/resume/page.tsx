@@ -49,7 +49,7 @@ export default async function ResumePage() {
               <a
                 href={resumePublicPath}
                 download="Muhammed-Cengiz-Full-Stack-Developer.pdf"
-                className="inline-flex h-10 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,rgba(102,192,244,0.95),rgba(26,68,194,0.95))] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] transition hover:brightness-110"
+                className="inline-flex h-10 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] transition hover:brightness-110"
               >
                 <Download className="h-4 w-4" /> Download PDF
               </a>

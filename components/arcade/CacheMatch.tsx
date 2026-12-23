@@ -116,7 +116,7 @@ export function CacheMatch() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10 light:bg-white light:ring-border">
         <div className="flex items-center gap-4">
           <span><span className="text-muted-foreground">MOVES</span> <span className="text-foreground">{moves}</span></span>
           <span><span className="text-muted-foreground">PAIRS</span> <span className="text-[hsl(var(--steam-green))]">{matchedCount / 2}/{SYMBOLS.length}</span></span>
@@ -142,7 +142,7 @@ export function CacheMatch() {
                   ? card.matched
                     ? "border-[hsl(var(--steam-green))]/50 bg-[hsl(var(--steam-green))]/15 text-[hsl(var(--steam-green))]"
                     : "border-[hsl(var(--steam-link))]/50 bg-[hsl(var(--steam-link))]/10 text-foreground"
-                  : "border-border bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.2))] text-muted-foreground/30 hover:border-[hsl(var(--steam-link))]/40"
+                  : "border-border bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.2))] text-muted-foreground/70 hover:border-[hsl(var(--steam-link))]/40"
               }`}
             >
               {revealed ? card.symbol : <span className="text-base">?</span>}

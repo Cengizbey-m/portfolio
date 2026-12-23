@@ -29,7 +29,7 @@ export function RecentActivity() {
         <h2 id="recent-activity" className="profile-heading">
           Recent Activity
         </h2>
-        <p className="text-[13px] text-[#8f98a0]">
+        <p className="text-[13px] text-muted-foreground">
           {twoWeeks} projects with commits in the past 2 weeks
         </p>
       </div>
@@ -49,12 +49,12 @@ export function RecentActivity() {
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <div className="min-w-0">
-                    <Link href={p.links.caseStudy} className="text-[17px] text-white hover:text-[#66c0f4] light:text-foreground">
+                    <Link href={p.links.caseStudy} className="text-[17px] text-white hover:text-[hsl(var(--steam-link))] light:text-foreground">
                       {p.name}
                     </Link>
-                    <p className="text-[13px] text-[#8f98a0]">{p.subtitle}</p>
+                    <p className="text-[13px] text-muted-foreground">{p.subtitle}</p>
                   </div>
-                  <p className="text-right text-[13px] leading-5 text-[#8f98a0]">
+                  <p className="text-right text-[13px] leading-5 text-muted-foreground">
                     {shared ? `${s.commits} of ${s.totalCommits}` : s.commits} commits on record
                     <br />
                     last commit on {steamDate(s.last, activity.syncedAt)}
@@ -63,7 +63,7 @@ export function RecentActivity() {
               </div>
               {prog.total > 0 ? (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-black/30 px-3 py-2.5 light:border-border">
-                  <span className="text-[13px] text-[#8f98a0]">Achievement Progress</span>
+                  <span className="text-[13px] text-muted-foreground">Achievement Progress</span>
                   <span className="text-[13px] text-white light:text-foreground">
                     {prog.unlocked} of {prog.total}
                   </span>
@@ -80,7 +80,7 @@ export function RecentActivity() {
                         <span
                           key={a.id}
                           title={`${a.title}: ${a.body}`}
-                          className="grid h-8 w-8 place-items-center rounded-[2px] bg-[linear-gradient(135deg,#2a475e,#1b2838)] text-[#66c0f4] ring-1 ring-black/40 light:bg-none light:bg-card light:ring-border"
+                          className="grid h-8 w-8 place-items-center rounded-[2px] bg-[linear-gradient(135deg,#2a475e,#1b2838)] text-[hsl(var(--steam-link))] ring-1 ring-black/40 light:bg-none light:bg-card light:ring-border"
                         >
                           <Icon className="h-4 w-4" aria-hidden />
                           <span className="sr-only">{a.title}</span>
@@ -95,9 +95,9 @@ export function RecentActivity() {
         })}
       </ul>
 
-      <p className="px-4 pb-3 pt-1 text-[12px] text-[#8f98a0]">
+      <p className="px-4 pb-3 pt-1 text-[12px] text-muted-foreground">
         From git, synced {formatDate(activity.syncedAt)}. Commits on record count my own commits only.{" "}
-        <Link href="/replay" className="text-[#8f98a0] underline-offset-2 hover:text-white hover:underline">
+        <Link href="/replay" className="text-muted-foreground underline-offset-2 hover:text-white light:hover:text-foreground hover:underline">
           The whole year
         </Link>
       </p>

@@ -194,7 +194,7 @@ export function PixelPuzzle() {
   return (
     <div className="space-y-4">
       {/* Scoreboard */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-black/25 px-3 py-2 font-mono text-sm ring-1 ring-white/10 light:bg-white light:ring-border">
         <div className="flex flex-wrap items-center gap-4">
           <span>
             <span className="text-muted-foreground">MOVES</span>{" "}
@@ -218,7 +218,7 @@ export function PixelPuzzle() {
 
       {/* Controls */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1 rounded-sm bg-black/20 p-1 ring-1 ring-white/10">
+        <div className="flex items-center gap-1 rounded-sm bg-black/20 p-1 ring-1 ring-white/10 light:bg-muted light:ring-border">
           {SIZES.map((n) => (
             <button
               key={n}
@@ -226,7 +226,7 @@ export function PixelPuzzle() {
               onClick={() => startGame(n)}
               className={`rounded px-3 py-1.5 text-xs font-semibold transition ${
                 size === n
-                  ? "bg-[hsl(var(--steam-link))]/20 text-[hsl(var(--steam-link))] ring-1 ring-[hsl(var(--steam-link))]/40"
+                  ? "bg-[hsl(var(--steam-link))]/20 text-[hsl(var(--steam-link))] ring-1 ring-[hsl(var(--steam-link))]/40 light:bg-white"
                   : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
               }`}
             >

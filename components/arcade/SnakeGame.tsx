@@ -215,7 +215,7 @@ export function SnakeGame() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-black/25 px-3 py-2 ring-1 ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-black/25 px-3 py-2 ring-1 ring-white/10 light:bg-white light:ring-border">
         <div className="flex items-center gap-4 font-mono text-sm">
           <span>
             <span className="text-muted-foreground">SCORE</span>{" "}

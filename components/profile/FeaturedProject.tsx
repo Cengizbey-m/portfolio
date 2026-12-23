@@ -17,7 +17,7 @@ export function FeaturedProject() {
         <h2 id="featured-project" className="profile-heading">
           Featured Project
         </h2>
-        <Link href="/library" className="text-[13px] text-[#8f98a0] hover:text-white">
+        <Link href="/library" className="text-[13px] text-muted-foreground hover:text-white light:hover:text-foreground">
           All {projects.length} projects
         </Link>
       </div>
@@ -36,11 +36,11 @@ export function FeaturedProject() {
 
         <div className="flex min-w-0 flex-col">
           <h3 className="text-[22px] leading-tight text-white light:text-foreground">{p.name}</h3>
-          <p className="text-[14px] text-[#8f98a0]">{p.subtitle}</p>
+          <p className="text-[14px] text-muted-foreground">{p.subtitle}</p>
           {p.highlight ? <p className="mt-2 text-[14px] text-[#90ba3c] light:text-[hsl(var(--steam-green))]">{p.highlight}</p> : null}
-          <p className="mt-2 text-[15px] leading-[1.6] text-[#c6d4df] light:text-foreground/80">{p.short}</p>
+          <p className="mt-2 text-[15px] leading-[1.6] text-foreground light:text-foreground/80">{p.short}</p>
 
-          <p className="mt-3 text-[13px] text-[#8f98a0]">
+          <p className="mt-3 text-[13px] text-muted-foreground">
             {commits ? `${commits} commits on record` : null}
             {commits ? <span className="px-1.5">·</span> : null}
             {prog.unlocked} of {prog.total} achievements

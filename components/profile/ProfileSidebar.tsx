@@ -24,8 +24,8 @@ export function HireFacts() {
       <dl className="mt-3 space-y-2 text-[14px]">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[96px_1fr] gap-2">
-            <dt className="text-[#8f98a0]">{k}</dt>
-            <dd className="text-[#c6d4df] light:text-foreground">{v}</dd>
+            <dt className="text-muted-foreground">{k}</dt>
+            <dd className="text-foreground">{v}</dd>
           </div>
         ))}
       </dl>
@@ -59,8 +59,8 @@ export function ProfileSidebar() {
 
       <div className="panel p-4">
         <Link href="/badges" className="group flex items-baseline gap-2">
-          <span className="profile-heading text-[18px] group-hover:text-[#66c0f4]">Badges</span>
-          <span className="text-[18px] font-light text-[#8f98a0]">{badges.length}</span>
+          <span className="profile-heading text-[18px] group-hover:text-[hsl(var(--steam-link))]">Badges</span>
+          <span className="text-[18px] font-light text-muted-foreground">{badges.length}</span>
         </Link>
         <ul className="mt-3 grid grid-cols-4 gap-2">
           {shown.map((b) => (
@@ -77,11 +77,11 @@ export function ProfileSidebar() {
             const inner = (
               <>
                 <span>{c.label}</span>
-                <span className="text-[#8f98a0] group-hover:text-[#c6d4df]">{c.count}</span>
+                <span className="text-muted-foreground group-hover:text-foreground">{c.count}</span>
               </>
             );
             const cls =
-              "group flex items-baseline justify-between rounded-[2px] px-1.5 py-1 text-[15px] text-[#c6d4df] hover:bg-white/5 hover:text-white light:text-foreground light:hover:bg-muted";
+              "group flex items-baseline justify-between rounded-[2px] px-1.5 py-1 text-[15px] text-foreground hover:bg-white/5 hover:text-white light:hover:text-foreground light:hover:bg-muted";
             return (
               <li key={c.label}>
                 {c.external ? (

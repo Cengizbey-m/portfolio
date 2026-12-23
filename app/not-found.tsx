@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
         <Link
           href="/"
-          className="inline-flex h-10 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,rgba(102,192,244,0.95),rgba(26,68,194,0.95))] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] hover:brightness-110"
+          className="inline-flex h-10 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] hover:brightness-110"
         >
           <Home className="h-4 w-4" /> Profile
         </Link>

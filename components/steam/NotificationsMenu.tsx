@@ -81,7 +81,7 @@ export function NotificationsMenu() {
       >
         <Bell className="h-4.5 w-4.5" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[1rem] place-items-center rounded-full bg-[hsl(var(--steam-green))] px-1 text-[10px] font-bold text-black ring-2 ring-[hsl(var(--steam-topbar))]">
+          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[1rem] place-items-center rounded-full bg-[hsl(var(--steam-green))] px-1 text-[10px] font-bold text-black ring-2 light:text-white ring-[hsl(var(--steam-topbar))]">
             {unreadCount}
           </span>
         )}

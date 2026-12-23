@@ -68,15 +68,15 @@ export function ProfileHero() {
           <h1 id="profile-name" className="text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">
             {profile.realName}
           </h1>
-          <p className="mt-1 text-[14px] text-[#acb2b8] light:text-muted-foreground">
+          <p className="mt-1 text-[14px] text-subtle-foreground light:text-muted-foreground">
             {profile.location} <span aria-hidden className="px-1 text-[#5f6b76]">|</span> Canadian permanent resident
           </p>
-          <p className="mt-3 text-[16px] text-[#66c0f4] light:text-[hsl(var(--steam-link))]">{profile.role}</p>
+          <p className="mt-3 text-[16px] text-[hsl(var(--steam-link))]">{profile.role}</p>
           <p className="mt-0.5 text-[14px] text-[#90ba3c] light:text-[hsl(var(--steam-green))]">
             {profile.status.label}, {profile.status.sublabel}
           </p>
 
-          <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-[#c6d4df] light:text-foreground/80">
+          <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-foreground light:text-foreground/80">
             {profile.tagline}
           </p>
 
@@ -108,7 +108,7 @@ export function ProfileHero() {
             <BadgeIcon badge={featured} size={48} title={false} />
             <span className="min-w-0">
               <span className="block text-[14px] leading-tight text-white light:text-foreground">{featured.name}</span>
-              <span className="mt-0.5 block text-[12px] text-[#8f98a0]">{featured.xp} XP</span>
+              <span className="mt-0.5 block text-[12px] text-muted-foreground">{featured.xp} XP</span>
             </span>
           </Link>
         </div>
