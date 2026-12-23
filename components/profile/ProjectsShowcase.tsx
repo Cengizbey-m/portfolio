@@ -1,64 +1,68 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
-import { Badge } from "@/components/ui/badge";
+import { profile } from "@/data/profile";
 
+/**
+ * Every other project as a scannable capsule: what it is, my role, its status
+ * and the stack, plus a marker when the code is public.
+ */
 export function ProjectsShowcase() {
-  // Show the whole catalogue here, TheTripMan included. It earns a spot in the
-  // grid even though it's also the big featured card up top.
-  const rest = projects;
+  const rest = projects.filter((p) => p.slug !== profile.featuredProjectSlug);
 
   return (
-    <section className="panel overflow-hidden rise-in">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="accent-bar" />
-          <p className="text-sm font-semibold tracking-[0.08em] uppercase text-foreground">Projects</p>
-          <span className="rounded bg-black/30 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground ring-1 ring-white/5">
-            {projects.length}
-          </span>
-        </div>
-        <Link href="/library" className="steam-link inline-flex items-center gap-1 text-xs font-semibold">
-          Open library <ArrowRight className="h-3.5 w-3.5" />
+    <section className="panel" aria-labelledby="projects-heading">
+      <div className="flex items-baseline justify-between gap-3 px-4 pb-2 pt-4">
+        <h2 id="projects-heading" className="profile-heading">
+          Projects
+        </h2>
+        <Link href="/library" className="text-[13px] text-[#8f98a0] hover:text-white">
+          Open the library
         </Link>
       </div>
 
-      <div className="grid gap-3 p-4 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 px-2 pb-2 sm:grid-cols-2">
         {rest.map((p) => (
-          <Link
-            key={p.slug}
-            href={p.links.caseStudy}
-            className="game-card group flex gap-3 rounded-md border border-border bg-black/15 p-2.5"
-          >
-            <div className="relative aspect-[3/2] w-28 shrink-0 overflow-hidden rounded-sm bg-black/30 sm:w-32">
-              {p.coverImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.coverImage} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
-              ) : (
-                <div className="grid h-full place-items-center text-[10px] text-muted-foreground">No cover</div>
-              )}
-            </div>
-            <div className="flex min-w-0 flex-col">
-              <p className="truncate text-sm font-semibold text-foreground group-hover:text-[hsl(var(--steam-link))]">
-                {p.title.split("(")[0].trim()}
-              </p>
-              {p.highlight ? (
-                <p className="mt-0.5 truncate text-[11px] font-semibold text-[hsl(var(--steam-gold))]">
-                  {p.highlight}
-                </p>
-              ) : null}
-              <div className="mt-1 flex flex-wrap gap-1">
-                {p.tags.slice(0, 2).map((t) => (
-                  <Badge key={t} className="px-1.5 py-0 text-[10px]">
-                    {t}
-                  </Badge>
-                ))}
-              </div>
-              <p className="clamp-2 mt-1.5 text-xs leading-5 text-muted-foreground">{p.short}</p>
-            </div>
-          </Link>
+          <li key={p.slug}>
+            <Link
+              href={p.links.caseStudy}
+              className="group flex h-full gap-3 rounded-[2px] bg-black/20 p-2.5 transition-colors hover:bg-[#2a475e]/60 light:bg-muted light:hover:bg-[hsl(var(--steam-link))]/10"
+            >
+              <span className="relative block h-[69px] w-[120px] shrink-0 overflow-hidden bg-black/40">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.coverImage} alt="" width={120} height={69} loading="lazy" className="h-full w-full object-cover object-top" />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-baseline gap-2">
+                  <span className="truncate text-[15px] text-white group-hover:text-[#66c0f4] light:text-foreground">{p.name}</span>
+                  {p.links.github ? (
+                    <span className="shrink-0 rounded-[2px] bg-[#66c0f4]/15 px-1 text-[12px] leading-4 text-[#66c0f4]">code</span>
+                  ) : null}
+                </span>
+                <span className="block text-[13px] leading-[18px] text-[#acb2b8] light:text-muted-foreground">{p.subtitle}</span>
+                <span className="mt-1 block text-[13px] leading-[18px] text-[#8f98a0]">
+                  {p.facts.role} · <span className={statusTone(p.facts.status)}>{p.facts.status}</span>
+                </span>
+                <span className="mt-0.5 block truncate text-[13px] leading-[18px] text-[#8f98a0]">{shortStack(p.stack)}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
+}
+
+/** "Next.js 16 (App Router), React 19" -> "Next.js 16". First three, short. */
+function shortStack(stack: string[]) {
+  return stack
+    .slice(0, 3)
+    .map((s) => s.replace(/^(Prototype|Rebuild): /, "").split(" (")[0].split(", ")[0].split(" + ")[0])
+    .join(", ");
+}
+
+function statusTone(status: string) {
+  if (status.startsWith("Live") || status.startsWith("Public") || status.startsWith("#1")) {
+    return "text-[#90ba3c] light:text-[hsl(var(--steam-green))]";
+  }
+  return "";
 }

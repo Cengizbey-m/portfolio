@@ -16,7 +16,9 @@ function getCtx(): AudioContext | null {
 
 export function isMuted(): boolean {
   if (typeof window === "undefined") return true;
-  return window.localStorage.getItem(MUTE_KEY) === "1";
+  // Off until the visitor turns it on: only an explicit "0" means sound on.
+  // Nobody should get a click sound in an open-plan office they did not ask for.
+  return window.localStorage.getItem(MUTE_KEY) !== "0";
 }
 
 export function setMuted(value: boolean) {

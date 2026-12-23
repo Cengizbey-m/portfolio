@@ -1,0 +1,191 @@
+{
+  "syncedAt": "2026-12-22",
+  "projects": {
+    "thetripman": {
+      "commits": 81,
+      "totalCommits": 86,
+      "first": "2025-10-24",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2025-10": 5,
+        "2025-11": 11,
+        "2026-01": 6,
+        "2026-02": 23,
+        "2026-03": 4,
+        "2026-04": 1,
+        "2026-05": 2,
+        "2026-06": 13,
+        "2026-07": 5,
+        "2026-08": 2,
+        "2026-09": 1,
+        "2026-10": 6,
+        "2026-11": 1,
+        "2026-12": 1
+      }
+    },
+    "capstone-ai-finance": {
+      "commits": 24,
+      "totalCommits": 97,
+      "first": "2025-11-13",
+      "last": "2026-07-30",
+      "byMonth": {
+        "2025-11": 11,
+        "2026-05": 2,
+        "2026-06": 1,
+        "2026-07": 10
+      }
+    },
+    "cited": {
+      "commits": 3,
+      "totalCommits": 3,
+      "first": "2026-12-22",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2026-12": 3
+      }
+    },
+    "landlord": {
+      "commits": 3,
+      "totalCommits": 3,
+      "first": "2026-12-22",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2026-12": 3
+      }
+    },
+    "bloom": {
+      "commits": 19,
+      "totalCommits": 19,
+      "first": "2026-04-12",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2026-04": 10,
+        "2026-07": 7,
+        "2026-11": 1,
+        "2026-12": 1
+      }
+    },
+    "puffy": {
+      "commits": 9,
+      "totalCommits": 9,
+      "first": "2026-05-01",
+      "last": "2026-11-03",
+      "byMonth": {
+        "2026-05": 4,
+        "2026-10": 4,
+        "2026-11": 1
+      }
+    },
+    "le-pathetique": {
+      "commits": 5,
+      "totalCommits": 5,
+      "first": "2026-04-25",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2026-04": 3,
+        "2026-12": 2
+      }
+    },
+    "formally-prototype": {
+      "commits": 10,
+      "totalCommits": 10,
+      "first": "2025-08-03",
+      "last": "2026-11-03",
+      "byMonth": {
+        "2025-08": 4,
+        "2026-02": 4,
+        "2026-07": 1,
+        "2026-11": 1
+      }
+    },
+    "this-site": {
+      "commits": 39,
+      "totalCommits": 39,
+      "first": "2025-12-30",
+      "last": "2026-12-22",
+      "byMonth": {
+        "2025-12": 1,
+        "2026-01": 9,
+        "2026-05": 2,
+        "2026-06": 3,
+        "2026-07": 1,
+        "2026-08": 9,
+        "2026-09": 4,
+        "2026-10": 3,
+        "2026-11": 3,
+        "2026-12": 4
+      }
+    }
+  },
+  "year": {
+    "year": 2026,
+    "commits": 161,
+    "activeDays": 58,
+    "longestStreak": 5,
+    "busiestDay": {
+      "date": "2026-12-22",
+      "commits": 12
+    },
+    "months": [
+      {
+        "month": "2026-01",
+        "commits": 15
+      },
+      {
+        "month": "2026-02",
+        "commits": 27
+      },
+      {
+        "month": "2026-03",
+        "commits": 4
+      },
+      {
+        "month": "2026-04",
+        "commits": 14
+      },
+      {
+        "month": "2026-05",
+        "commits": 10
+      },
+      {
+        "month": "2026-06",
+        "commits": 17
+      },
+      {
+        "month": "2026-07",
+        "commits": 24
+      },
+      {
+        "month": "2026-08",
+        "commits": 11
+      },
+      {
+        "month": "2026-09",
+        "commits": 5
+      },
+      {
+        "month": "2026-10",
+        "commits": 13
+      },
+      {
+        "month": "2026-11",
+        "commits": 7
+      },
+      {
+        "month": "2026-12",
+        "commits": 14
+      }
+    ],
+    "perProject": {
+      "thetripman": 65,
+      "capstone-ai-finance": 13,
+      "cited": 3,
+      "landlord": 3,
+      "bloom": 19,
+      "puffy": 9,
+      "le-pathetique": 5,
+      "formally-prototype": 6,
+      "this-site": 38
+    }
+  }
+}

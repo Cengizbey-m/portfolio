@@ -11,11 +11,11 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn("space-y-1", className)}>
-      <h2 className="text-sm font-semibold tracking-[0.14em] uppercase text-foreground">
+      <h2 className="text-[18px] font-normal leading-snug text-white light:text-foreground">
         {title}
       </h2>
       {description ? (
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-[14px] text-[#8f98a0] light:text-muted-foreground">{description}</p>
       ) : null}
     </div>
   );

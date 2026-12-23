@@ -8,7 +8,6 @@ import { StoreSubNav } from "@/components/steam/StoreSubNav";
 import { StatusBar } from "@/components/steam/StatusBar";
 import { Footer } from "@/components/Footer";
 import { AchievementsProvider } from "@/components/steam/AchievementsProvider";
-import { CardDropProvider } from "@/components/cards/CardDropProvider";
 import { KonamiListener } from "@/components/steam/KonamiListener";
 import { ConsoleEgg } from "@/components/steam/ConsoleEgg";
 
@@ -38,31 +37,35 @@ export function SteamShell({ children }: { children: React.ReactNode }) {
 
   return (
     <AchievementsProvider>
-      <CardDropProvider>
-        <div className="relative flex min-h-dvh flex-col">
-          {/* Home gets an animated profile background, like a Steam profile. */}
-          {showBackground ? <SteamBackground /> : null}
-          <SteamTopNav />
+      <div className="relative flex min-h-dvh flex-col">
+        {/* Home gets an animated profile background, like a Steam profile. */}
+        {showBackground ? <SteamBackground /> : null}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-[2px] focus:bg-[#66c0f4] focus:px-3 focus:py-2 focus:text-[14px] focus:text-[#0e141b]"
+        >
+          Skip to content
+        </a>
+        <SteamTopNav />
 
-          <main className="flex-1">
-            {fullBleed ? (
-              <div className="mx-auto w-full max-w-[100rem] px-3 py-6 sm:px-5 lg:py-8">
-                {children}
-              </div>
-            ) : (
-              <div className="mx-auto w-full max-w-[80rem] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-                {storeBar ? <StoreSubNav /> : null}
-                {children}
-              </div>
-            )}
-          </main>
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          {fullBleed ? (
+            <div className="mx-auto w-full max-w-[100rem] px-3 py-6 sm:px-5 lg:py-8">
+              {children}
+            </div>
+          ) : (
+            <div className="mx-auto w-full max-w-[80rem] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+              {storeBar ? <StoreSubNav /> : null}
+              {children}
+            </div>
+          )}
+        </main>
 
-          <Footer />
-          <StatusBar />
-          <KonamiListener />
-          <ConsoleEgg />
-        </div>
-      </CardDropProvider>
+        <Footer />
+        <StatusBar />
+        <KonamiListener />
+        <ConsoleEgg />
+      </div>
     </AchievementsProvider>
   );
 }

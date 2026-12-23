@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search, Filter, Play, Star, Users, Trophy, Gamepad2 } from "lucide-react";
+import { Search, Play, Star, Users, Trophy, Gamepad2 } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { getProjectFacts } from "@/lib/projectStats";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,8 @@ type LibraryItem = {
   releaseYear: number;
   /** Shown instead of releaseYear when set, e.g. "Since Aug 2025". */
   releaseLabel?: string;
+  /** The main tools, from the project's stack in data/projects.ts. */
+  stack?: string[];
 };
 
 const ARCADE_ITEMS: LibraryItem[] = [
@@ -107,17 +109,20 @@ function projectToItem(p: Project): LibraryItem {
   return {
     kind: "project",
     slug: p.slug,
-    title: p.title.split("(")[0].trim(),
+    title: p.name,
     short: p.short,
     tags: p.tags,
     cover: p.coverImage,
     liveDemo: p.links.liveDemo,
     github: p.links.github,
     caseStudy: p.links.caseStudy,
-    developer: "Cengiz",
+    // Feather was a team of four, so it says so instead of claiming the whole thing.
+    developer: getProjectFacts(p.slug).role.startsWith("Solo") ? "Cengiz" : getProjectFacts(p.slug).role,
     releaseYear: 2025,
-    // Real dates from lib/projectStats, not a placeholder year for every project.
+    // Real dates from data/projects.ts, not a placeholder year for every project.
     releaseLabel: getProjectFacts(p.slug).year,
+    // "Stripe (Checkout, PaymentIntents, signed webhooks)" -> "Stripe": the box is narrow.
+    stack: p.stack.slice(0, 4).map((t) => t.split(" (")[0]),
   };
 }
 
@@ -171,8 +176,7 @@ export function LibraryShell() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Browse</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Library</h1>
+          <h1 className="text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">Library</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Shipped projects and playable mini-games. Pick one to see the details.
           </p>
@@ -199,8 +203,7 @@ export function LibraryShell() {
             />
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <Filter className="h-3 w-3" />
-            <span className="font-semibold uppercase tracking-[0.14em]">Filter</span>
+            <span>Show</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
             {categoryFilters.map((c) => (
@@ -287,8 +290,8 @@ function DetailView({ item }: { item: LibraryItem }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--steam-panel))] via-transparent to-transparent" />
         <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--steam-link))]">
-              {isArcade ? "ARCADE · INSTALLED" : "PROJECT · INSTALLED"}
+            <p className="text-[12px] text-[#8f98a0]">
+              {isArcade ? "Arcade game, plays in the browser" : "Project"}
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
               {item.title}
@@ -310,7 +313,7 @@ function DetailView({ item }: { item: LibraryItem }) {
             <div className="mt-4">
               <Link
                 href={item.caseStudy}
-                onClick={() => unlock("open-case-study")}
+                onClick={() => unlock("open-case-study", { silent: true })}
                 className="text-sm text-[hsl(var(--steam-link))] hover:underline"
               >
                 Open full case study →
@@ -332,8 +335,8 @@ function DetailView({ item }: { item: LibraryItem }) {
           <Side label="Developer" value={item.developer} />
           <Side label="Release date" value={item.releaseLabel ?? `${item.releaseYear}`} />
           <Side label="Genre" value={item.tags.join(", ") || "Misc"} />
-          <Side label="Languages" value="English, code" />
-          <Side label="Anti-cheat" value="ESLint + TypeScript" />
+          {item.stack?.length ? <Side label="Built with" value={item.stack.join(", ")} /> : null}
+          {item.github ? <Side label="Source" value="Public on GitHub" /> : null}
         </aside>
       </div>
     </div>
@@ -362,7 +365,7 @@ function PlayButtons({ item }: { item: LibraryItem }) {
         </Button>
       ) : null}
       <Button variant="secondary" asChild className="normal-case tracking-normal font-medium">
-        <Link href={item.caseStudy} onClick={() => unlock("open-case-study")}>
+        <Link href={item.caseStudy} onClick={() => unlock("open-case-study", { silent: true })}>
           Case study
         </Link>
       </Button>
@@ -388,7 +391,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-sm border border-border bg-white/5 p-3 ring-1 ring-white/10">
-      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="flex items-center gap-2 text-[11px] uppercase text-[#8f98a0] light:text-muted-foreground">
         {icon}
         {label}
       </p>
@@ -400,7 +403,7 @@ function Stat({
 function Side({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-sm border border-border bg-black/20 p-3 ring-1 ring-white/5">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="text-[11px] uppercase text-[#8f98a0] light:text-muted-foreground">
         {label}
       </p>
       <p className="mt-1 text-sm text-foreground">{value}</p>

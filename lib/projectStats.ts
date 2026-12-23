@@ -1,25 +1,13 @@
+import { projects, type ProjectFacts } from "@/data/projects";
+
+export type { ProjectFacts };
+
 /**
- * Honest, on-theme facts for each project. Real metadata only
- * (role, type, status, year). No fabricated hours/reviews/install sizes.
+ * Store-page facts (role, type, status, year). They live on each project in
+ * data/projects.ts now, so there is one place to change them.
  */
-export type ProjectFacts = {
-  role: string;
-  type: string;
-  status: string;
-  year: string;
-};
-
-const FACTS: Record<string, ProjectFacts> = {
-  thetripman: { role: "Solo", type: "Commercial", status: "Live in production", year: "Since Aug 2025" },
-  "le-pathetique": { role: "Solo", type: "Hackathon (BearHacks 2026)", status: "Shipped", year: "2026" },
-  "capstone-ai-finance": { role: "Gateway & security owner · team of 4", type: "Capstone (full year)", status: "#1 of 50+ · graded 97/100", year: "Since 2025" },
-  puffy: { role: "Solo", type: "Commercial", status: "Live · iterating", year: "2026" },
-  bloom: { role: "Solo", type: "Product", status: "Live · multi-platform launch in progress", year: "2026" },
-  "formally-prototype": { role: "Solo", type: "Product", status: "Prototype", year: "2025" },
-};
-
-const FALLBACK: ProjectFacts = { role: "Solo", type: "Project", status: "Shipped", year: "2025" };
+const FALLBACK: ProjectFacts = { role: "Solo", type: "Project", status: "Shipped", year: "" };
 
 export function getProjectFacts(slug: string): ProjectFacts {
-  return FACTS[slug] ?? FALLBACK;
+  return projects.find((p) => p.slug === slug)?.facts ?? FALLBACK;
 }

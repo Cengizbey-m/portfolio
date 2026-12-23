@@ -1,11 +1,22 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import { totalXp } from "@/data/badges";
+import { levelColor, levelFromXp } from "@/lib/level";
 
 export const runtime = "nodejs";
-export const alt = "Muhammed Cengiz | Full-Stack Developer";
+export const alt = "Muhammed Cengiz, full-stack developer in the Greater Toronto Area";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+// The link preview a recruiter sees in LinkedIn or Slack. It is the profile
+// header in miniature: same avatar frame, same green "in-game" line, same
+// level ring, and the level comes from the same badge math as the site.
+export default async function OpengraphImage() {
+  const avatar = await readFile(path.join(process.cwd(), "public", "steam", "avatar.jpg"));
+  const avatarSrc = `data:image/jpeg;base64,${avatar.toString("base64")}`;
+  const { level } = levelFromXp(totalXp);
+
   return new ImageResponse(
     (
       <div
@@ -15,93 +26,80 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background:
-            "radial-gradient(900px 500px at 18% 0%, rgba(102,192,244,0.22), transparent 60%), linear-gradient(160deg, #1b2838 0%, #16202d 55%, #0f1722 100%)",
-          color: "#c7d5e0",
+          padding: "56px 64px",
+          background: "linear-gradient(180deg, #1b2838 0%, #171d25 100%)",
+          color: "#acb2b8",
           fontFamily: "sans-serif",
         }}
       >
-        {/* top bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 40 }}>
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 56,
-              height: 56,
-              borderRadius: 12,
-              background: "linear-gradient(180deg, rgba(102,192,244,0.5), rgba(0,0,0,0.35))",
-              color: "#fff",
-              fontSize: 34,
-              fontWeight: 800,
-              border: "1px solid rgba(255,255,255,0.18)",
+              padding: 4,
+              background: "linear-gradient(180deg, #90ba3c, #4c6b22)",
             }}
           >
-            C
+            {/* ImageResponse renders plain <img>; next/image does not apply here. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={avatarSrc} width={232} height={232} alt="" style={{ objectFit: "cover" }} />
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#8f98a0", letterSpacing: 2 }}>
-            Greater Toronto Area · Canada
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              marginLeft: "auto",
-              padding: "10px 20px",
-              borderRadius: 999,
-              background: "rgba(120, 190, 80, 0.16)",
-              border: "1px solid rgba(143, 195, 79, 0.45)",
-              color: "#a4d65e",
-              fontSize: 24,
-              fontWeight: 600,
-            }}
-          >
-            <div style={{ display: "flex", width: 14, height: 14, borderRadius: 999, background: "#a4d65e" }} />
-            Open to full-time roles
-          </div>
-        </div>
 
-        {/* name + role */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ display: "flex", fontSize: 88, fontWeight: 800, color: "#ffffff", lineHeight: 1.02 }}>
-            Muhammed Cengiz
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div style={{ display: "flex", width: 8, height: 46, borderRadius: 4, background: "#66c0f4" }} />
-            <div style={{ display: "flex", fontSize: 44, fontWeight: 600, color: "#66c0f4" }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingTop: 6 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", fontSize: 64, color: "#ffffff", lineHeight: 1.05 }}>
+                Muhammed Cengiz
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{ display: "flex", fontSize: 32, color: "#ffffff" }}>Level</div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 60,
+                    height: 60,
+                    borderRadius: 999,
+                    border: `3px solid ${levelColor(level)}`,
+                    fontSize: 28,
+                    color: "#ffffff",
+                  }}
+                >
+                  {level}
+                </div>
+              </div>
+            </div>
+            <div style={{ display: "flex", marginTop: 14, fontSize: 26, color: "#8f98a0" }}>
+              Greater Toronto Area, Canada | Canadian permanent resident
+            </div>
+            <div style={{ display: "flex", marginTop: 26, fontSize: 38, color: "#66c0f4" }}>
               Full-Stack Developer
             </div>
-          </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#9fb0bf", maxWidth: 960 }}>
-            Production web apps, real users, real payments.
+            <div style={{ display: "flex", marginTop: 8, fontSize: 28, color: "#90ba3c" }}>
+              Open to full-time roles, GTA or remote
+            </div>
           </div>
         </div>
 
-        {/* proof */}
-        <div style={{ display: "flex", gap: 14 }}>
-          {["Capstone ranked #1 of 50+", "3 apps in production", "Canadian PR"].map((t) => (
-            <div
-              key={t}
-              style={{
-                display: "flex",
-                padding: "12px 22px",
-                borderRadius: 8,
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "#c7d5e0",
-                fontSize: 26,
-                fontWeight: 600,
-              }}
-            >
-              {t}
-            </div>
-          ))}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 10,
+            paddingTop: 24,
+            borderTop: "1px solid rgba(255,255,255,0.08)",
+            fontSize: 26,
+          }}
+        >
+          <div style={{ display: "flex", color: "#c6d4df" }}>
+            Sole developer of thetripman.com, a booking and payments platform, since Aug 2025
+          </div>
+          <div style={{ display: "flex", color: "#8f98a0" }}>
+            Capstone ranked #1 of 50+ at Sheridan | Public code: Cited and LANdlord
+          </div>
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

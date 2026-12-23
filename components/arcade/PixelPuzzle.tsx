@@ -322,7 +322,7 @@ export function PixelPuzzle() {
           {won ? (
             <div className="absolute inset-0 grid place-items-center bg-black/70 backdrop-blur-sm">
               <div className="text-center">
-                <p className="text-lg font-bold text-[hsl(var(--steam-green))]">Solved! 🧩</p>
+                <p className="text-lg font-bold text-[hsl(var(--steam-green))]">Solved</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {moves} moves · {seconds}s
                   {bestForSize === moves ? " · new best" : ""}

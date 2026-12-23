@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { skillGroups, type Receipt } from "@/data/skills";
 import { projects } from "@/data/projects";
-import { getProjectFacts } from "@/lib/projectStats";
 
-/** "TheTripMan (Booking and Payments Platform)" -> "TheTripMan" */
-const PROJECT_NAMES: Record<string, string> = Object.fromEntries(
-  projects.map((p) => [p.slug, p.title.split(" (")[0]])
-);
+const PROJECT_NAMES: Record<string, string> = Object.fromEntries(projects.map((p) => [p.slug, p.name]));
 
 function isLive(slug: string) {
-  return getProjectFacts(slug).status.startsWith("Live");
+  return projects.find((p) => p.slug === slug)?.facts.status.startsWith("Live") ?? false;
 }
 
 function ReceiptChip({ receipt }: { receipt: Receipt }) {
@@ -17,7 +13,7 @@ function ReceiptChip({ receipt }: { receipt: Receipt }) {
     return (
       <Link
         href={receipt === "coursework" ? "/about#coursework" : "/about#certificates"}
-        className="rounded-[2px] border border-border px-1.5 py-px text-[11px] leading-4 text-muted-foreground transition-colors hover:border-[hsl(var(--steam-link))]/50 hover:text-foreground"
+        className="rounded-[2px] border border-border px-1.5 py-px text-[12px] leading-[18px] text-muted-foreground transition-colors hover:border-[hsl(var(--steam-link))]/50 hover:text-foreground"
       >
         {receipt === "coursework" ? "Coursework" : "Certificate"}
       </Link>
@@ -30,7 +26,7 @@ function ReceiptChip({ receipt }: { receipt: Receipt }) {
   return (
     <Link
       href={`/projects/${receipt}`}
-      className="inline-flex items-center gap-1 rounded-[2px] bg-[rgba(103,193,245,0.12)] px-1.5 py-px text-[11px] leading-4 text-[#67c1f5] transition-colors hover:bg-[rgba(103,193,245,0.28)] hover:text-white light:text-[hsl(var(--steam-link))] light:hover:text-foreground"
+      className="inline-flex items-center gap-1 rounded-[2px] bg-[rgba(103,193,245,0.12)] px-1.5 py-px text-[12px] leading-[18px] text-[#67c1f5] transition-colors hover:bg-[rgba(103,193,245,0.28)] hover:text-white light:text-[hsl(var(--steam-link))] light:hover:text-foreground"
     >
       {isLive(receipt) ? (
         <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--steam-green))]" aria-label="live" />
@@ -46,10 +42,10 @@ function ReceiptChip({ receipt }: { receipt: Receipt }) {
  */
 export function SkillsShowcase() {
   return (
-    <section id="skills" className="panel overflow-hidden rise-in scroll-mt-20">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 py-3">
-        <p className="text-sm font-semibold tracking-[0.08em] uppercase text-foreground">Skills</p>
-        <p className="text-[11px] text-muted-foreground sm:ml-auto">
+    <section id="skills" className="panel scroll-mt-20" aria-labelledby="skills-heading">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-2 pt-4">
+        <h2 id="skills-heading" className="profile-heading">Skills</h2>
+        <p className="text-[13px] text-[#8f98a0] sm:ml-auto">
           Each one links to where I used it.
           <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap">
             <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--steam-green))]" /> live product
@@ -57,14 +53,14 @@ export function SkillsShowcase() {
         </p>
       </div>
 
-      <div className="grid gap-3 p-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 px-2 pb-2 sm:grid-cols-2">
         {skillGroups.map((group) => (
-          <div key={group.id} className="inset p-3.5">
-            <p className="text-sm font-semibold text-foreground">{group.title}</p>
+          <div key={group.id} className="rounded-[2px] bg-black/20 p-3.5 light:bg-muted">
+            <h3 className="text-[15px] text-white light:text-foreground">{group.title}</h3>
             <ul className="mt-2.5 space-y-2">
               {group.skills.map((s) => (
                 <li key={s.name} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span className="text-[13px] text-foreground/90">{s.name}</span>
+                  <span className="text-[14px] text-[#c6d4df] light:text-foreground">{s.name}</span>
                   <span className="flex flex-wrap justify-end gap-1">
                     {s.where.map((r) => (
                       <ReceiptChip key={r} receipt={r} />

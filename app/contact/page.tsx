@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileText, Clock } from "lucide-react";
+import { Github, Linkedin, Mail, FileText } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { profile } from "@/data/profile";
 
@@ -11,11 +11,9 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <header>
-        <p className="eyebrow">Get in touch</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Contact</h1>
-        <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-          <Clock className="h-4 w-4 text-[hsl(var(--steam-green))]" />
-          Open to full-time developer roles. I usually reply within a day.
+        <h1 className="text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">Contact</h1>
+        <p className="mt-2 text-[15px] text-[#acb2b8] light:text-muted-foreground">
+          Open to full-time developer roles. Email is fastest; I usually reply within a day.
         </p>
       </header>
 

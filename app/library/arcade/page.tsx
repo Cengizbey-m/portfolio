@@ -6,7 +6,6 @@ import {
   Grid2x2,
   Rocket,
   Radio,
-  Gamepad2,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -83,14 +82,15 @@ export default function ArcadeIndexPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Library</p>
-          <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            <Gamepad2 className="h-7 w-7 text-[hsl(var(--steam-gold))]" />
-            Arcade
-          </h1>
+          <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
+            <Link href="/library" className="hover:text-white">Library</Link>
+            <span className="px-1.5">&gt;</span>
+            <span>Arcade</span>
+          </nav>
+          <h1 className="mt-1 text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">Arcade</h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Six little games I built into the site. Every one runs in your browser, works on mobile, and
-            quietly hands out achievements. Yes, this is also a portfolio piece.
+            Six small games built into the site. They run in the browser, work with touch, and each
+            has achievements, saved in your browser only.
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-sm border border-[hsl(var(--steam-gold))]/30 bg-[hsl(var(--steam-gold))]/10 px-3 py-1.5 text-xs font-semibold text-[hsl(var(--steam-gold))]">

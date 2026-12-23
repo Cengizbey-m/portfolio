@@ -201,7 +201,7 @@ export function WhackABug() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        🐞 = bug (whack it). ✨ = feature (don&rsquo;t). Combos multiply your score; misses break it. Score 30+ for an achievement.
+        Whack the red bugs and leave the green features alone. The longer your streak, the more each hit is worth; hitting a feature costs 2 points. Hitting a feature or letting a bug escape ends the streak. Score 30 or more for an achievement.
       </p>
     </div>
   );

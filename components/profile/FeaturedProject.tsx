@@ -1,94 +1,60 @@
 import Link from "next/link";
-import { Star, ArrowRight, Github } from "lucide-react";
+import activity from "@/data/activity.json";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
-import { Badge } from "@/components/ui/badge";
+import { achievementProgress } from "@/data/projectAchievements";
 
+/** Steam's "Favorite Game" showcase, holding the one project to see first. */
 export function FeaturedProject() {
-  const featured = projects.find((p) => p.slug === profile.featuredProjectSlug) ?? projects[0];
+  const p = projects.find((x) => x.slug === profile.featuredProjectSlug) ?? projects[0];
+  const commits = (activity.projects as Record<string, { commits: number }>)[p.slug]?.commits;
+  const prog = achievementProgress(p.slug);
+  const host = p.links.liveDemo ? new URL(p.links.liveDemo).hostname.replace(/^www\./, "") : null;
 
   return (
-    <section className="panel overflow-hidden rise-in">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Star className="h-4 w-4 text-[hsl(var(--steam-gold))]" />
-          <p className="text-sm font-semibold tracking-[0.08em] uppercase text-foreground">Featured project</p>
-        </div>
-        <Link href="/library" className="steam-link inline-flex items-center gap-1 text-xs font-semibold">
-          All projects <ArrowRight className="h-3.5 w-3.5" />
+    <section className="panel" aria-labelledby="featured-project">
+      <div className="flex items-baseline justify-between gap-3 px-4 pb-2 pt-4">
+        <h2 id="featured-project" className="profile-heading">
+          Featured Project
+        </h2>
+        <Link href="/library" className="text-[13px] text-[#8f98a0] hover:text-white">
+          All {projects.length} projects
         </Link>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-2">
-        {/* Media */}
-        <Link
-          href={featured.links.caseStudy}
-          className="group relative block aspect-[16/10] overflow-hidden border-b border-border bg-black/20 lg:border-b-0 lg:border-r"
-        >
-          {featured.coverImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={featured.coverImage}
-              alt={featured.title}
-              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-          ) : (
-            <div className="grid h-full place-items-center text-sm text-muted-foreground">No cover</div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-          {featured.highlight ? (
-            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-sm border border-[hsl(var(--steam-gold))]/40 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-[hsl(var(--steam-gold))] backdrop-blur">
-              {featured.highlight}
-            </span>
-          ) : null}
+      <div className="grid gap-4 px-4 pb-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <Link href={p.links.caseStudy} className="group relative block self-start overflow-hidden bg-black/30">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.coverImage}
+            alt={`${p.name} home page`}
+            width={640}
+            height={400}
+            className="aspect-[16/10] w-full object-cover object-top transition-[filter] duration-200 group-hover:brightness-110"
+          />
         </Link>
 
-        {/* Details */}
-        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
-          <div className="flex flex-wrap gap-1.5">
-            {featured.tags.map((t) => (
-              <Badge key={t}>{t}</Badge>
-            ))}
-          </div>
+        <div className="flex min-w-0 flex-col">
+          <h3 className="text-[22px] leading-tight text-white light:text-foreground">{p.name}</h3>
+          <p className="text-[14px] text-[#8f98a0]">{p.subtitle}</p>
+          {p.highlight ? <p className="mt-2 text-[14px] text-[#90ba3c] light:text-[hsl(var(--steam-green))]">{p.highlight}</p> : null}
+          <p className="mt-2 text-[15px] leading-[1.6] text-[#c6d4df] light:text-foreground/80">{p.short}</p>
 
-          <h3 className="text-lg font-bold leading-tight tracking-tight text-foreground">
-            {featured.title}
-          </h3>
-          <p className="clamp-3 text-sm leading-6 text-muted-foreground">{featured.short}</p>
+          <p className="mt-3 text-[13px] text-[#8f98a0]">
+            {commits ? `${commits} commits on record` : null}
+            {commits ? <span className="px-1.5">·</span> : null}
+            {prog.unlocked} of {prog.total} achievements
+            <span className="px-1.5">·</span>
+            {p.facts.year.replace(/^Since /, "since ")}
+          </p>
 
-          <div className="inset mt-auto space-y-2 p-3">
-            <p className="eyebrow">What I shipped</p>
-            <ul className="space-y-1.5 text-sm leading-5 text-muted-foreground">
-              {(featured.impact ?? []).slice(0, 2).map((x) => (
-                <li key={x} className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--steam-link))]" />
-                  <span className="clamp-2">{x}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href={featured.links.caseStudy}
-              className="inline-flex h-9 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,rgba(102,192,244,0.95),rgba(26,68,194,0.95))] px-4 text-xs font-semibold tracking-[0.06em] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] transition hover:brightness-110"
-            >
-              Read case study
+          <div className="mt-auto flex flex-wrap gap-2 pt-4">
+            <Link href={p.links.caseStudy} className="steam-btn-blue h-9 px-4 text-[14px]">
+              Read the case study
             </Link>
-            {featured.links.github ? (
-              <a
-                href={featured.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="link-pill h-9"
-              >
-                <Github className="h-4 w-4" /> Code
-              </a>
-            ) : null}
-            {featured.links.liveDemo ? (
-              <a href={featured.links.liveDemo} target="_blank" rel="noreferrer" className="link-pill h-9">
-                Live demo
+            {p.links.liveDemo ? (
+              <a href={p.links.liveDemo} target="_blank" rel="noreferrer" className="steam-btn-soft h-9 px-4 text-[14px]">
+                Visit {host}
               </a>
             ) : null}
           </div>

@@ -18,7 +18,6 @@ const primary = [
 const secondary = [
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
-  { href: "/inventory", label: "Trading cards" },
   { href: "/replay", label: "Year in Code" },
 ];
 

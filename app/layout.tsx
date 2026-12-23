@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Albert_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -20,10 +20,10 @@ function normalizeSiteUrl(input?: string) {
 
 const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Steam's own face is Motiva Sans, a commercial font. Albert Sans (SIL Open Font
+// License) has the same round geometry and proportions, and next/font serves
+// it from this site, so no request goes to Google at runtime.
+const albert = Albert_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-albert", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · Muhammed Cengiz",
   },
   description:
-    "Full-stack developer in the Greater Toronto Area. I ship production web apps: a live booking and payments platform for a brand with a 1.7M-follower audience, and Bloom, a cloud-synced planner. Capstone ranked #1 of 50+. Canadian permanent resident, open to full-time roles.",
+    "Full-stack developer in the Greater Toronto Area. I built and run the booking and payments platform behind thetripman.com, my capstone team placed first of 50+ at Sheridan, and two of my projects are public with green CI. Canadian permanent resident, open to full-time roles.",
   keywords: [
     "Muhammed Cengiz",
     "Full-Stack Developer",
@@ -73,9 +73,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={albert.variable} suppressHydrationWarning>
       <body
-        className={`${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <ThemeProvider>
           <SteamShell>{children}</SteamShell>

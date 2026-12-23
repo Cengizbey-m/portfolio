@@ -28,6 +28,9 @@
  * one page is the whole point.
  */
 
+/** Printed on the resume page. Change it whenever the content changes. */
+export const resumeUpdated = "December 2026";
+
 export const resumeContact = {
   phone: "+1 437-260-2183",
   website: "muhammedcengiz.vercel.app",
@@ -120,6 +123,27 @@ const bloom = (bullets: string[]): ResumeRole => ({
   bullets,
 });
 
+// Cited and LANdlord: public repos, built in December 2026 with Claude Code as
+// a coding assistant (the READMEs say so). Never claim answer accuracy with a
+// real model, users, deployments, or a venue running LANdlord.
+const cited = (bullets: string[]): ResumeRole => ({
+  title: "Cited, AI Agent for Canadian Compliance Law",
+  org: "Open source",
+  tech: "Python, LangGraph, FastAPI, MCP, Docker, GitHub Actions",
+  period: "Dec 2026",
+  links: [{ label: "GitHub", href: "https://github.com/Cengizbey-m/Cited" }],
+  bullets,
+});
+
+const landlord = (bullets: string[]): ResumeRole => ({
+  title: "LANdlord, Gaming Lounge Management Platform",
+  org: "Open source",
+  tech: "TypeScript, Node.js, Fastify, React, PostgreSQL, WebSocket, Docker, Kubernetes",
+  period: "Dec 2026",
+  links: [{ label: "GitHub", href: "https://github.com/Cengizbey-m/LANdlord" }],
+  bullets,
+});
+
 const pathetique = (bullets: string[]): ResumeRole => ({
   title: "Le Pathetique, AI Cooking Critic Web App",
   org: "BearHacks 2026, solo build",
@@ -147,13 +171,13 @@ const fullstack: ResumeVariant = {
   // No school name here: Education already says it, and a summary line spent
   // repeating it is a line not spent on results.
   summary:
-    "Full-stack developer with over a year of production experience: sole engineer of a booking and payments platform that replaced manual bookings for a brand with a 1.7M-follower audience (Next.js, PostgreSQL, Stripe). Capstone ranked #1 of 50+.",
+    "Full-stack developer, over a year in production: sole engineer of a booking and payments platform that replaced manual bookings for a brand with a 1.7M-follower audience (Next.js, PostgreSQL, Stripe). Capstone ranked #1 of 50+.",
   skills: [
     { label: "Languages", items: "TypeScript, JavaScript, Python, SQL, C#, Java, Swift, HTML/CSS" },
     { label: "Frontend", items: "React, Next.js, Angular, Vite, Tailwind CSS, Zustand, TanStack Query, React Hook Form, Zod, PWA" },
     { label: "Backend & Data", items: "Node.js, Express.js, FastAPI, .NET, REST APIs, Socket.io, PostgreSQL, MongoDB, Redis, Prisma" },
     { label: "Cloud & DevOps", items: "Docker, GitHub Actions CI/CD, Vercel, Google Cloud Run, AWS, Firebase, Sentry, Jira, Agile (Scrum)" },
-    { label: "Testing & Security", items: "Jest, Vitest, React Testing Library, pytest, jest-axe, JWT/JWKS, Row Level Security" },
+    { label: "QA & Security", items: "Jest, Vitest, React Testing Library, pytest, jest-axe, JWT/JWKS, Row Level Security" },
   ],
   experience: [
     tripman([
@@ -163,7 +187,7 @@ const fullstack: ResumeVariant = {
       // the PDF text layer extracts it welded together ("directmessage"), which
       // is exactly the kind of token an ATS fails to match.
       "Built an authenticated admin dashboard over Prisma and PostgreSQL that ended the owner's daily dependency on a developer; paid bookings trigger Resend emails and Google Calendar events.",
-      "Wrote 362 Jest and jest-axe tests across 33 files and own production support.",
+      "Wrote 361 automated tests across 32 files (Jest, React Testing Library, jest-axe) and set up CI on GitHub Actions: type checks, lint and every test on each push.",
     ]),
     puffy([
       "Launched the bakery's first site (Next.js, live open/closed status on Toronto time) and fixed five problems an audit found, from a Google block to a form losing every email and an exposed personal phone number.",
@@ -173,14 +197,16 @@ const fullstack: ResumeVariant = {
     feather([
       "Ranked #1 of 50+ projects at the 2026 capstone showcase, graded 97/100 over a full academic year.",
       "Found a hole that let any caller read or write any account and built the fix: a Vercel Edge gateway with Firebase ID token verification against Google JWKS, a route allowlist and dual-window rate limiting.",
-      "Revived a CI pipeline that had failed for months (129 lint errors, 5 test failures) and wrote the Row Level Security fix for 12 exposed tables.",
     ]),
-    // One merged bullet rather than two: the sheet has a one-page budget.
-    bloom([
-      "Launched a production planner across 7 modules with an offline-first sync layer: writes land in local state before debounced PostgreSQL persistence, with Realtime cross-device sync and Row Level Security isolating every account across 19 tables.",
+    // Bloom and Le Pathetique moved off this sheet in Dec 2026 to make room for
+    // the two public repos; both stay on the site and on the other variants.
+    cited([
+      "Built an AI agent that answers questions from 1,042 sections of Canadian privacy and anti-money-laundering law; plain code checks every citation, quote and number, and a draft that fails twice waits for a person.",
+      "Measured retrieval on 56 labelled questions: the right section in the top 8 for 84%, against 52% for keyword search.",
     ]),
-    pathetique([
-      "Built solo in one weekend: Google Cloud Vision, Gemini and ElevenLabs turn a photo of a dish into spoken critique and recipes, with a mock mode that keeps the demo running without API keys.",
+    landlord([
+      "Ruled out double bookings in the database: a partial unique index allows one open session per station.",
+      "Runs it on Kubernetes in CI (Docker, kind): every push deploys two replicas, then ships an update, a broken release and a rollback under load without one failed request.",
     ]),
   ],
 };

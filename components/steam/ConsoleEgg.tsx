@@ -18,7 +18,7 @@ export function ConsoleEgg() {
     (window as unknown as { __cengizGreeted?: boolean }).__cengizGreeted = true;
     console.log(`%c${ART}`, "color:#66c0f4;font-family:monospace;");
     console.log(
-      "%cYou opened the dev console. That's recruiter-tier curiosity.\n%cPing me: muhammedcengiz2778@gmail.com",
+      "%cThe source for this site is public: https://github.com/Cengizbey-m/portfolio\n%cEmail: muhammedcengiz2778@gmail.com",
       "color:#b6c645;font-weight:bold;font-size:13px;",
       "color:#c7d5e0;font-size:12px;"
     );

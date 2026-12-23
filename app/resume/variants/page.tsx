@@ -28,7 +28,7 @@ export default function ResumeVariantsPage() {
 
         <div className="p-4">
           <div className="inset mb-4 p-4 text-sm text-muted-foreground">
-            <p className="font-semibold uppercase tracking-[0.08em] text-foreground">
+            <p className="text-[15px] text-white light:text-foreground">
               How to export a PDF
             </p>
             <ol className="mt-2 list-decimal space-y-1 pl-5">

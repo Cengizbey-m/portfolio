@@ -4,12 +4,13 @@
 
 | What | Count |
 | --- | --- |
-| Automated tests (Jest, React Testing Library, jest-axe) | 362, in 33 test files |
+| Automated tests (Jest, React Testing Library, jest-axe) | 361, in 32 test files |
+| Continuous integration (GitHub Actions) | type checks, lint and every test on each push |
 | API routes | 40 |
 | Database models (Prisma) | 13 |
 | TypeScript | about 28,700 lines |
 
-Counted from the repository in November 2026. The code is private, so these numbers are what I can show in its place.
+Counted from a clean checkout on 20 December 2026. The code is private, so these numbers are what I can show in its place.
 
 ## How a booking gets paid for
 
@@ -37,7 +38,7 @@ In fall 2026 I redesigned the site, moved it onto thetripman.com, and added a me
 
 ## Tests
 
-The webhook, the return check and the PaymentIntent endpoint each have their own test file, and so do the conflict rules, store orders, rate limiting and the admin login. The inquiry form and footer tests also run jest-axe, so an accessibility regression in either one fails the suite.
+The webhook, the return check and the PaymentIntent endpoint each have their own test file, and so do the conflict rules, store orders, rate limiting and the admin login. The inquiry form and footer tests also run jest-axe, so an accessibility regression in either one fails the suite. Since December 2026, GitHub Actions runs the type checks, lint and the whole suite on every push.
 
 ## What running it taught me
 

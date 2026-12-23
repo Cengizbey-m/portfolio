@@ -1,7 +1,4 @@
-import { Trophy, GraduationCap, BadgeCheck } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import Link from "next/link";
 import { bio, education, certificates } from "@/data/cv";
 
 export const metadata = {
@@ -10,107 +7,137 @@ export const metadata = {
     "Full-stack developer in the Greater Toronto Area. Sheridan SDNE graduate, capstone ranked #1 of 50+, Canadian permanent resident.",
 };
 
-// Evidence for each of these is on the home page's Skills panel, which links
-// every skill to the project where it was used.
-const strengths = [
-  "Full-stack web (Next.js / TypeScript)",
-  "API design and integration",
-  "Relational data (PostgreSQL, Prisma)",
-  "Payments (Stripe)",
+// Laid out like a Steam store page: the long text on the left, the facts box
+// and the tags on the right. Evidence for each tag is on the home page's Skills
+// panel, which links every skill to the project where it was used.
+const tags = [
+  "Next.js",
+  "TypeScript",
+  "React",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma",
+  "Stripe",
+  "REST APIs",
   "Auth and access control",
-  "Testing (Jest, jest-axe)",
-  "Networking (IP, subnetting, IPv6)",
-  "Linux / UNIX",
+  "Jest",
+  "jest-axe",
+  "Networking",
+  "Subnetting",
+  "IPv6",
+  "Linux",
+];
+
+const facts: [string, string][] = [
+  ["Role", "Full-stack developer"],
+  ["Based in", "Greater Toronto Area"],
+  ["Work status", "Canadian permanent resident"],
+  ["School", `${education.school}, ${education.grad}`],
+  ["Program", "Software Development and Network Engineering"],
 ];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <Card>
-        <CardHeader>
-          <SectionHeader
-            title="About"
-            description="Full-stack developer with network engineering depth."
-          />
-        </CardHeader>
-        <CardContent className="space-y-3 pt-4">
-          {bio.map((p) => (
-            <p key={p.slice(0, 24)} className="leading-7 text-muted-foreground">
-              {p}
-            </p>
-          ))}
-        </CardContent>
-      </Card>
+    <div className="space-y-4">
+      <header>
+        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
+          <Link href="/" className="hover:text-white">Profile</Link>
+          <span className="px-1.5">&gt;</span>
+          <span>About</span>
+        </nav>
+        <h1 className="mt-1 text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">
+          About Muhammed Cengiz
+        </h1>
+      </header>
 
-      <Card>
-        <CardHeader>
-          <SectionHeader title="Highlights" description="The short version." />
-        </CardHeader>
-        <CardContent className="pt-4">
-          <ul className="space-y-3 text-sm">
-            <li className="flex gap-3">
-              <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--steam-gold))]" />
-              <span className="text-muted-foreground">
-                <span className="font-semibold text-foreground">Capstone ranked #1 of 50+.</span>{" "}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0 space-y-4">
+          <section className="panel p-4" aria-labelledby="about-heading">
+            <h2 id="about-heading" className="steam-heading">About this developer</h2>
+            <div className="mt-3 space-y-3">
+              {bio.map((p) => (
+                <p key={p.slice(0, 24)} className="text-[15px] leading-[1.65] text-[#acb2b8] light:text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </section>
+
+          <section className="panel p-4" aria-labelledby="highlights-heading">
+            <h2 id="highlights-heading" className="steam-heading">Highlights</h2>
+            <ul className="mt-3 space-y-3 text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
+              <li>
+                <span className="text-white light:text-foreground">Capstone ranked #1 of 50+.</span>{" "}
                 Feather was picked for the showcase round and judged first overall at Sheridan&rsquo;s 2026
-                capstone showcase, at the end of a full year of work. Graded 97/100 in the final term, up from 94/100 for the prototype.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--steam-link))]" />
-              <span className="text-muted-foreground">
-                <span className="font-semibold text-foreground">
+                capstone showcase, at the end of a full year of work. Graded 97/100 in the final term, up from
+                94/100 for the prototype.
+              </li>
+              <li>
+                <span className="text-white light:text-foreground">
                   {education.credential}, {education.program}.
                 </span>{" "}
                 {education.school}, {education.location}. {education.status} {education.grad}.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--steam-green))]" />
-              <span className="text-muted-foreground">
-                <span className="font-semibold text-foreground">Canadian permanent resident.</span>{" "}
+              </li>
+              <li>
+                <span className="text-white light:text-foreground">Canadian permanent resident.</span>{" "}
                 Authorized to work anywhere in Canada with no sponsorship or work permit required.
-              </span>
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
+              </li>
+            </ul>
+          </section>
 
-      <Card>
-        <CardHeader id="skills" className="scroll-mt-24">
-          <SectionHeader title="Strengths" description="Where I spend most of my time." />
-        </CardHeader>
-        <CardContent className="space-y-4 pt-4">
-          <div className="flex flex-wrap gap-2">
-            {strengths.map((s) => (
-              <Badge key={s}>{s}</Badge>
-            ))}
-          </div>
-          <div id="coursework" className="scroll-mt-24 space-y-2 text-sm text-muted-foreground">
-            <p className="font-semibold uppercase tracking-[0.08em] text-foreground">
-              Relevant coursework
-            </p>
-            <ul className="list-disc space-y-1 pl-5">
+          <section id="coursework" className="panel scroll-mt-24 p-4" aria-labelledby="coursework-heading">
+            <h2 id="coursework-heading" className="steam-heading">Relevant coursework</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.55] text-[#acb2b8] marker:text-[#4b6b85] light:text-muted-foreground">
               {education.coursework.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
-          </div>
-        </CardContent>
-      </Card>
+          </section>
+        </div>
 
-      <Card>
-        <CardHeader id="certificates" className="scroll-mt-24">
-          <SectionHeader title="Certificates" description="Credentials and training." />
-        </CardHeader>
-        <CardContent className="pt-4">
-          <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            {certificates.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+        <aside className="space-y-4" aria-label="Details">
+          <section className="panel p-4">
+            <dl className="space-y-2 text-[14px]">
+              {facts.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[96px_1fr] gap-2">
+                  <dt className="text-[#8f98a0]">{k}</dt>
+                  <dd className="text-[#c6d4df] light:text-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 flex gap-2">
+              <Link href="/resume" className="steam-btn-soft h-9 flex-1 text-[14px]">
+                Resume
+              </Link>
+              <Link href="/contact" className="steam-btn-soft h-9 flex-1 text-[14px]">
+                Contact
+              </Link>
+            </div>
+          </section>
+
+          <section id="skills" className="panel scroll-mt-24 p-4">
+            <h2 className="text-[13px] text-[#8f98a0]">Tags for this developer:</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {tags.map((t) => (
+                <li key={t} className="steam-tag">{t}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[13px] text-[#8f98a0]">
+              Each one is tied to a project in the{" "}
+              <Link href="/#skills" className="text-[#66c0f4] hover:underline">skills panel</Link>.
+            </p>
+          </section>
+
+          <section id="certificates" className="panel scroll-mt-24 p-4">
+            <h2 className="text-[13px] text-[#8f98a0]">Certificates</h2>
+            <ul className="mt-2 space-y-2 text-[14px] leading-[1.45] text-[#c6d4df] light:text-foreground">
+              {certificates.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

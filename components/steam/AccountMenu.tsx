@@ -78,7 +78,6 @@ export function AccountMenu() {
               { href: "/store", label: "Store / Hire me" },
               { href: "/resume", label: "Resume" },
               { href: "/contact", label: "Contact" },
-              { href: "/inventory", label: "Trading cards" },
               { href: "/replay", label: "Year in Code" },
             ].map((item) => (
               <li key={item.href}>

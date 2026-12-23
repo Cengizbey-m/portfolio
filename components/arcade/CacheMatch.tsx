@@ -7,14 +7,14 @@ import { unlock } from "@/lib/achievements";
 import { readStoredInt } from "@/lib/storage";
 import { useHydrated } from "@/lib/useHydrated";
 
-const SYMBOLS = ["{ }", "☕", "🐞", "/24", "▲", "🚀"];
+const SYMBOLS = ["{ }", "/24", "</>", "404", "::1", "&&"];
 const BEST_KEY = "cengiz.cachematch.bestmoves.v1";
 
 type Card = { id: number; symbol: string; flipped: boolean; matched: boolean };
 
 function buildDeck(): Card[] {
   const pairs = [...SYMBOLS, ...SYMBOLS];
-  // Fisher–Yates shuffle
+  // Fisher-Yates shuffle
   for (let i = pairs.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
@@ -153,7 +153,7 @@ export function CacheMatch() {
         {won ? (
           <div className="absolute inset-0 grid place-items-center rounded-md bg-black/70 backdrop-blur-sm">
             <div className="text-center">
-              <p className="text-lg font-bold text-[hsl(var(--steam-green))]">Cache cleared! 🎉</p>
+              <p className="text-lg font-bold text-[hsl(var(--steam-green))]">Cache cleared</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {moves} moves · {seconds}s{best === moves ? " · new best!" : ""}
               </p>

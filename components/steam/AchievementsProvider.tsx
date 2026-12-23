@@ -61,7 +61,7 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
   React.useEffect(() => {
     const id = PAGE_ACHIEVEMENTS[pathname];
     if (id) unlock(id, { silent: true });
-    if (recordPageVisit(pathname)) unlock("all-pages");
+    if (recordPageVisit(pathname)) unlock("all-pages", { silent: true });
   }, [pathname]);
 
   return (

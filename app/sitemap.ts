@@ -22,5 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/resume`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/badges`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/patch-notes`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/replay`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

@@ -13,8 +13,6 @@ export const profile = {
   // Availability
   status: {
     label: "Open to full-time roles",
-    // Work status lives in the stats row and the Hire me card; saying it a
-    // third time on the same screen reads as padding.
     sublabel: "GTA or remote",
     accent: "online" as const,
   },
@@ -34,15 +32,18 @@ export const profile = {
     honour: "Capstone ranked #1 of 50+ projects at the 2026 showcase",
   },
 
-  // Steam-flavored profile chrome
-  level: 23,
+  // Steam-flavored profile chrome. The level is not stored here: it is
+  // computed from data/badges.ts with Steam's XP curve (lib/level.ts).
   avatarUrl: "/steam/avatar.jpg",
   // Empty → ProfileHero renders a clean CSS-gradient banner (no baked-in text).
   bannerUrl: "",
   background: {
-    // Steam-like "profile background" behind the whole site.
+    // Steam-like "profile background" behind the home page. Toronto's skyline,
+    // "City skyline" from Mixkit (mixkit.co/free-stock-video/city-skyline-1640),
+    // Mixkit Stock Video Free License: commercial or personal use, no credit
+    // required. Checked 22 Dec 2026. The clip it replaced had no known source.
     type: "video" as "image" | "video",
-    src: "/Background-images/Background-video-3.mp4",
+    src: "/Background-images/toronto-skyline-mixkit-1640.mp4",
   },
 
   // Links, surfaced prominently for recruiters
@@ -53,19 +54,6 @@ export const profile = {
     resume: "/resume",
     resumePdf: "/resume.pdf",
   },
-
-  // Headline stats on the profile hero. These are the three facts that
-  // separate him from every other new grad in the GTA.
-  stats: [
-    { label: "Capstone showcase", value: "#1 of 50+" },
-    { label: "Apps in production", value: "3 live" },
-    { label: "No sponsorship needed", value: "Canadian PR" },
-  ],
-  sideStats: [
-    { label: "Graduated", value: "Aug 2026" },
-    { label: "Location", value: "GTA" },
-    { label: "Stack", value: "Next.js" },
-  ],
 
   featuredProjectSlug: "thetripman",
 } as const;

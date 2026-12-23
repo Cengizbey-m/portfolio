@@ -1,0 +1,51 @@
+**Code:** [github.com/Cengizbey-m/Cited](https://github.com/Cengizbey-m/Cited)
+
+## The question it has to survive
+
+> Someone asked for a copy of their personal data. How many days do we have to answer?
+
+Thirty days, from PIPEDA s. 8(3). A language model can get that right, and it sounds exactly as sure when it makes up a different deadline. A compliance team cannot work with that, so Cited is built around one rule: the model never gets the last word. Plain code does.
+
+## How a question moves through it
+
+1. **Plan.** The agent decides whether the acts cover the question at all. Questions they do not cover get a polite no instead of a guess.
+2. **Retrieve.** It searches 1,042 sections cut from the acts, using the question as asked plus two searches of its own in statute wording.
+3. **Answer.** The model drafts an answer that has to cite sections and quote them.
+4. **Verify.** Three checks with no model involved: every cited section was really retrieved, every quote appears in that section word for word, and every number in the answer appears in the cited text.
+5. **Finish, retry or stop.** A clean draft goes out. A failed draft gets one more try, with a note saying what was wrong. A second failure pauses the run until a person approves, fixes or rejects it, and the checkpoint lets the run pick up again after that decision.
+
+The flow is a LangGraph state machine. The checks are ordinary Python functions in `check.py`, which is the point: they can be read and tested, which a second model grading the first one cannot.
+
+## Measuring the search instead of guessing
+
+`data/questions.jsonl` holds 76 questions written the way people talk: 56 with the section that answers them, 12 the acts do not cover, and 8 that try to talk the agent out of its rules. This is how often the right section shows up in the first results:
+
+| Search | Top 1 | Top 3 | Top 5 | Top 8 | MRR |
+| --- | --- | --- | --- | --- | --- |
+| Keywords (BM25) | 20% | 30% | 43% | 52% | 0.29 |
+| Both, rank fusion | 43% | 59% | 66% | 73% | 0.53 |
+| **Embeddings (the default)** | **45%** | **61%** | **71%** | **84%** | **0.56** |
+
+Fusing the two rankings was supposed to win. It did not. People ask about "dirty money" and a "suitcase of cash", while the act says "proceeds of crime" and "currency or monetary instruments", so the keyword half kept pulling good results down. Embeddings became the default, and CI fails the build if the top 5 drops under 70%.
+
+The weak spot is written down as well: "When can the agency pass what it knows to the police?" never reaches PCMLTFA s. 55, which talks about "the Centre" and "designated information" and shares no words with the question.
+
+## Tests that try to break it
+
+68 tests run with a scripted model in place of a real one, so they are fast and give the same result every time. Some of the scripted models misbehave on purpose: one obeys an order injected into the question, others invent a quote, a deadline or a section number. Each one has to be stopped by the checks.
+
+## Where it runs
+
+- On the command line: `cited search` needs no language model at all, `cited ask` does.
+- As a FastAPI service with `/search`, `/ask` and a queue of paused answers at `/reviews`.
+- As an MCP server, so Claude Code or any other MCP client can call `search_law` and `read_section`.
+- In Docker. CI builds the image and runs a real search inside it.
+
+Answers come from any server that speaks the OpenAI chat format. The default is a small model, qwen3:4b, running locally in Ollama, so nothing leaves the machine.
+
+## Limits
+
+- The search is measured; the answers are not yet. So far the agent has only run against the scripted test model, so there is no accuracy figure for a real language model. `cited eval --answers` is the command that will produce one.
+- The checks prove an answer is grounded in a section. They cannot prove it is the only section that matters.
+- Open reviews live in memory, so a restart loses them.
+- It is a study project, not legal advice. The official text is at [laws-lois.justice.gc.ca](https://laws-lois.justice.gc.ca).

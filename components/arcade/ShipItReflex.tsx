@@ -208,7 +208,7 @@ export function ShipItReflex() {
 
       {gameOver ? (
         <p className="rounded-sm bg-[hsl(var(--steam-red))]/10 p-2 text-center text-sm text-[hsl(var(--steam-red))] ring-1 ring-[hsl(var(--steam-red))]/30">
-          Rollback! Final score {score}. {score >= best && score > 0 ? "New best 🎉" : "Tap to redeploy."}
+          Rollback! Final score {score}. {score >= best && score > 0 ? "New best." : "Tap to redeploy."}
         </p>
       ) : (
         <p className="text-xs text-muted-foreground">

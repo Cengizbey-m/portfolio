@@ -2,16 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  ShoppingCart,
-  Heart,
-  Tag,
-  Star,
-  Calendar,
-  Cpu,
-  HardDrive,
-  CheckCircle2,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { profile } from "@/data/profile";
@@ -44,10 +34,11 @@ const features = [
 const screenshots = [
   "/images/tripman/tm-1.webp",
   "/images/feather/ft-1.webp",
+  "/images/landlord/ll-1.webp",
+  "/images/cited/ct-1.webp",
   "/images/bloom/bl-1.webp",
   "/images/puffy/pf-1.webp",
   "/images/tripman/tm-2.webp",
-  "/images/bloom/bl-2.webp",
 ];
 
 export function StoreHero() {
@@ -71,25 +62,22 @@ export function StoreHero() {
 
   return (
     <div className="space-y-6">
-      {/* Tag pill (Steam: New release / Sale / etc.) */}
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        {/* Solid fills + white text so these read clearly in light mode too. */}
-        <span className="rounded bg-[hsl(var(--steam-green))] px-2 py-1 font-semibold uppercase tracking-[0.18em] text-white shadow-sm">
-          New &amp; Trending
-        </span>
-        <span className="rounded bg-[hsl(var(--steam-orange))] px-2 py-1 font-semibold uppercase tracking-[0.18em] text-white shadow-sm">
-          Available now · full-time
-        </span>
-        <span className="text-muted-foreground">|</span>
-        <Link href="/library" className="text-[hsl(var(--steam-link))] hover:underline">
-          ← Back to library
-        </Link>
-      </div>
-
-      <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-        Hire Cengiz
-      </h1>
-      <p className="text-sm text-muted-foreground md:text-base">
+      <header>
+        <nav aria-label="Breadcrumb" className="text-[12px] text-[#8f98a0]">
+          <Link href="/library" className="hover:text-white">
+            All Projects
+          </Link>
+          <span className="px-1.5">&gt;</span>
+          <span>Developers</span>
+          <span className="px-1.5">&gt;</span>
+          <span>Muhammed Cengiz</span>
+        </nav>
+        <h1 className="mt-1 text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">
+          Hire Muhammed Cengiz
+        </h1>
+        <p className="mt-0.5 text-[14px] text-[#90ba3c] light:text-[hsl(var(--steam-green))]">Available now, full-time, GTA or remote</p>
+      </header>
+      <p className="max-w-[70ch] text-[15px] leading-[1.6] text-[#acb2b8] light:text-muted-foreground">
         Full-stack developer in the Greater Toronto Area. Sheridan College graduate whose capstone
         was ranked first out of more than fifty projects. I build and maintain a live booking and
         payments platform for a brand with a 1.7M-follower audience. Canadian permanent resident,
@@ -103,35 +91,33 @@ export function StoreHero() {
         <aside className="space-y-3">
           <div className="panel overflow-hidden">
             <div className="border-b border-black/30 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Product
-              </p>
-              <p className="text-base font-semibold text-foreground">Cengiz · Full-stack edition</p>
+              <p className="text-[12px] text-[#8f98a0]">Product</p>
+              <p className="text-[16px] text-white light:text-foreground">Cengiz, full-stack edition</p>
             </div>
 
             <div className="p-3">
               <div className="flex items-center gap-2">
-                <span className="rounded bg-[hsl(var(--steam-green))]/30 px-1.5 py-0.5 text-[11px] font-bold text-[hsl(var(--steam-green))]">
-                  NO VISA
+                <span className="rounded-[2px] bg-[hsl(var(--steam-green))]/25 px-1.5 py-0.5 text-[12px] text-[#a4d007] light:text-[hsl(var(--steam-green))]">
+                  No visa
                 </span>
                 <span className="text-xs text-muted-foreground">sponsorship needed</span>
                 <span className="ml-auto text-2xl font-extrabold tracking-tight text-foreground">
                   Canadian <span className="text-sm font-medium text-muted-foreground">PR</span>
                 </span>
               </div>
-              <p className="mt-2 text-[11px] text-muted-foreground">
-                Includes: a live payments platform, a first-place capstone, and someone who reads the
-                docs. Excludes: scope creep.
+              <p className="mt-2 text-[12px] text-muted-foreground">
+                Includes: over a year on a live payments platform, a capstone that placed first of
+                50+, and two public repos with CI.
               </p>
 
               <div className="mt-3 flex flex-col gap-2">
                 {!inCart ? (
                   <button type="button" onClick={addToCart} className="steam-btn-green h-10 text-[15px]">
-                    <ShoppingCart className="h-4 w-4" /> Add to Cart
+                    Add to Cart
                   </button>
                 ) : (
                   <button type="button" onClick={checkout} className="steam-btn-green h-10 text-[15px]">
-                    <Tag className="h-4 w-4" /> Purchase for myself (opens email)
+                    Purchase for myself (opens email)
                   </button>
                 )}
                 <Button
@@ -142,12 +128,7 @@ export function StoreHero() {
                   }}
                   className="normal-case tracking-normal font-medium"
                 >
-                  <Heart
-                    className={`h-4 w-4 ${
-                      wishlisted ? "fill-[hsl(var(--steam-red))] text-[hsl(var(--steam-red))]" : ""
-                    }`}
-                  />
-                  {wishlisted ? "Wishlisted" : "Add to wishlist"}
+                  {wishlisted ? "On your wishlist" : "Add to your wishlist"}
                 </Button>
                 <Button variant="secondary" asChild className="normal-case tracking-normal font-medium">
                   <Link href="/contact">Send a message</Link>
@@ -165,20 +146,12 @@ export function StoreHero() {
             </div>
           </div>
 
-          {/* Rating tile, backed by an actual result */}
-          <div className="rounded-md border border-border bg-[hsl(var(--steam-panel))] p-3 ring-1 ring-white/5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Critic score
+          {/* Steam's review summary, filled with the one review that is real */}
+          <div className="panel p-3">
+            <p className="text-[12px] uppercase text-[#8f98a0]">
+              Critic score: <span className="normal-case text-[#66c0f4] light:text-[hsl(var(--steam-link))]">Ranked #1 of 50+</span>
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--steam-link))]">
-              Ranked #1 of 50+
-            </p>
-            <div className="mt-1 flex items-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 fill-[hsl(var(--steam-gold))] text-[hsl(var(--steam-gold))]" />
-              ))}
-            </div>
-            <p className="mt-1.5 text-[11px] text-muted-foreground">
+            <p className="mt-1.5 text-[13px] leading-5 text-[#acb2b8] light:text-muted-foreground">
               Judged first overall at Sheridan&rsquo;s 2026 capstone showcase after a year of work. Graded 97/100.
             </p>
           </div>
@@ -212,15 +185,17 @@ export function StoreHero() {
       </div>
 
       {/* About this product */}
-      <section className="rounded-md border border-border bg-[hsl(var(--steam-panel))] p-4 ring-1 ring-white/5">
-        <h2 className="text-lg font-semibold text-foreground">About this product</h2>
-        <p className="mt-2 text-sm leading-7 text-muted-foreground">
+      <section className="panel p-4">
+        <h2 className="steam-heading">About this product</h2>
+        <p className="mt-3 text-[15px] leading-[1.65] text-[#acb2b8] light:text-muted-foreground">
           A full-stack developer whose code already takes real payments. I built the booking and
           payments platform behind thetripman.com and still maintain it, launched Bloom with offline
           sync across devices, and on a capstone judged first of more than fifty, I found an
-          authentication hole in our live API and built the fix.
+          authentication hole in our live API and built the fix. Two newer projects are public, so
+          you can read them end to end: <Link href="/projects/cited" className="text-[#66c0f4] hover:underline">Cited</Link> and{" "}
+          <Link href="/projects/landlord" className="text-[#66c0f4] hover:underline">LANdlord</Link>.
         </p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground marker:text-[hsl(var(--steam-link))]">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.6] text-[#acb2b8] marker:text-[hsl(var(--steam-link))] light:text-muted-foreground">
           {features.map((f) => (
             <li key={f.title}>
               <span className="font-semibold text-foreground">{f.title}</span> {f.body}
@@ -230,29 +205,25 @@ export function StoreHero() {
       </section>
 
       {/* System requirements */}
-      <section className="rounded-md border border-border bg-[hsl(var(--steam-panel))] p-4 ring-1 ring-white/5">
-        <h2 className="text-lg font-semibold text-foreground">System requirements</h2>
+      <section className="panel p-4">
+        <h2 className="steam-heading">System requirements</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
-          <div className="rounded-sm border border-border bg-white/5 p-3 ring-1 ring-white/10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Minimum
-            </p>
-            <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-              <li><HardDrive className="mr-1 inline h-3.5 w-3.5" /> Storage: a Slack channel</li>
-              <li><Cpu className="mr-1 inline h-3.5 w-3.5" /> CPU: any laptop with Node.js</li>
-              <li><Calendar className="mr-1 inline h-3.5 w-3.5" /> Internet: required for stand-ups</li>
-              <li><CheckCircle2 className="mr-1 inline h-3.5 w-3.5" /> Onboarding: low, ships in week one</li>
+          <div className="rounded-[2px] bg-black/20 p-3 light:bg-muted">
+            <p className="text-[12px] uppercase text-[#c6d4df] light:text-foreground">Minimum:</p>
+            <ul className="mt-2 space-y-1 text-[13px] text-[#acb2b8] light:text-muted-foreground">
+              <li><span className="text-[#8f98a0]">Role:</span> full-time developer, junior or new grad</li>
+              <li><span className="text-[#8f98a0]">Location:</span> Greater Toronto Area, or remote</li>
+              <li><span className="text-[#8f98a0]">Sponsorship:</span> not needed, Canadian permanent resident</li>
+              <li><span className="text-[#8f98a0]">Start:</span> available now</li>
             </ul>
           </div>
-          <div className="rounded-sm border border-border bg-white/5 p-3 ring-1 ring-white/10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Recommended
-            </p>
-            <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-              <li><HardDrive className="mr-1 inline h-3.5 w-3.5" /> Storage: a real repo with real users</li>
-              <li><Cpu className="mr-1 inline h-3.5 w-3.5" /> CPU: a CI runner that finishes this decade</li>
-              <li><Calendar className="mr-1 inline h-3.5 w-3.5" /> Schedule: full-time, GTA or remote</li>
-              <li><CheckCircle2 className="mr-1 inline h-3.5 w-3.5" /> Bonus: senior engineers to learn from</li>
+          <div className="rounded-[2px] bg-black/20 p-3 light:bg-muted">
+            <p className="text-[12px] uppercase text-[#c6d4df] light:text-foreground">Recommended:</p>
+            <ul className="mt-2 space-y-1 text-[13px] text-[#acb2b8] light:text-muted-foreground">
+              <li><span className="text-[#8f98a0]">Stack:</span> TypeScript, React or Next.js, Node.js, PostgreSQL</li>
+              <li><span className="text-[#8f98a0]">Process:</span> code review on pull requests, CI on every push</li>
+              <li><span className="text-[#8f98a0]">Team:</span> senior engineers to learn from</li>
+              <li><span className="text-[#8f98a0]">Product:</span> real users and real feedback</li>
             </ul>
           </div>
         </div>

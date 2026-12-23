@@ -1,0 +1,30 @@
+**Code:** [github.com/Cengizbey-m/portfolio](https://github.com/Cengizbey-m/portfolio) · **History:** [patch notes](/patch-notes) · **The math:** [badges](/badges)
+
+## Why Steam
+
+Steam's profile page already has every part a portfolio needs: a level, badges, a showcase, recent activity, a library, and store pages with screenshots, requirements and patch notes. The job was to fill each of those with something true, and to keep the theme from getting in the way of anyone who came here to hire.
+
+## Every number has a source
+
+| On the page | Where it comes from |
+| --- | --- |
+| Recent Activity and commit counts | `npm run snapshot` reads the git history of each project and writes `data/activity.json`. It counts commits by author name and keeps no messages or emails |
+| The level | Worked out from the badges with Steam's XP curve, in `lib/level.ts` |
+| Badges | Real events with the month they happened, in `data/badges.ts` |
+| Patch notes | Written from this repo's git log, each entry linked to its commits |
+| Phone ratings | Opened at 375 px on the date shown. "Unknown" means nobody checked |
+| The build line in the footer | The commit Vercel built, added at build time |
+
+The level used to be 23, typed in by hand. Computing it from the badges gave 21, so the page says 21.
+
+## The theme does not get to cost a recruiter anything
+
+The resume is one click away on every page. The first screen says where I am and that I can work in Canada without sponsorship, and on a phone the hiring facts come right after the featured project. Sound effects stay off until someone turns them on, sections do not fade in as you scroll, and the background video waits until the page has loaded. It stays off on phones, with Data Saver, and with reduced motion.
+
+## The resume is the same data
+
+The web resume, its print view and the PDF are all rendered from `data/resume.ts`. Headless Edge prints the PDF from the print view, and the layout has a written height budget so it stays on one A4 page. A fact changes in one place and shows up in all three.
+
+## Four redesigns
+
+v2 turned a plain portfolio into a Steam one. v3 put the resume and the contact links on the first screen. The October update copied Steam's real colours and layouts. v4, this one, replaced decoration with data: the level, the badges and the activity feed now come from the work itself.

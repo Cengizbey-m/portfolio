@@ -1,44 +1,37 @@
 import { ProfileHero } from "@/components/profile/ProfileHero";
-import { RecruiterCard } from "@/components/profile/RecruiterCard";
 import { FeaturedProject } from "@/components/profile/FeaturedProject";
 import { ProjectsShowcase } from "@/components/profile/ProjectsShowcase";
+import { RecentActivity } from "@/components/profile/RecentActivity";
 import { SkillsShowcase } from "@/components/profile/SkillsShowcase";
 import { AboutSnapshot } from "@/components/profile/AboutSnapshot";
 import { ProfileComments } from "@/components/profile/ProfileComments";
-import { NowCard } from "@/components/profile/NowCard";
-import { StackCard } from "@/components/profile/StackCard";
+import { HireFacts, ProfileSidebar } from "@/components/profile/ProfileSidebar";
 
 export default function Home() {
-  // The home page is a single scroll: hero first, then the work, then the
-  // "hire me" details in the sidebar. The blocks used to fade in on scroll
-  // (components/Reveal). That left the page blank for a moment whenever
-  // someone scrolled fast or jumped down it, and a fade on every block is a
-  // template habit, so the content now simply renders.
+  // Laid out like a Steam profile: header, then showcases and recent activity
+  // on the left, status, badges and counts on the right. Nothing fades in: the
+  // page renders as it is, so a fast scroll never lands on a blank block.
   return (
-    <div className="space-y-6">
-      {/* The hero carries the three headline facts in its stats row. A second
-          full-width strip repeating them read as padding, so it is gone. */}
+    <div className="space-y-5">
       <ProfileHero />
 
-      {/* Mobile-only recruiter summary, right under the hero */}
-      <div className="lg:hidden">
-        <RecruiterCard />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0 space-y-6">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0 space-y-5">
           <FeaturedProject />
+          {/* On a phone the hiring facts come right after the best project */}
+          <div className="lg:hidden">
+            <HireFacts />
+          </div>
           <ProjectsShowcase />
+          <RecentActivity />
           <SkillsShowcase />
           <AboutSnapshot />
           <ProfileComments />
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="space-y-6 lg:sticky lg:top-20">
-            <RecruiterCard />
-            <NowCard />
-            <StackCard />
+        <aside className="hidden lg:block" aria-label="Profile details">
+          <div className="lg:sticky lg:top-20">
+            <ProfileSidebar />
           </div>
         </aside>
       </div>

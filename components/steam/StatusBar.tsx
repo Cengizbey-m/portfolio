@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { MessageSquare, Plus, Volume2, VolumeX } from "lucide-react";
+import { Plus, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isMuted, setMuted, onMuteChange, sfx } from "@/lib/sound";
 import { unlock } from "@/lib/achievements";
@@ -32,11 +32,13 @@ export function StatusBar() {
     >
       <div className="mx-auto flex h-full max-w-[100rem] items-center gap-3 px-3 text-xs text-[hsl(var(--steam-topbar-muted))]">
         <Link
-          href="/library"
+          href="/contact"
+          title="Have a role or a project in mind? Tell me about it."
           className="inline-flex items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
         >
-          <Plus className="h-3.5 w-3.5" />
+          <Plus className="h-3.5 w-3.5" aria-hidden />
           <span className="hidden sm:inline">Add a project</span>
+          <span className="sm:hidden">Contact</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-1">
@@ -46,7 +48,7 @@ export function StatusBar() {
             aria-label={muted ? "Enable sound effects" : "Mute sound effects"}
             className="inline-flex items-center gap-1.5 rounded px-2 py-1 hover:bg-white/5 hover:text-[hsl(var(--steam-topbar-foreground))]"
           >
-            {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            {muted ? <VolumeX className="h-3.5 w-3.5" aria-hidden /> : <Volume2 className="h-3.5 w-3.5" aria-hidden />}
             <span className="hidden sm:inline">{muted ? "Sound off" : "Sound on"}</span>
           </button>
 
@@ -57,9 +59,8 @@ export function StatusBar() {
               "hover:bg-white/5"
             )}
           >
-            <span className="status-dot status-dot--online" />
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Available · Chat with me</span>
+            <span className="status-dot status-dot--online" aria-hidden />
+            <span>Message me</span>
           </Link>
         </div>
       </div>

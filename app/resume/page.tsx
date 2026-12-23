@@ -5,6 +5,7 @@ import { Download, Mail, Printer, ExternalLink } from "lucide-react";
 import { profile } from "@/data/profile";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ResumeDocument } from "@/components/resume/ResumeDocument";
+import { resumeUpdated } from "@/data/resume";
 
 export const metadata = {
   title: "Resume",
@@ -41,7 +42,7 @@ export default async function ResumePage() {
         <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
             title="Resume"
-            description="One page. Last updated October 2026."
+            description={`One page. Last updated ${resumeUpdated}.`}
           />
           <div className="flex flex-wrap gap-2">
             {hasResume ? (
