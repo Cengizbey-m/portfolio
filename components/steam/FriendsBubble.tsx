@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { MessageSquareMore, Mail, Linkedin, Github, FileText, Send } from "lucide-react";
+import { MessageSquareMore, Mail, FileText, Send } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/brand";
 import { profile } from "@/data/profile";
 import { sfx } from "@/lib/sound";
 

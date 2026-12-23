@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Github, Linkedin, Download } from "lucide-react";
+import { Download } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/brand";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNav } from "@/components/steam/MobileNav";

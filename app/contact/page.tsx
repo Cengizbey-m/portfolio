@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Mail, FileText } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/brand";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { profile } from "@/data/profile";
 

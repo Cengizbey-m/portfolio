@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Github, Linkedin, Mail, FileText, X, Menu } from "lucide-react";
+import { Mail, FileText, X, Menu } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/brand";
 import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
 
