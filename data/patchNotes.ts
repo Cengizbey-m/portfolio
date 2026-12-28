@@ -1,8 +1,4 @@
-/**
- * The site's own history, newest first, written from its git log. Version
- * names appear only where the history used one (the "v2.0" commit and the
- * redesign-v3 branch); everything else is a date and what changed.
- */
+/** The site's own history, newest first, written from its git log. */
 
 export type SiteUpdate = {
   date: string; // YYYY-MM-DD
@@ -15,6 +11,31 @@ export type SiteUpdate = {
 };
 
 export const siteUpdates: SiteUpdate[] = [
+  {
+    date: "2026-12-27",
+    kind: "Major update",
+    version: "v5",
+    title: "Ten boxes",
+    notes: [
+      "The Steam look is gone. The projects are ten boxed games on a shelf now, and each one has a cover that was drawn for it.",
+      "Covers, portrait, skyline and cartridges are drawings in code. A script prints them to pictures once, so the page only loads pictures.",
+      "The page has the sky of Toronto: night after sunset and day after sunrise, unless you decide otherwise.",
+      "Clear to Act is new, and Cited and LANdlord can be tried live.",
+      "The arcade games are written again for a handheld, and tests play every one of them on every push.",
+      "The resume prints on Letter paper from the page you see. The level, the badges and the notifications went with Steam.",
+    ],
+    commits: ["3ca535c", "b1cc692", "e0d4fb6", "6fa545d", "a0ed12e"],
+  },
+  {
+    date: "2026-12-23",
+    kind: "Patch",
+    title: "Security headers and updates",
+    notes: [
+      "A content security policy and a limit on the contact form, so nobody can use it to send mail in a loop.",
+      "React and the other packages updated. Mermaid is out, no page needed it any more.",
+    ],
+    commits: ["1cb454a", "5970cfd", "a16f216"],
+  },
   {
     date: "2026-12-22",
     kind: "Major update",
@@ -31,7 +52,7 @@ export const siteUpdates: SiteUpdate[] = [
       "The home background is Toronto's skyline, a Mixkit clip under its free license. The old clip had no source on record.",
       "Trading cards are gone. They popped up every 90 seconds, which is an interruption, not a feature.",
     ],
-    commits: [],
+    commits: ["71f620c", "228311d"],
   },
   {
     date: "2026-12-22",

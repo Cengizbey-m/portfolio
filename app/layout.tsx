@@ -26,8 +26,9 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: "Muhammed Cengiz" }],
   creator: "Muhammed Cengiz",
-  openGraph: { type: "website", siteName: "Muhammed Cengiz", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  // Without a title here, every page passes on its own title and description when its link is shared.
+  openGraph: { type: "website", siteName: "Muhammed Cengiz", locale: "en_CA" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

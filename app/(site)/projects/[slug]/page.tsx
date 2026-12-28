@@ -17,7 +17,15 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: `${p.name}: ${p.subtitle}`, description: p.short, alternates: { canonical: `/projects/${p.slug}` } } : {};
+  if (!p) return {};
+  const card = { url: `/share/${p.slug}.jpg`, width: 1200, height: 630, alt: `The cover of ${p.name}: ${p.drawing}` };
+  return {
+    title: `${p.name}: ${p.subtitle}`,
+    description: p.short,
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: { type: "article", siteName: "Muhammed Cengiz", locale: "en_CA", images: [card] },
+    twitter: { card: "summary_large_image", images: [card] },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {

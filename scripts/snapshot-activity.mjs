@@ -26,6 +26,7 @@ const REPOS = {
   "capstone-ai-finance": ["Capstone/Feather-Capstone"],
   cited: ["Cited"],
   landlord: ["LANdlord"],
+  "clear-to-act": ["clear-to-act"],
   bloom: ["Bloom"],
   puffy: ["Puffy"],
   "le-pathetique": ["BearHacks"],
