@@ -1,36 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Home, Library, Gamepad2, FileText } from "lucide-react";
+import { Shell } from "@/components/shell/Shell";
+
+export const metadata: Metadata = { title: "This box is empty" };
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center text-center">
-      <p className="font-mono text-7xl font-black text-[hsl(var(--steam-link))] drop-shadow-[0_0_24px_hsl(var(--steam-link)/0.4)] sm:text-8xl">
-        404
-      </p>
-      <h1 className="mt-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-        This install couldn&rsquo;t be found
-      </h1>
-      <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-        The page failed to mount, like a save file that didn&rsquo;t sync. Let&rsquo;s get you back
-        to something that actually loads.
-      </p>
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <Link
-          href="/"
-          className="inline-flex h-10 items-center gap-2 rounded-sm bg-[linear-gradient(180deg,#2f89e0,#1a44c2)] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)] hover:brightness-110"
-        >
-          <Home className="h-4 w-4" /> Profile
-        </Link>
-        <Link href="/library" className="link-pill h-10">
-          <Library className="h-4 w-4" /> Library
-        </Link>
-        <Link href="/library/arcade" className="link-pill h-10">
-          <Gamepad2 className="h-4 w-4" /> Arcade
-        </Link>
-        <Link href="/resume" className="link-pill h-10">
-          <FileText className="h-4 w-4" /> Resume
-        </Link>
+    <Shell>
+      <div className="wrap section grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div>
+          <h1 className="display h1">This box is empty</h1>
+          <p className="lead mt-6">
+            There is nothing at this address. Maybe there was: the site was rebuilt in December 2026, and a few old pages did
+            not come along.
+          </p>
+          <p className="mt-8 flex flex-wrap gap-3">
+            <Link href="/projects" className="btn">
+              To the full boxes
+            </Link>
+            <Link href="/resume" className="btn btn-line">
+              Resume
+            </Link>
+          </p>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- printed by art/print.mjs */}
+        <img src="/covers/empty-640.webp" alt="An open box with nothing in it but a moth." width={640} height={960} className="mx-auto w-[min(70vw,20rem)] rotate-3" />
       </div>
-    </div>
+    </Shell>
   );
 }

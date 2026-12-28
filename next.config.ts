@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 // Every script, style, font, image and video on this site is served from the
 // site itself (Vercel Analytics too, under /_vercel), so the policy can stay on
 // 'self'. 'unsafe-inline' is needed for the inline scripts Next.js and the
-// theme switcher write into the HTML; nonces would force every page to render
+// sky script write into the HTML; nonces would force every page to render
 // per request instead of being static. Production only: the dev server needs eval.
 const csp = [
   "default-src 'self'",
@@ -47,14 +47,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
+    // Addresses from the time when this site looked like a Steam profile.
+    const moved = { "/library": "/projects", "/store": "/projects", "/community": "/", "/badges": "/arcade", "/inventory": "/arcade" };
     return [
-      // Community folded into the profile (reviews -> profile comments).
-      { source: "/community", destination: "/", permanent: true },
-      { source: "/community/:path*", destination: "/", permanent: true },
-      // Projects index folded into the Library (case studies stay at /projects/[slug]).
-      { source: "/projects", destination: "/library", permanent: true },
-      // The trading-card inventory was removed in Dec 2026; badges are the real collection.
-      { source: "/inventory", destination: "/badges", permanent: true },
+      { source: "/library/arcade/:game*", destination: "/arcade/:game*", permanent: true },
+      ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };

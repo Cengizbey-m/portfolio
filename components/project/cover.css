@@ -1,0 +1,79 @@
+/* A box: its front, and its spine where the body around it is turned in 3D. */
+
+.box-front,
+.box-spine {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.box-front {
+  width: 100%;
+  height: 100%;
+}
+.box-spine {
+  right: auto;
+  width: var(--d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  transform: translateX(-100%) rotateY(-90deg);
+  transform-origin: 100% 50%;
+  background: color-mix(in srgb, var(--ground) 88%, #000);
+  border: solid color-mix(in srgb, var(--paper) 88%, #000);
+  border-width: 5px 0 5px 3px;
+  color: var(--type);
+  font: 900 calc(var(--d) * 0.56) / 1 var(--font-display);
+}
+.box-spine span {
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* One box standing alone. */
+.standing {
+  --w: min(62vw, 300px);
+  --d: calc(var(--w) * 0.13);
+  width: var(--w);
+  height: calc(var(--w) * 1.5);
+  margin-inline: auto;
+}
+.standing-body {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: perspective(1200px) rotateY(27deg);
+  transition: transform 520ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.standing:hover .standing-body {
+  transform: perspective(1200px) rotateY(8deg);
+}
+
+/* A box on a rack. It turns a little when you reach for it. */
+.tile-body {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transition: transform 420ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.tile:is(:hover, :focus-visible) .tile-body {
+  transform: perspective(900px) translateY(-8px) rotateY(24deg);
+}
+
+/* From page to page a cover moves to its new place. */
+::view-transition-group(.morph) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  .standing {
+    --w: clamp(220px, 28vw, 380px);
+    margin: 3rem 1.5rem 0 0;
+  }
+}

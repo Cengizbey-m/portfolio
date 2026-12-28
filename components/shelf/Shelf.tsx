@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { cover, type Project } from "@/data/projects";
+import { Cover, Spine } from "@/components/project/Cover";
+import type { Project } from "@/data/projects";
 import "./shelf.css";
 
 type Box = Pick<Project, "slug" | "name" | "subtitle" | "no" | "colours">;
@@ -66,12 +67,8 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
             style={{ "--ground": box.colours.ground, "--type": box.colours.type } as React.CSSProperties}
           >
             <span className="box-body">
-              {/* eslint-disable-next-line @next/next/no-img-element -- printed in three sizes by art/print.mjs */}
-              <img {...cover(box.slug)} sizes="(max-width: 767px) 62vw, 270px" alt="" loading={i < 5 ? "eager" : "lazy"} className="box-front" />
-              <span className="box-spine" aria-hidden="true">
-                <b>{box.no}</b>
-                <span>{box.name}</span>
-              </span>
+              <Cover slug={box.slug} sizes="(max-width: 767px) 62vw, 270px" className="box-front" />
+              <Spine name={box.name} no={box.no} />
             </span>
             <span className="sr-only">
               {box.name}, {box.subtitle}

@@ -1,0 +1,40 @@
+## An old question with a wrong answer
+
+> Are we already working for the other side?
+
+If the answer is yes and nobody notices, a law firm can lose the client, the case and its good name. So every firm checks before it takes a new matter. The check sounds like a search box, and it is not. The other side was entered as "Jane Smyth" nine years ago, her company has a parent company, and that parent is a client today.
+
+The rules in Clear to Act follow the [Model Code](https://flsc.ca/wp-content/uploads/2024/05/2024-Model-Code-of-Professional-Conduct.pdf) of the Federation of Law Societies of Canada and the [conflict checking guide](https://cba.org/resources/cba-practicelink/developing-a-conflict-checking-system-for-your-law-firm/) of the Canadian Bar Association. A firm may not act against a current client, not even in an unrelated matter, unless both agree. That finding is a stop, and the software does not offer "no conflict" as an answer to it.
+
+## Finding a name that is spelled wrong
+
+The easy way is to compare the new name with every name the firm knows. With 100,000 names that means reading the whole table for every search.
+
+Clear to Act stores each word together with every version of it that lacks one letter. "Smith" is also kept as "mith", "sith", "smth", "smih" and "smit". Two words that are one typing mistake apart always share one of those versions, so the database finds them through an index. A stricter comparison then decides what the match is worth: "Jane Smyth" is Jane Smith, "John Smith" is somebody else, and numbered companies have to match digit by digit.
+
+On SQL Server, among 100,000 names, a search takes 3.5 ms at the median. 19 of 20 are done within 32 ms.
+
+## Two lawyers, one dispute, the same second
+
+One lawyer proposes to act for the buyer. In the same moment a colleague down the hall proposes to act for the seller. Each search would run before the other matter exists, and both would come back clean.
+
+Whatever adds or clears a matter therefore has to take one lock in the database first. It holds when several copies of the server are running, too. A test sends twelve such proposals at once and expects that none of them slips through.
+
+The search also runs again when a matter is cleared. Days can pass in between, and the firm keeps taking clients.
+
+## What a colleague may know
+
+Some matters are confidential inside the firm. A colleague who runs into one has to learn that there is a conflict, and must not learn with whom, in which matter, or whose it is. The server leaves those fields out of its answer, so there is nothing in the page to find.
+
+The history is final as well. A trigger in the database refuses to change or delete an entry, no matter who asks.
+
+## Tests
+
+80 tests cover the rules, the names and the API with real requests. One of them makes 5,000 random typing mistakes and expects every name to be found. They run on SQLite within seconds, and GitHub Actions repeats all of them on SQL Server 2022, checks the page in a browser on computer and phone size, and starts the container.
+
+## Where it stops
+
+- Lawyers sign in with a password. A real firm would connect the accounts it already has.
+- It knows the matters that are in it. Old files would have to be imported first.
+- It decides nothing. It finds, explains and keeps a record, and a person decides.
+- No law firm uses it. The firm in the demo is invented, and every visitor gets a copy of it.

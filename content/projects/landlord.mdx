@@ -1,44 +1,42 @@
-**Code:** [github.com/Cengizbey-m/LANdlord](https://github.com/Cengizbey-m/LANdlord) · **Try it:** `npm install`, then `npm run demo`
-
 ## Three questions, all night
 
-Who is on PC 7? How long do they have left? How much do they owe? A gaming lounge counter answers these on repeat, usually from a notebook or from memory. LANdlord puts every station on one screen, gives each machine its own countdown, and locks the PC when the time is up, so nobody has to argue with the counter.
+Who is on PC 7? How long do they have? What do they owe? The counter of a gaming cafe answers these on repeat, usually from a notebook or from memory. LANdlord puts every station on one screen, gives each machine its own countdown, and locks the PC when the time is up, so nobody has to argue with the counter.
 
-The demo needs nothing but Node 24. It brings its own database, PostgreSQL compiled to WebAssembly, and twenty simulated machines.
+The live demo lends you a PC. Open its screen on your phone, press Start at the counter, and the light goes on in your hand.
 
-## The pieces
+## The parts
 
 | Part | What it is |
 | --- | --- |
-| Server | TypeScript on Fastify: sessions, prices, the live feed, station check-ins, metrics |
-| Counter | The staff screen, every station live |
-| Kiosk | A full-screen countdown for each machine, at `/kiosk/pc-01` |
-| Agent | Python with only the standard library, small enough for a network-boot image. It locks and unlocks the PC |
-| Deployment | One container, or two copies behind a Kubernetes service, with Prometheus metrics at `/metrics` |
+| Server | TypeScript on Fastify: sessions, prices, the live feed, metrics |
+| Counter | The staff screen in React, drawn as a motel: a lit window is taken, a dark one is free |
+| Kiosk | A full-screen countdown for each machine |
+| Agent | Python with nothing but the standard library, small enough for a network-boot image. It locks and unlocks the PC |
+| Deployment | One container, or two copies behind a Kubernetes service |
 
-## Where each guarantee lives
+## Where each promise lives
 
-**Double booking is stopped by the database.** Two people at two counters can press Start on the same station at the same moment. A check in application code would let both through, because both of them see a free station. A partial unique index allows one open session per station, so the database refuses the second one and the counter says "pc-02 already has a player".
+**The database stops the double booking.** Two people at two counters can press Start on the same station at the same moment. A check in the code would let both through, because both of them see a free station. A partial unique index allows one open session per station, so the database refuses the second one and the counter says "pc-02 already has a player". The demo has a button that presses Start twice at once.
 
-**State lives in the database and nowhere else.** The server keeps no timers. A station's status is worked out from the database and the clock every time it is read, so any copy of the server can answer and a restart loses nothing.
+**State lives in the database and nowhere else.** The server keeps no timers. A station's status is worked out from the database and the clock whenever it is read, so any copy of the server can answer and a restart loses nothing.
 
-**Live updates ride on the transaction.** Every change sends a PostgreSQL `NOTIFY` inside the same transaction. Each server copy listens and pushes that station to the screens connected to it, so it does not matter which copy handled the click. A full refresh every five seconds repairs anything missed and shows machines that went quiet.
+**Live updates travel with the transaction.** Every change sends a PostgreSQL `NOTIFY` inside its own transaction. Each copy of the server listens and pushes that one station to its screens, so it does not matter which copy took the click. A full picture every five seconds repairs whatever was missed.
 
-**Time is sent in seconds, not clock times.** A PC that boots over the network can have the wrong clock, so the agent is told how many seconds are left, never an end time. If the server disappears, the player keeps playing until the last known end, and then the PC locks itself.
+**Time is sent as seconds left.** A PC that boots over the network can have the wrong clock, so nobody tells it an end time. If the server disappears, the player keeps playing until the last known end, and then the machine locks itself.
 
-**Money is whole cents, charged once.** Pressing End twice returns the same receipt. Prices are kept in whole cents, and a session keeps the hourly price it started with.
+**Money is whole cents, charged once.** Pressing End twice returns the same receipt, and a session keeps the hourly price it started with.
 
-## Deploys nobody notices
+## Deployments nobody notices
 
-On a stop signal the server first fails its readiness check, waits so Kubernetes stops sending it traffic, and only then closes. CI checks this on every push: it creates a fresh cluster with kind, deploys two replicas, and keeps a client asking for its remaining time while the pipeline ships a new version, ships a broken one and rolls it back. One failed request fails the build.
+On a stop signal the server first fails its readiness check, waits until Kubernetes sends it no more traffic, and only then closes. CI proves it on every push. It creates a fresh cluster and starts two copies, and while a client keeps asking for its time, it ships a new version, ships a broken one, and rolls that back. One failed request fails the build.
 
 ## Tests
 
-50 Vitest tests run in about three seconds against the WebAssembly PostgreSQL, and CI runs the server tests again on a real PostgreSQL server. The agent has its own Python unit tests. Lint and type checks run next to them.
+63 tests run in a few seconds against PostgreSQL compiled to WebAssembly, and CI repeats the server ones on a real PostgreSQL. A browser then plays a visitor's evening from the first click to the receipt, on a computer and on a phone, with an accessibility check on the way.
 
-## Limits
+## Where it stops
 
 - One staff token for everyone, so there is no record of who did what.
 - No card payments. It says what to charge and trusts the counter.
-- Consoles cannot run the agent, so their time is shown but not enforced.
-- It has not run a real venue's floor yet. The demo's twenty machines are simulated.
+- Consoles cannot run the agent, so their time is shown and not enforced.
+- No real cafe has used it yet. The machines and guests of the demo are simulated.

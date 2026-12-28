@@ -1,91 +1,38 @@
 "use client";
 
 import * as React from "react";
-import { useActionState } from "react";
-import { sendContactEmail } from "@/app/contact/actions";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { unlock } from "@/lib/achievements";
-
-type State =
-  | { status: "idle" }
-  | { status: "success"; message: string }
-  | { status: "error"; message: string };
-
-const initialState: State = { status: "idle" };
+import { sendContactEmail } from "@/app/(site)/contact/actions";
 
 export function ContactForm() {
-  const [state, action, pending] = useActionState(sendContactEmail, initialState);
-
-  React.useEffect(() => {
-    if (state.status === "success") unlock("send-message");
-  }, [state.status]);
-
+  const [state, send, pending] = React.useActionState(sendContactEmail, { status: "idle" });
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Send a message</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form action={action} className="space-y-4">
-          {/* Honeypot (spam bots fill this; humans won't see it) */}
-          <div className="hidden">
-            <label>
-              Website
-              <input name="website" tabIndex={-1} autoComplete="off" />
-            </label>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="space-y-1 text-sm">
-              <span className="text-muted-foreground">Name</span>
-              <Input
-                name="name"
-                placeholder="Your name"
-              />
-            </label>
-            <label className="space-y-1 text-sm">
-              <span className="text-muted-foreground">Email</span>
-              <Input
-                name="email"
-                type="email"
-                placeholder="you@company.com"
-              />
-            </label>
-          </div>
-
-          <label className="space-y-1 text-sm">
-            <span className="text-muted-foreground">Message *</span>
-            <Textarea
-              name="message"
-              required
-              rows={6}
-              placeholder="Write your message here…"
-            />
-          </label>
-
-          <div className="flex items-center gap-3">
-            <Button type="submit" disabled={pending} className="normal-case tracking-normal font-semibold">
-              {pending ? "Sending…" : "Send"}
-            </Button>
-            {state.status !== "idle" ? (
-              <p
-                className={
-                  state.status === "success"
-                    ? "text-sm text-foreground"
-                    : "text-sm text-muted-foreground"
-                }
-              >
-                {state.message}
-              </p>
-            ) : null}
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+    <form action={send} className="sheet grid content-start gap-5 p-6 md:p-9">
+      {/* A field people never see. Programs that fill in every field give themselves away with it. */}
+      <div hidden>
+        <label>
+          Website <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      <label className="field">
+        Your name
+        <input name="name" autoComplete="name" maxLength={100} />
+      </label>
+      <label className="field">
+        Your email, so that I can answer
+        <input name="email" type="email" autoComplete="email" maxLength={254} />
+      </label>
+      <label className="field">
+        Message
+        <textarea name="message" required minLength={10} maxLength={4000} rows={7} />
+      </label>
+      <div className="flex flex-wrap items-center gap-4">
+        <button type="submit" className="btn" disabled={pending}>
+          {pending ? "Sending" : "Send it"}
+        </button>
+        <p role="status" className="min-w-0 flex-1">
+          {state.status === "idle" ? null : state.message}
+        </p>
+      </div>
+    </form>
   );
 }
-
-

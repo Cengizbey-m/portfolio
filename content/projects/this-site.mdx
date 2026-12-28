@@ -1,30 +1,31 @@
-**Code:** [github.com/Cengizbey-m/portfolio](https://github.com/Cengizbey-m/portfolio) · **History:** [patch notes](/patch-notes) · **The math:** [badges](/badges)
+## Why boxes
 
-## Why Steam
+Games used to come in a box. The front made a promise, the back told you what you would get, and you could judge a whole shelf in ten seconds. A recruiter reads a portfolio in about the same time. So every project here has a cover that makes one promise, a back that has to prove it, and a rating that says plainly what state the thing is in: live, open source, a demo, or not out yet.
 
-Steam's profile page already has every part a portfolio needs: a level, badges, a showcase, recent activity, a library, and store pages with screenshots, requirements and patch notes. The job was to fill each of those with something true, and to keep the theme from getting in the way of anyone who came here to hire.
+## A cover is a program
 
-## Every number has a source
+None of the drawings was made in a drawing program, and none came out of an image generator. Each cover is a file of JavaScript that builds an SVG from circles, curves and a few loops. The quill on Feather is made of candlesticks because a loop puts 54 of them along a curve. A shared file called `press.mjs` holds the inks, the paper grain and the halftone dots, and it prints the second colour a little out of place, the way cheap presses did.
 
-| On the page | Where it comes from |
-| --- | --- |
-| Recent Activity and commit counts | `npm run snapshot` reads the git history of each project and writes `data/activity.json`. It counts commits by author name and keeps no messages or emails |
-| The level | Worked out from the badges with Steam's XP curve, in `lib/level.ts` |
-| Badges | Real events with the month they happened, in `data/badges.ts` |
-| Patch notes | Written from this repo's git log, each entry linked to its commits |
-| Phone ratings | Opened at 375 px on the date shown. "Unknown" means nobody checked |
-| The build line in the footer | The commit Vercel built, added at build time |
+A script then opens each drawing in a browser, takes a picture of it and packs it in three sizes. Changing a cover means changing code and running one command.
 
-The level used to be 23, typed in by hand. Computing it from the badges gave 21, so the page says 21.
+The portrait on the title screen is the exception. It is an ink drawing of me, and code recoloured it for the same inks.
+
+## The sky is the real one
+
+The site has a day and a night. Which one you get depends on whether the sun is up in Toronto right now, worked out from the date with a small piece of astronomy. That happens before the first pixel is painted, so nothing flashes. The clock in the corner switches it if you disagree with the sun.
+
+## The shelf
+
+Ten boxes, each one two flat pictures joined at an edge in CSS 3D. There is no library behind it. A screen reader hears a list of tabs, arrow keys walk along the shelf, and on a phone it becomes a row to swipe. The section below takes on the colours of the box you picked.
+
+The barcodes on the backs are real Code 39. Point a scanner at one.
 
 ## The theme does not get to cost a recruiter anything
 
-The resume is one click away on every page. The first screen says where I am and that I can work in Canada without sponsorship, and on a phone the hiring facts come right after the featured project. Sound effects stay off until someone turns them on, sections do not fade in as you scroll, and the background video waits until the page has loaded. It stays off on phones, with Data Saver, and with reduced motion.
+The resume is one click away from everywhere. Name, city, role and the right to work in Canada are on the first screen. Nothing makes you wait, no sound plays by itself, and nothing keeps moving while you read. If your system asks for less motion, the site is still.
 
-## The resume is the same data
+The resume page, its print view and the PDF all come from one file, so a fact changes in one place.
 
-The web resume, its print view and the PDF are all rendered from `data/resume.ts`. Headless Edge prints the PDF from the print view, and the layout has a written height budget so it stays on one A4 page. A fact changes in one place and shows up in all three.
+## What came before
 
-## Four redesigns
-
-v2 turned a plain portfolio into a Steam one. v3 put the resume and the contact links on the first screen. The October update copied Steam's real colours and layouts. v4, this one, replaced decoration with data: the level, the badges and the activity feed now come from the work itself.
+A plain page in December 2025, then a site that looked like a Steam profile, which got better and better at looking like something that belongs to somebody else. The [patch notes](/patch-notes) have the whole story, with reasons.

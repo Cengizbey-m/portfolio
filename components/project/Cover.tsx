@@ -1,0 +1,34 @@
+import * as React from "react";
+import { cover, type Project } from "@/data/projects";
+import "./cover.css";
+
+/** The front of a box. It keeps its identity from page to page, so it moves instead of being drawn again. */
+export function Cover({ slug, sizes, eager = false, alt = "", className }: { slug: string; sizes: string; eager?: boolean; alt?: string; className?: string }) {
+  return (
+    <React.ViewTransition name={`cover-${slug}`} share="morph" default="none">
+      {/* eslint-disable-next-line @next/next/no-img-element -- printed in three sizes by art/print.mjs */}
+      <img {...cover(slug)} sizes={sizes} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className={className} />
+    </React.ViewTransition>
+  );
+}
+
+export function Spine({ name, no }: { name: string; no: number }) {
+  return (
+    <span className="box-spine" aria-hidden="true">
+      <b>{no}</b>
+      <span>{name}</span>
+    </span>
+  );
+}
+
+/** One box standing alone. */
+export function StandingBox({ project: { slug, name, no, drawing, colours } }: { project: Project }) {
+  return (
+    <div className="standing" style={{ "--type": colours.type } as React.CSSProperties}>
+      <div className="standing-body">
+        <Cover slug={slug} sizes="(max-width: 767px) 62vw, 400px" eager alt={`The cover: ${drawing}`} className="box-front" />
+        <Spine name={name} no={no} />
+      </div>
+    </div>
+  );
+}

@@ -1,143 +1,104 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { bio, education, certificates } from "@/data/cv";
+import { certificates, coursework } from "@/data/cv";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About",
   description:
-    "Full-stack developer in the Greater Toronto Area. Sheridan SDNE graduate, capstone ranked #1 of 50+, Canadian permanent resident.",
+    "Muhammed Cengiz, full-stack developer in the Toronto area. Sheridan graduate, capstone ranked first of more than fifty, Canadian permanent resident.",
+  alternates: { canonical: "/about" },
 };
-
-// Laid out like a Steam store page: the long text on the left, the facts box
-// and the tags on the right. Evidence for each tag is on the home page's Skills
-// panel, which links every skill to the project where it was used.
-const tags = [
-  "Next.js",
-  "TypeScript",
-  "React",
-  "Node.js",
-  "PostgreSQL",
-  "Prisma",
-  "Stripe",
-  "REST APIs",
-  "Auth and access control",
-  "Jest",
-  "jest-axe",
-  "Networking",
-  "Subnetting",
-  "IPv6",
-  "Linux",
-];
 
 const facts: [string, string][] = [
   ["Role", "Full-stack developer"],
-  ["Based in", "Greater Toronto Area"],
-  ["Work status", "Canadian permanent resident"],
-  ["School", `${education.school}, ${education.grad}`],
-  ["Program", "Software Development and Network Engineering"],
+  ["Base", "Toronto, Ontario"],
+  ["Work status", "Canadian permanent resident, no sponsorship needed"],
+  ["School", "Sheridan College, Advanced Diploma in Software Development and Network Engineering, finished August 2026"],
+  ["Looking for", "A full-time developer role, in the Toronto area or remote"],
 ];
 
 export default function AboutPage() {
   return (
-    <div className="space-y-4">
-      <header>
-        <nav aria-label="Breadcrumb" className="text-[12px] text-muted-foreground">
-          <Link href="/" className="hover:text-white light:hover:text-foreground">Profile</Link>
-          <span className="px-1.5">&gt;</span>
-          <span>About</span>
-        </nav>
-        <h1 className="mt-1 text-[26px] font-normal leading-tight text-white light:text-foreground sm:text-[30px]">
-          About Muhammed Cengiz
-        </h1>
-      </header>
-
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 space-y-4">
-          <section className="panel p-4" aria-labelledby="about-heading">
-            <h2 id="about-heading" className="steam-heading">About this developer</h2>
-            <div className="mt-3 space-y-3">
-              {bio.map((p) => (
-                <p key={p.slice(0, 24)} className="text-[15px] leading-[1.65] text-subtle-foreground light:text-muted-foreground">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <section className="panel p-4" aria-labelledby="highlights-heading">
-            <h2 id="highlights-heading" className="steam-heading">Highlights</h2>
-            <ul className="mt-3 space-y-3 text-[15px] leading-[1.6] text-subtle-foreground light:text-muted-foreground">
-              <li>
-                <span className="text-white light:text-foreground">Capstone ranked #1 of 50+.</span>{" "}
-                Feather was picked for the showcase round and judged first overall at Sheridan&rsquo;s 2026
-                capstone showcase, at the end of a full year of work. Graded 97/100 in the final term, up from
-                94/100 for the prototype.
-              </li>
-              <li>
-                <span className="text-white light:text-foreground">
-                  {education.credential}, {education.program}.
-                </span>{" "}
-                {education.school}, {education.location}. {education.status} {education.grad}.
-              </li>
-              <li>
-                <span className="text-white light:text-foreground">Canadian permanent resident.</span>{" "}
-                Authorized to work anywhere in Canada with no sponsorship or work permit required.
-              </li>
-            </ul>
-          </section>
-
-          <section id="coursework" className="panel scroll-mt-24 p-4" aria-labelledby="coursework-heading">
-            <h2 id="coursework-heading" className="steam-heading">Relevant coursework</h2>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.55] text-subtle-foreground marker:text-[#4b6b85] light:text-muted-foreground">
-              {education.coursework.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </section>
+    <>
+      <div className="wrap grid gap-x-16 gap-y-12 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:pt-20">
+        <div className="pb-4 md:pb-24">
+          <h1 className="display h1">About me</h1>
+          <div className="mt-8 grid max-w-[62ch] gap-5">
+            <p className="lead">
+              I am Muhammed, a full-stack developer in Toronto. In August 2026 I finished three years of software and
+              networks at Sheridan College, where the project of my capstone team was ranked first of more than fifty.
+            </p>
+            <p>
+              Most of what I know comes from things people use. I built the booking and payments platform of a
+              transportation brand with 1.7M followers, and I still run it. A bakery on Spadina has its menu, its hours
+              and its orders on a site I made before the doors opened. Bloom is my own planner: I wanted one that keeps
+              working when the connection does not.
+            </p>
+            <p>
+              The three newest boxes are smaller and sharper. An AI agent that has to prove its answer, a gaming cafe that
+              cannot be booked twice, and a conflict check for law firms. I built them in December 2026 with Claude Code as
+              a coding assistant, and it says so on every one of them.
+            </p>
+            <p>
+              What I like best is to own something from the table in the database to the button on the screen. The network
+              half of my diploma pays off when something breaks in production and the cause sits below the code.
+            </p>
+            <p>
+              I want to join a team where code review is normal and I can keep getting better. If that is yours,{" "}
+              <Link href="/contact" className="link">
+                write to me
+              </Link>
+              .
+            </p>
+          </div>
         </div>
-
-        <aside className="space-y-4" aria-label="Details">
-          <section className="panel p-4">
-            <dl className="space-y-2 text-[14px]">
-              {facts.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[96px_1fr] gap-2">
-                  <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="text-foreground">{v}</dd>
+        <div className="flex flex-col justify-end">
+          <Image src="/art/portrait-640.webp" alt="" width={640} height={761} priority className="mx-auto w-3/5 md:w-full" />
+        </div>
+      </div>
+      <div className="on-wall">
+        <div className="wrap section grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <section>
+            <h2 className="display h3">On one card</h2>
+            <dl className="mt-3 border-t border-line">
+              {facts.map(([name, value]) => (
+                <div key={name} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-line py-2.5">
+                  <dt className="text-soft">{name}</dt>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-4 flex gap-2">
-              <Link href="/resume" className="steam-btn-soft h-9 flex-1 text-[14px]">
-                Resume
-              </Link>
-              <Link href="/contact" className="steam-btn-soft h-9 flex-1 text-[14px]">
-                Contact
-              </Link>
-            </div>
           </section>
-
-          <section id="skills" className="panel scroll-mt-24 p-4">
-            <h2 className="text-[13px] text-muted-foreground">Tags for this developer:</h2>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {tags.map((t) => (
-                <li key={t} className="steam-tag">{t}</li>
+          <section>
+            <h2 className="display h3">Courses that stuck</h2>
+            <ul className="mt-3 border-t border-line">
+              {coursework.map((course) => (
+                <li key={course} className="border-b border-line py-2.5">
+                  {course}
+                </li>
               ))}
             </ul>
-            <p className="mt-3 text-[13px] text-muted-foreground">
-              Each one is tied to a project in the{" "}
-              <Link href="/#skills" className="text-[hsl(var(--steam-link))] hover:underline">skills panel</Link>.
+          </section>
+          <section>
+            <h2 className="display h3">Certificates</h2>
+            <ul className="mt-3 border-t border-line">
+              {certificates.map(({ name, year }) => (
+                <li key={name} className="flex justify-between gap-4 border-b border-line py-2.5">
+                  {name} <span className="text-soft">{year}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">
+              Where I used what is on the{" "}
+              <Link href="/#skills" className="link">
+                skills list
+              </Link>
+              .
             </p>
           </section>
-
-          <section id="certificates" className="panel scroll-mt-24 p-4">
-            <h2 className="text-[13px] text-muted-foreground">Certificates</h2>
-            <ul className="mt-2 space-y-2 text-[14px] leading-[1.45] text-foreground">
-              {certificates.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </section>
-        </aside>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
