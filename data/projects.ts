@@ -469,10 +469,8 @@ export const projects: Project[] = [
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-/** The same drawing in the three sizes that art/print.mjs makes. */
+/** The printed cover, as art/print.mjs makes it: three sizes in AVIF, and one in WebP for browsers that cannot read AVIF. */
 export const cover = (slug: string) => ({
-  src: `/covers/${slug}-640.webp`,
-  srcSet: [320, 640, 960].map((w) => `/covers/${slug}-${w}.webp ${w}w`).join(", "),
-  width: 640,
-  height: 960,
+  avif: [320, 640, 960].map((w) => `/covers/${slug}-${w}.avif ${w}w`).join(", "),
+  webp: `/covers/${slug}-640.webp`,
 });

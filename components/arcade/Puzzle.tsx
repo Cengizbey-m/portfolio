@@ -41,7 +41,7 @@ export function Puzzle() {
   React.useEffect(() => {
     let left = false;
     const load = async () => {
-      const answer = await fetch(cover(projects[turn].slug).src.replace("-640", "-960"));
+      const answer = await fetch(cover(projects[turn].slug).webp);
       const url = await square(await answer.blob(), true);
       if (left) URL.revokeObjectURL(url);
       else setPicture(url);

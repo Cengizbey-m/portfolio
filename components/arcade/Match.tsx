@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { cover, projects } from "@/data/projects";
+import { Cover } from "@/components/project/Cover";
+import { projects } from "@/data/projects";
 import { unlock } from "@/lib/achievements";
 import { useBest } from "@/lib/best";
 import { confetti } from "@/lib/confetti";
@@ -83,8 +84,7 @@ export function Match() {
               <button type="button" className="card" data-open={shown || undefined} onClick={() => turn(i)} aria-label={shown ? card.name : `Card ${i + 1}, face down`}>
                 <span>
                   <i />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- printed in three sizes by art/print.mjs */}
-                  {card ? <img {...cover(card.slug)} sizes="130px" alt="" /> : null}
+                  {card ? <Cover slug={card.slug} sizes="130px" eager /> : null}
                 </span>
               </button>
             </li>

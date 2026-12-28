@@ -54,7 +54,7 @@ h1{font-size:112px;white-space:nowrap;width:max-content}
 .by{left:536px;color:${accent}}
 </style>
 <div class="dots"></div>
-<div class="box"><img src="${data(`public/covers/${slug}-960.webp`, "image/webp")}"><p>${no}<span>${name}</span></p></div>
+<div class="box"><img src="${data(`public/covers/${slug}-960.avif`, "image/avif")}"><p>${no}<span>${name}</span></p></div>
 <div class="words"><h1>${name}</h1><p class="claim">${claim}</p></div>
 <p class="by">Muhammed Cengiz, full-stack developer</p>`;
 }

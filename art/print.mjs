@@ -28,10 +28,11 @@ for (const name of names) {
     inner = "data:image/png;base64," + png.toString("base64");
   }
   const sizes = [];
-  for (const width of [320, 640, 960]) {
-    const file = new URL(`../public/covers/${cover.slug}-${width}.webp`, here);
-    await sharp(png).resize(width).webp({ quality: 80, effort: 6 }).toFile(fileURLToPath(file));
-    sizes.push(Math.round(statSync(file).size / 1024) + " KB");
+  // AVIF keeps the paper grain in half the bytes. One WebP stands by for browsers that cannot read it.
+  for (const [width, kind, quality] of [[320, "avif", 50], [640, "avif", 50], [960, "avif", 50], [640, "webp", 76]]) {
+    const file = new URL(`../public/covers/${cover.slug}-${width}.${kind}`, here);
+    await sharp(png).resize(width).toFormat(kind, { quality, effort: 6 }).toFile(fileURLToPath(file));
+    sizes.push(`${width} ${kind} ${Math.round(statSync(file).size / 1024)} KB`);
   }
   console.log(cover.slug, sizes.join(", "));
 }

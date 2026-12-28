@@ -118,7 +118,7 @@ test("Slide Puzzle: solved, and a photo of one's own", async ({ page }) => {
   await expect(page.getByText("Picture perfect").first()).toBeVisible();
 
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), button(page, "Your photo").click()]);
-  await chooser.setFiles("public/covers/bloom-320.webp");
+  await chooser.setFiles("public/covers/bloom-640.webp");
   await expect(news(page)).toHaveText("One tile is missing.");
   await chooser.setFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("not a picture") });
   await expect(news(page)).toHaveText("That file is not a picture this browser can read.");

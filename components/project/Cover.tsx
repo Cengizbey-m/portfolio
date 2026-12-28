@@ -4,9 +4,12 @@ import "./cover.css";
 
 /** The front of a box. */
 export function Cover({ slug, sizes, eager = false, alt = "", className }: { slug: string; sizes: string; eager?: boolean; alt?: string; className?: string }) {
+  const { avif, webp } = cover(slug);
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- printed in three sizes by art/print.mjs
-    <img {...cover(slug)} sizes={sizes} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className={className} />
+    <picture className={className}>
+      <source type="image/avif" srcSet={avif} sizes={sizes} />
+      <img src={webp} width={640} height={960} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
+    </picture>
   );
 }
 

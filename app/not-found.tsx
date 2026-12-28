@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Cover } from "@/components/project/Cover";
 import { Shell } from "@/components/shell/Shell";
 
 export const metadata: Metadata = { title: "This box is empty" };
@@ -23,8 +24,7 @@ export default function NotFound() {
             </Link>
           </p>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- printed by art/print.mjs */}
-        <img src="/covers/empty-640.webp" alt="An open box with nothing in it but a moth." width={640} height={960} className="mx-auto w-[min(70vw,20rem)] rotate-3" />
+        <Cover slug="empty" alt="An open box with nothing in it but a moth." sizes="min(70vw, 20rem)" eager className="mx-auto block w-[min(70vw,20rem)] rotate-3" />
       </div>
     </Shell>
   );
