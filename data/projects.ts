@@ -459,7 +459,7 @@ export const projects: Project[] = [
     run: [
       ["Runtime", "Node.js 24"],
       ["Start", "npm install, npm run dev"],
-      ["Print the covers", "node art/print.mjs"],
+      ["Print the covers", "npm run covers"],
     ],
     history: [], // the site's own history is on /patch-notes
     links: { code: "https://github.com/Cengizbey-m/portfolio", more: { label: "Patch notes", href: "/patch-notes" } },

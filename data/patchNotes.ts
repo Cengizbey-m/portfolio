@@ -22,9 +22,10 @@ export const siteUpdates: SiteUpdate[] = [
       "The page has the sky of Toronto: night after sunset and day after sunrise, unless you decide otherwise.",
       "Clear to Act is new, and Cited and LANdlord can be tried live.",
       "The arcade games are written again for a handheld, and tests play every one of them on every push.",
+      "A cover moves from the shelf to its page instead of being drawn again, and a streetcar drives along when you scroll.",
       "The resume prints on Letter paper from the page you see. The level, the badges and the notifications went with Steam.",
     ],
-    commits: ["3ca535c", "b1cc692", "e0d4fb6", "6fa545d", "a0ed12e"],
+    commits: ["3ca535c", "b1cc692", "e0d4fb6", "6fa545d", "a0ed12e", "1405e20", "f808ce1", "f14dcc9", "14cb529"],
   },
   {
     date: "2026-12-23",

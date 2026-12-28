@@ -21,7 +21,7 @@ export function Skills() {
                 {group.skills.map((skill) => (
                   <li key={skill.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-line py-2.5">
                     <span>{skill.name}</span>
-                    <span className="flex gap-1">
+                    <span className="ml-auto flex gap-1">
                       {skill.boxes.map((no) => (
                         <Stamp key={no} no={no} />
                       ))}

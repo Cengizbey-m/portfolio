@@ -13,10 +13,12 @@ export function Foot() {
   const built = new Date(process.env.BUILD_DATE!).toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
   return (
     <footer className="foot">
-      <svg viewBox="0 230 1600 190" preserveAspectRatio="xMidYMax slice" className="block h-[clamp(5rem,12vw,11.875rem)] w-full" aria-hidden="true">
-        {/* A house stands where the tower would be cut off. */}
-        <path d={skyline.front + "M868 420V268h54V420z"} fill="var(--wall)" />
-        <path d={skyline.lights} fill="var(--marigold)" />
+      <svg viewBox="0 206 1600 214" preserveAspectRatio="xMidYMax slice" className="-mb-px block aspect-[1600/214] min-h-24 w-full" aria-hidden="true">
+        {/* The same houses, lower because they are farther away. One of them stands where the tower would not fit. */}
+        <g transform="matrix(1 0 0 .6 0 168)">
+          <path d={skyline.front + "M868 420V268h54V420z"} fill="var(--wall)" />
+          <path d={skyline.lights} fill="var(--marigold)" />
+        </g>
       </svg>
       <div className="on-wall">
         <div className="wrap grid gap-x-12 gap-y-10 pb-12 pt-12 md:grid-cols-[1.6fr_1fr_1fr]">
