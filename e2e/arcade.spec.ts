@@ -110,7 +110,7 @@ test("Packet Echo: three rounds, then a lost packet", async ({ page }) => {
 
 test("Slide Puzzle: solved, and a photo of one's own", async ({ page }) => {
   await page.goto("/arcade/puzzle");
-  await button(page, "Shuffle 3 by 3").click();
+  await button(page, "Shuffle 3 x 3").click();
   const tiles = page.locator(".tiles button");
   const board = (await tiles.evaluateAll((all) => all.map((b) => b.ariaLabel!))).map((label) => (label === "The gap" ? 8 : Number(label.slice(5)) - 1));
   for (const at of solve(board)) await tiles.nth(at).click();

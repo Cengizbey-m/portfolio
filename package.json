@@ -12,7 +12,8 @@
     "snapshot": "node scripts/snapshot-activity.mjs",
     "resume": "node scripts/print-resume.mjs",
     "covers": "node art/print.mjs",
-    "share": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON art/share.mjs"
+    "share": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON art/share.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

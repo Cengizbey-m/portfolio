@@ -48,15 +48,15 @@ export default async function ProjectPage({ params }: Props) {
           <StandingBox project={p} />
         </div>
       </header>
-      <dl className="opened-facts">
-        <div className="wrap">
+      <div className="opened-facts">
+        <dl className="wrap">
           <Fact name="My role">{p.facts.role}</Fact>
           <Fact name="Kind">{p.facts.kind}</Fact>
           <Fact name="State">{p.facts.status}</Fact>
           <Fact name="Time">{p.facts.since}</Fact>
           <Fact name="Built with">{p.builtWith.join(", ")}</Fact>
-        </div>
-      </dl>
+        </dl>
+      </div>
       <div className="wrap in-box">
         <section aria-labelledby="problem">
           <h2 id="problem" className="display h2">

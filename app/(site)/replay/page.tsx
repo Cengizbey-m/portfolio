@@ -34,8 +34,9 @@ export default function ReplayPage() {
         <ol className="mt-4 border-t border-line">
           {events.map(({ date, when, title, box }) => (
             <li key={date + title} className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 border-b border-line py-3 sm:grid-cols-[28px_7.5rem_minmax(0,1fr)]">
-              <Link href={`/projects/${box.slug}`} aria-label={box.name} title={box.name} className="stamp" style={{ background: box.colours.ground, color: box.colours.type }}>
+              <Link href={`/projects/${box.slug}`} title={box.name} className="stamp" style={{ background: box.colours.ground, color: box.colours.type }}>
                 {box.no}
+                <span className="sr-only"> {box.name}</span>
               </Link>
               <span className="text-soft max-sm:col-start-2">{when ?? formatDate(date).replace(` ${year}`, "")}</span>
               <span className="max-sm:col-start-2">

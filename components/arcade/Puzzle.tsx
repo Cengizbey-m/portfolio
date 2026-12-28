@@ -111,7 +111,8 @@ export function Puzzle() {
       buttons={
         <>
           {SIZES.map((size) => (
-            <button key={size} type="button" className="btn btn-small" onClick={() => start(size)} aria-label={`Shuffle ${size} by ${size}`}>
+            <button key={size} type="button" className="btn btn-small" onClick={() => start(size)}>
+              <span className="sr-only">Shuffle </span>
               {size} x {size}
             </button>
           ))}

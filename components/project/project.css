@@ -44,7 +44,7 @@
   background: var(--wall);
   color: var(--paper);
 }
-.opened-facts > div {
+.opened-facts > dl {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 3rem;
