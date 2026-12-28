@@ -2,6 +2,9 @@ import * as React from "react";
 import { cover, type Project } from "@/data/projects";
 import "./cover.css";
 
+/** A box is 62vw wide there. Phones have three pixels per point, and nobody can see the third, so this asks for less. */
+export const ON_A_PHONE = "(max-width: 767px) 48vw";
+
 /** The front of a box. */
 export function Cover({ slug, sizes, eager = false, alt = "", className }: { slug: string; sizes: string; eager?: boolean; alt?: string; className?: string }) {
   const { avif, webp } = cover(slug);
@@ -37,7 +40,7 @@ export function StandingBox({ project: { slug, name, no, drawing, colours } }: {
     <Moving slug={slug}>
       <div className="standing" style={{ "--type": colours.type } as React.CSSProperties}>
         <div className="standing-body">
-          <Cover slug={slug} sizes="(max-width: 767px) 62vw, 400px" eager alt={`The cover: ${drawing}`} className="box-front" />
+          <Cover slug={slug} sizes={`${ON_A_PHONE}, 400px`} eager alt={`The cover: ${drawing}`} className="box-front" />
           <Spine name={name} no={no} />
         </div>
       </div>

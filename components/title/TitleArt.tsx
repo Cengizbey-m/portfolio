@@ -38,17 +38,18 @@ export function TitleArt() {
           <rect key={i} className="title-late" x={x} y={y} width="4" height="6" style={{ animationDelay: `${1.2 + ((i * 7) % 28) * 0.22}s` }} />
         ))}
       </svg>
-      {/* eslint-disable-next-line @next/next/no-img-element -- two sizes are enough, and it must not wait for an optimizer */}
-      <img
-        className="title-me"
-        src="/art/portrait-1273.webp"
-        srcSet="/art/portrait-640.webp 640w, /art/portrait-1273.webp 1273w"
-        sizes="(max-width: 767px) 76vw, 84vh"
-        width={1273}
-        height={1513}
-        fetchPriority="high"
-        alt="Muhammed Cengiz as an ink drawing: hair in a bun, glasses, headphones around the neck, arms crossed in a red jacket."
-      />
+      {/* Printed by art/print.mjs in four sizes, so that it need not wait for an optimizer. */}
+      <picture>
+        <source type="image/avif" srcSet={[480, 640, 960, 1273].map((w) => `/art/portrait-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 767px) 76vw, 84vh" />
+        <img
+          className="title-me"
+          src="/art/portrait-640.webp"
+          width={1273}
+          height={1513}
+          fetchPriority="high"
+          alt="Muhammed Cengiz as an ink drawing: hair in a bun, glasses, headphones around the neck, arms crossed in a red jacket."
+        />
+      </picture>
       <Streetcar />
     </div>
   );

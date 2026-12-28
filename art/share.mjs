@@ -35,7 +35,7 @@ h1 span{display:block;width:max-content}
 </style>
 <div class="dots"></div><div class="disc"></div>
 <svg viewBox="0 0 1600 420"><path fill="#1d3853" d="${skyline.far}"/><path fill="${C.ink}" d="${skyline.tower + skyline.front}"/><path fill="${C.marigold}" d="${skyline.lights}"/></svg>
-<img src="${data("public/art/portrait-1273.webp", "image/webp")}">
+<img src="${data("art/portrait.png", "image/png")}">
 <h1><span style="font-stretch:78%">Muhammed</span><span style="font-stretch:134%">Cengiz</span></h1>
 <p class="by">Full-stack developer in Toronto</p>`;
 }
