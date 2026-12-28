@@ -55,7 +55,8 @@ export function Foot() {
             </li>
           </ul>
         </div>
-        <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line py-5 text-[0.875rem] text-soft">
+        <div className="wrap">
+          <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line py-5 text-[0.875rem] text-soft">
           <p>Drawn, written and built in Toronto. Type: Anybody and Albert Sans, both open source.</p>
           <p>
             Printed {formatDate(built)}
@@ -68,6 +69,7 @@ export function Foot() {
               </>
             ) : null}
           </p>
+          </div>
         </div>
       </div>
     </footer>

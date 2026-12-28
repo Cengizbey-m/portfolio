@@ -1,100 +1,63 @@
 "use client";
 
-const MUTE_KEY = "cengiz.muted.v1";
+import * as React from "react";
 
-let ctx: AudioContext | null = null;
-function getCtx(): AudioContext | null {
-  if (typeof window === "undefined") return null;
-  if (ctx) return ctx;
-  const Ctor =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return null;
-  ctx = new Ctor();
-  return ctx;
+const KEY = "cengiz.muted.v1";
+const CHANGE = "sound";
+
+let audio: AudioContext | undefined;
+
+/** Off until somebody switches it on. Nobody asked for a beep in an open-plan office. */
+function isOn() {
+  try {
+    return localStorage.getItem(KEY) === "0";
+  } catch {
+    return false;
+  }
 }
 
-export function isMuted(): boolean {
-  if (typeof window === "undefined") return true;
-  // Off until the visitor turns it on: only an explicit "0" means sound on.
-  // Nobody should get a click sound in an open-plan office they did not ask for.
-  return window.localStorage.getItem(MUTE_KEY) !== "0";
+export function setSound(on: boolean) {
+  try {
+    localStorage.setItem(KEY, on ? "0" : "1");
+  } catch {
+    return;
+  }
+  dispatchEvent(new Event(CHANGE));
+  if (on) sfx.unlock();
 }
 
-export function setMuted(value: boolean) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(MUTE_KEY, value ? "1" : "0");
-  window.dispatchEvent(new CustomEvent("sound:muted", { detail: { muted: value } }));
+function subscribe(tell: () => void) {
+  addEventListener(CHANGE, tell);
+  return () => removeEventListener(CHANGE, tell);
 }
 
-export function onMuteChange(handler: (muted: boolean) => void) {
-  if (typeof window === "undefined") return () => {};
-  const wrapped = (e: Event) => {
-    const detail = (e as CustomEvent<{ muted: boolean }>).detail;
-    handler(detail.muted);
-  };
-  window.addEventListener("sound:muted", wrapped);
-  return () => window.removeEventListener("sound:muted", wrapped);
-}
+export const useSound = () => React.useSyncExternalStore(subscribe, isOn, () => false);
 
-type Tone = {
-  freq: number;
-  duration: number;
-  type?: OscillatorType;
-  gain?: number;
-};
-
-function playTones(tones: Tone[]) {
-  if (isMuted()) return;
-  const audio = getCtx();
-  if (!audio) return;
-  if (audio.state === "suspended") audio.resume().catch(() => {});
-
-  let t = audio.currentTime;
-  for (const tone of tones) {
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    osc.type = tone.type ?? "sine";
-    osc.frequency.value = tone.freq;
-    const peak = tone.gain ?? 0.045;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(peak, t + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + tone.duration);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + tone.duration + 0.02);
-    t += tone.duration;
+/** Plays notes one after the other: [frequency in Hz, length in seconds]. */
+function play(shape: OscillatorType, ...notes: [number, number][]) {
+  if (!isOn()) return;
+  audio ??= new AudioContext();
+  void audio.resume();
+  let at = audio.currentTime;
+  for (const [frequency, length] of notes) {
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.type = shape;
+    tone.frequency.value = frequency;
+    volume.gain.setValueAtTime(0, at);
+    volume.gain.linearRampToValueAtTime(0.045, at + 0.01);
+    volume.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(at);
+    tone.stop(at + length + 0.02);
+    at += length;
   }
 }
 
 export const sfx = {
-  hover: () => playTones([{ freq: 660, duration: 0.05, type: "sine", gain: 0.02 }]),
-  click: () => playTones([{ freq: 880, duration: 0.06, type: "triangle", gain: 0.04 }]),
-  unlock: () =>
-    playTones([
-      { freq: 523.25, duration: 0.09, type: "triangle" },
-      { freq: 659.25, duration: 0.09, type: "triangle" },
-      { freq: 783.99, duration: 0.16, type: "triangle" },
-    ]),
-  notify: () =>
-    playTones([
-      { freq: 660, duration: 0.07, type: "sine" },
-      { freq: 990, duration: 0.1, type: "sine" },
-    ]),
-  konami: () =>
-    playTones([
-      { freq: 523.25, duration: 0.08, type: "square", gain: 0.05 },
-      { freq: 659.25, duration: 0.08, type: "square", gain: 0.05 },
-      { freq: 783.99, duration: 0.08, type: "square", gain: 0.05 },
-      { freq: 1046.5, duration: 0.18, type: "square", gain: 0.05 },
-    ]),
-  arcadeEat: () => playTones([{ freq: 1200, duration: 0.05, type: "square", gain: 0.04 }]),
-  tone: (freq: number, duration = 0.22) =>
-    playTones([{ freq, duration, type: "sine", gain: 0.05 }]),
-  arcadeOver: () =>
-    playTones([
-      { freq: 392, duration: 0.12, type: "sawtooth", gain: 0.05 },
-      { freq: 311.13, duration: 0.16, type: "sawtooth", gain: 0.05 },
-      { freq: 233.08, duration: 0.22, type: "sawtooth", gain: 0.05 },
-    ]),
+  move: () => play("sine", [660, 0.05]),
+  good: () => play("square", [1200, 0.05]),
+  over: () => play("sawtooth", [392, 0.12], [311, 0.16], [233, 0.22]),
+  unlock: () => play("triangle", [523, 0.09], [659, 0.09], [784, 0.16]),
+  tone: (frequency: number) => play("sine", [frequency, 0.22]),
 };

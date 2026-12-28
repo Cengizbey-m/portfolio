@@ -1,29 +1,23 @@
-"use client";
+const INKS = ["#e5482d", "#f2b134", "#6fbde4", "#f7ecd6", "#5fa05a", "#f4a9b8"];
 
-const COLORS = ["#66c0f4", "#b6c645", "#e1ad21", "#ffffff", "#a679db", "#5c7e10"];
-
-export function fireConfetti(count = 80) {
-  if (typeof document === "undefined") return;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-
-  const root = document.createElement("div");
-  root.setAttribute("aria-hidden", "true");
-  root.style.position = "fixed";
-  root.style.inset = "0";
-  root.style.pointerEvents = "none";
-  root.style.zIndex = "9999";
-  document.body.appendChild(root);
-
-  for (let i = 0; i < count; i++) {
-    const el = document.createElement("span");
-    el.className = "confetti-piece";
-    el.style.left = `${Math.random() * 100}vw`;
-    el.style.background = COLORS[i % COLORS.length];
-    el.style.transform = `translateY(-10vh) rotate(${Math.random() * 360}deg)`;
-    el.style.animationDelay = `${Math.random() * 0.4}s`;
-    el.style.animationDuration = `${2 + Math.random() * 1.6}s`;
-    root.appendChild(el);
-  }
-
-  setTimeout(() => root.remove(), 4000);
+/** Paper in the inks of the covers, once, and only for people who like movement. */
+export function confetti(pieces = 90) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sky = document.createElement("div");
+  sky.setAttribute("aria-hidden", "true");
+  sky.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60";
+  document.body.append(sky);
+  const falls = Array.from({ length: pieces }, (_, i) => {
+    const piece = document.createElement("i");
+    piece.style.cssText = `position:absolute;top:-24px;left:${Math.random() * 100}%;width:9px;height:15px;background:${INKS[i % INKS.length]}`;
+    sky.append(piece);
+    const turn = 360 + Math.random() * 720;
+    return piece.animate([{ transform: "none" }, { transform: `translate(${Math.random() * 120 - 60}px, 106vh) rotate(${turn}deg)` }], {
+      duration: 1900 + Math.random() * 1500,
+      delay: Math.random() * 500,
+      easing: "cubic-bezier(0.3, 0.2, 0.7, 1)",
+      fill: "both",
+    }).finished;
+  });
+  void Promise.all(falls).then(() => sky.remove());
 }
