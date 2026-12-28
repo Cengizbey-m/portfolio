@@ -1,68 +1,45 @@
 "use client";
 
-const STORAGE_KEY = "cengiz.achievements.v1";
-const EVENT_NAME = "achievement:unlocked";
+import * as React from "react";
 
-export type AchievementUnlockEvent = {
-  id: string;
-  at: number;
-  /** Recorded, but no toast or sound. Used for page visits. */
-  silent?: boolean;
-};
+const KEY = "cengiz.achievements.v1";
+const NEWS = "achievement";
 
-function read(): Record<string, number> {
-  if (typeof window === "undefined") return {};
+/** Achievement ids and when each one was won. Nothing leaves the browser. */
+type Won = Record<string, number>;
+
+const NONE: Won = {};
+let cache: { raw: string | null; won: Won } = { raw: null, won: NONE };
+
+function read(): Won {
+  let raw: string | null = null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    raw = localStorage.getItem(KEY);
+    if (raw !== cache.raw) cache = { raw, won: raw ? JSON.parse(raw) : NONE };
   } catch {
-    return {};
+    cache = { raw, won: NONE }; // no storage, or something in it that is not ours
   }
+  return cache.won;
 }
 
-function write(map: Record<string, number>) {
-  if (typeof window === "undefined") return;
+/** Does nothing if it was won before. */
+export function unlock(id: string) {
+  const won = read();
+  if (won[id]) return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    localStorage.setItem(KEY, JSON.stringify({ ...won, [id]: Date.now() }));
   } catch {
-    /* ignore */
+    // Then it is only announced.
   }
+  dispatchEvent(new CustomEvent(NEWS, { detail: id }));
 }
 
-export function getUnlocked(): Record<string, number> {
-  return read();
+export function onUnlock(tell: (id: string) => void) {
+  const hear = (e: Event) => tell((e as CustomEvent<string>).detail);
+  addEventListener(NEWS, hear);
+  return () => removeEventListener(NEWS, hear);
 }
 
-export function isUnlocked(id: string): boolean {
-  return Boolean(read()[id]);
-}
-
-export function unlock(id: string, options: { silent?: boolean } = {}): boolean {
-  if (typeof window === "undefined") return false;
-  const map = read();
-  if (map[id]) return false;
-  map[id] = Date.now();
-  write(map);
-  window.dispatchEvent(
-    new CustomEvent<AchievementUnlockEvent>(EVENT_NAME, {
-      detail: { id, at: map[id], silent: options.silent },
-    })
-  );
-  return true;
-}
-
-export function resetAll() {
-  if (typeof window === "undefined") return;
-  window.localStorage.removeItem(STORAGE_KEY);
-  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { id: "__reset__", at: Date.now() } }));
-}
-
-export function onUnlock(handler: (e: AchievementUnlockEvent) => void) {
-  if (typeof window === "undefined") return () => {};
-  const wrapped = (evt: Event) => {
-    const e = evt as CustomEvent<AchievementUnlockEvent>;
-    handler(e.detail);
-  };
-  window.addEventListener(EVENT_NAME, wrapped);
-  return () => window.removeEventListener(EVENT_NAME, wrapped);
+export function useWon(): Won {
+  return React.useSyncExternalStore(onUnlock, read, () => NONE);
 }

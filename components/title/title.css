@@ -1,0 +1,290 @@
+.title {
+  --sky: #16293f;
+  --dot: #1f3d5a;
+  --disc: #f3e2bd;
+  --far: #1d3853;
+  --marker: var(--marigold);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+}
+.light .title {
+  --sky: #79c3e8;
+  --dot: #cfe5ea;
+  --disc: #f2b134;
+  --far: #4f9fcb;
+  --marker: var(--brick);
+}
+
+/* ------------------------------------------------------------------ words */
+
+.title-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.title-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--name);
+  line-height: 0.84;
+  text-transform: uppercase;
+  text-shadow: 0.045em 0.045em 0 var(--misprint);
+}
+/* Two names of the same width, like on a marquee. */
+.title-name span {
+  display: block;
+  width: max-content;
+}
+.title-name span:first-child {
+  font-stretch: 78%;
+}
+.title-name span:last-child {
+  font-stretch: 134%;
+}
+.title-role {
+  font: 800 1.5rem/1.15 var(--font-display);
+  font-stretch: 104%;
+}
+.title-pitch {
+  margin-top: 0.5rem;
+  max-width: 27.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.title-menu {
+  font: 900 1.75rem/1 var(--font-display);
+  font-stretch: 96%;
+  text-transform: uppercase;
+}
+.title-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: max-content;
+  min-height: 44px;
+  padding-left: 2.25rem;
+}
+.title-menu small {
+  font: 500 1rem/1.2 var(--font-sans);
+  text-transform: none;
+  opacity: 0;
+}
+/* The marker stands at the entry that is pointed at, and at the first one when none is. */
+.title-menu a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  background: var(--marker);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+}
+.title-menu a:is(:hover, :focus-visible),
+.title-menu:not(:has(a:is(:hover, :focus-visible))) li:first-child a {
+  color: var(--marker);
+}
+.title-menu a:is(:hover, :focus-visible)::before,
+.title-menu:not(:has(a:is(:hover, :focus-visible))) li:first-child a::before,
+.title-menu a:is(:hover, :focus-visible) small,
+.title-menu:not(:has(a:is(:hover, :focus-visible))) li:first-child small {
+  opacity: 1;
+}
+.title-menu small {
+  color: var(--text);
+}
+.title-menu a:focus-visible {
+  outline-offset: 0;
+}
+
+/* ---------------------------------------------------------------- picture */
+
+.title-art {
+  --x: 0;
+  --y: 0;
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  pointer-events: none;
+}
+.title-dots {
+  position: absolute;
+  inset: 32% 0 0;
+  background: radial-gradient(circle, var(--dot) 38%, transparent calc(38% + 1px)) 0 0 / 14px 14px;
+  mask: linear-gradient(transparent, #000 92%);
+}
+.title-disc {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--disc);
+  translate: calc(var(--x) * 10px) calc(var(--y) * 6px);
+}
+.title-city {
+  position: absolute;
+  overflow: visible;
+  translate: calc(var(--x) * -14px) 0;
+}
+.title-far {
+  fill: var(--far);
+}
+.title-near {
+  fill: var(--wall);
+}
+.title-lights,
+.title-late {
+  fill: var(--marigold);
+}
+.light .title :is(.title-lights, .title-late) {
+  fill: #2c5676;
+}
+.title-late {
+  animation: come-home 0.12s linear both;
+}
+.light .title-late {
+  animation: none;
+}
+@keyframes come-home {
+  from {
+    opacity: 0;
+  }
+}
+.title-me {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  translate: calc(var(--x) * -30px) calc(var(--y) * -8px);
+}
+.title-tram {
+  position: absolute;
+  bottom: -2px;
+  width: 300px;
+  left: 6%;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .title-tram {
+      left: 0;
+      animation: drive linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+    .title-disc {
+      animation: set linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+  }
+}
+@keyframes drive {
+  from {
+    transform: translateX(-260px);
+  }
+  to {
+    transform: translateX(105vw);
+  }
+}
+@keyframes set {
+  to {
+    transform: translateY(38%);
+  }
+}
+
+/* ----------------------------------------------------- phones, held upright */
+
+@media (max-width: 767px) {
+  .title {
+    --name: min(17vw, 8rem);
+    --picture: 88vw;
+    background: linear-gradient(var(--sky) 20rem, var(--wall) 20rem);
+  }
+  .title-art {
+    bottom: auto;
+    height: calc(var(--bar) + 1.25rem + var(--name) * 1.68 + var(--picture));
+    background: var(--sky);
+  }
+  .title-name {
+    padding-top: 1.25rem;
+  }
+  .title-below {
+    margin-top: calc(var(--picture) + 1.5rem);
+    padding-bottom: 2.5rem;
+    color: var(--paper);
+  }
+  .title-menu {
+    --marker: var(--marigold);
+    margin-top: 1.25rem;
+  }
+  .title-menu small {
+    display: none;
+  }
+  .title-disc {
+    width: 82vw;
+    right: -9vw;
+    bottom: 4vw;
+  }
+  .title-city {
+    left: -78vw;
+    bottom: -1px;
+    width: 230vw;
+    height: 60.4vw;
+  }
+  .title-me {
+    width: 76vw;
+    right: -7vw;
+    bottom: -10vw;
+  }
+  .title-tram {
+    width: 180px;
+  }
+}
+
+/* ----------------------------------------------------------- wider screens */
+
+@media (min-width: 768px) {
+  .title {
+    --u: clamp(600px, 100svh, 960px);
+    --name: min(9.2vw, var(--u) * 0.165);
+    min-height: var(--u);
+  }
+  .title-copy {
+    min-height: calc(var(--u) - var(--bar));
+    justify-content: center;
+    padding-bottom: calc(var(--u) * 0.1);
+  }
+  .title-role {
+    margin-top: calc(var(--u) * 0.035);
+    font-size: clamp(1.25rem, var(--u) * 0.032, 1.75rem);
+  }
+  .title-menu {
+    margin-top: calc(var(--u) * 0.026);
+    font-size: clamp(1.5rem, var(--u) * 0.036, 2rem);
+  }
+  .title-disc {
+    width: calc(var(--u) * 0.8);
+    right: calc(var(--u) * 0.02);
+    top: calc(var(--u) * 0.1);
+  }
+  .title-city {
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: max(26.3vw, 270px);
+  }
+  .title-me {
+    width: calc(var(--u) * 0.8);
+    right: calc(var(--u) * -0.09);
+    bottom: calc(var(--u) * -0.09);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .title-me {
+    right: calc(var(--u) * -0.3);
+  }
+  .title-disc {
+    right: calc(var(--u) * -0.22);
+  }
+}

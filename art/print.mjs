@@ -3,6 +3,7 @@
 // texture once, sharp packs the result, and the site only ever serves pictures.
 import { chromium } from "@playwright/test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { page } from "./press.mjs";
 
@@ -26,8 +27,12 @@ for (const name of names) {
     png = await tab.screenshot({ type: "png" });
     inner = "data:image/png;base64," + png.toString("base64");
   }
-  const file = new URL(`../public/covers/${cover.slug}.webp`, here);
-  await sharp(png).resize(960, 1440).webp({ quality: 80, effort: 6 }).toFile(file.pathname.replace(/^\/([A-Z]:)/, "$1"));
-  console.log(cover.slug, Math.round(statSync(file).size / 1024) + " KB");
+  const sizes = [];
+  for (const width of [320, 640, 960]) {
+    const file = new URL(`../public/covers/${cover.slug}-${width}.webp`, here);
+    await sharp(png).resize(width).webp({ quality: 80, effort: 6 }).toFile(fileURLToPath(file));
+    sizes.push(Math.round(statSync(file).size / 1024) + " KB");
+  }
+  console.log(cover.slug, sizes.join(", "));
 }
 await browser.close();

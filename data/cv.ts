@@ -1,48 +1,64 @@
-/** Real bio, education, and credentials. Shared by the profile, about page, and resume. */
+/** Work, school and certificates. The resume has its own wording in data/resume.ts. */
 
-export const bio = [
-  "I'm Muhammed Cengiz, a full-stack developer in the Greater Toronto Area. I graduated from Sheridan College in August 2026 with a diploma in Software Development and Network Engineering, where my capstone team's product was ranked first out of more than fifty projects at the year-end showcase.",
-  "Most of what I know came from shipping things people actually use. I built and still maintain a booking and payments platform for a transportation business with a 1.7M-follower audience, where real customers pay through Stripe every week. I designed and launched Bloom, a cloud-synced planner with Google sign-in and offline support. I also built and maintain the website for Puuffy, a bakery on Spadina that needed its first real web presence.",
-  "Two projects are public so you can read every line: Cited, an AI agent for Canadian compliance law that checks its own citations before it answers, and LANdlord, a gaming lounge system whose CI deploys it to Kubernetes and rolls back a broken release. I built both in December 2026 with Claude Code as a coding assistant, and the READMEs say so.",
-  "The work I like most is owning a feature from the database up: designing the schema, writing the API, building the interface, and shipping it. My networking and security coursework means I understand the layer underneath the app, which helps when something fails in production and the cause sits below the code.",
-  "I'm a Canadian permanent resident, so there's no sponsorship or work-permit paperwork involved. I'm looking for a full-time software developer role on a team where code review is normal and I can keep getting better.",
-];
-
-/** Short version for tight spaces (store page, meta descriptions, resume summary). */
-export const bioShort =
-  "Full-stack developer in the GTA. Sheridan SDNE graduate whose capstone ranked #1 of 50+ at the 2026 showcase. I ship production web apps: a live booking and payments platform for a brand with a 1.7M-follower audience, and Bloom, a cloud-synced planner. Canadian permanent resident.";
-
-export const education = {
-  school: "Sheridan College",
-  program: "Software Development & Network Engineering (SDNE)",
-  credential: "Advanced Diploma",
-  /** Full credential name as it appears on the transcript. */
-  credentialFull:
-    "Advanced Diploma, Computer Systems Technology, Software Development & Network Engineering",
-  location: "Oakville, ON",
-  grad: "August 2026",
-  status: "Graduated",
-  honours: [
-    "Capstone ranked #1 of 50+ projects at the 2026 capstone showcase",
-    "Year-long capstone graded 97/100 in the final term, 94/100 at the prototype stage",
-  ],
-  coursework: [
-    "AI & Machine Learning with Python (PROG25211)",
-    "iOS Application Development · Advanced iOS (PROG31632 / PROG39856)",
-    ".NET / C# Technologies · Advanced .NET Server-Side (PROG32356 / PROG36944)",
-    "Hybrid Mobile Apps with Next.js (SYST35300)",
-    "Cloud Systems · Cloud-Enabled Networks (SYST35144 / TELE20483)",
-    "Database Design & Implementation · Database Management (DBAS27198 / DBAS32100)",
-    "Enterprise Java Development (PROG32758) · Data Structures in C (PROG20799)",
-    "Linux/UNIX Operating Systems (SYST13416) · Computer & Network Security (INFO24178)",
-    "Software Process Management · Systems Development Methodologies (SYST38634 / SYST28951)",
-    "Capstone Prototype + Project (INFO34049 / INFO39014)",
-  ],
+export type Post = {
+  where: string;
+  as: string;
+  when: string;
+  place: string;
+  what: string;
+  /** The box that tells the rest. */
+  slug: string;
 };
 
-export const certificates = [
-  "AWS Academy Graduate, Cloud Developing (2025)",
-  "CCNA IP Addressing & Subnetting (2023)",
-  "IPv6 Fundamentals, APNIC (2023)",
-  "Cisco Introduction to Cybersecurity (2023)",
+export const experience: Post[] = [
+  {
+    where: "TheTripMan",
+    as: "Full-Stack Developer",
+    when: "Aug 2025 to now",
+    place: "Remote, Ontario",
+    what: "The only engineer of the booking and payments platform behind thetripman.com. I built it, I deploy it, and I am the one they call when something is off.",
+    slug: "thetripman",
+  },
+  {
+    where: "Puuffy Bakery & Ice Cream",
+    as: "Web Developer",
+    when: "May 2026 to now",
+    place: "Toronto",
+    what: "Built the shop's first website before it opened, relaunched it for the opening, and keep it running since.",
+    slug: "puffy",
+  },
+  {
+    where: "Sheridan College",
+    as: "Advanced Diploma, Software Development and Network Engineering",
+    when: "Finished Aug 2026",
+    place: "Oakville",
+    what: "Three years of software with the network underneath. My capstone team placed first of more than fifty.",
+    slug: "capstone-ai-finance",
+  },
 ];
+
+export const coursework = [
+  "AI and Machine Learning with Python",
+  "Database Design, Database Management",
+  ".NET and C#, Advanced .NET",
+  "Enterprise Java, Data Structures in C",
+  "iOS and Advanced iOS",
+  "Cloud Systems, Cloud-Enabled Networks",
+  "Linux and UNIX, Computer and Network Security",
+  "3D Game Development",
+];
+
+export const certificates = [
+  { name: "AWS Academy Graduate, Cloud Developing", year: "2025" },
+  { name: "CCNA IP Addressing and Subnetting", year: "2023" },
+  { name: "IPv6 Fundamentals, APNIC", year: "2023" },
+  { name: "Introduction to Cybersecurity, Cisco", year: "2023" },
+];
+
+/** Word for word from a signed letter that can be shown on request. Only real, verifiable words go here. */
+export const quote = {
+  words:
+    "Mr. Cengiz has consistently demonstrated a high level of technical expertise, professionalism, reliability, and commitment. His contributions have been valuable to the continued operation and growth of our platform.",
+  who: "Bekir Ozel",
+  what: "Owner of TheTripMan and Trvoo, in a signed letter from July 2026",
+};

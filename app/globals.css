@@ -1,534 +1,353 @@
 @import "tailwindcss";
 
-/* next-themes puts .light on <html>; `light:` utilities target it. */
+/* The site has two prints of every page: night, which is the default, and day, with .light on <html> (lib/sky.ts). */
 @custom-variant light (&:where(.light, .light *));
 
-/* Tailwind v4 theme tokens: the Steam store palette, matched to the real thing */
+/* ------------------------------------------------------------------ inks */
+
 :root {
-  /* Steam's face is Motiva Sans, which is commercial. Albert Sans (OFL), loaded
-     with next/font in app/layout.tsx, is the closest open match. */
-  --font-steam: var(--font-albert), Arial, Helvetica, sans-serif;
+  color-scheme: dark;
+  --bar: 64px;
 
-  --background: 213 35% 16%; /* #1b2838, the store page */
-  --foreground: 206 26% 82%; /* #c6d4df, body text */
+  /* What the covers are printed with (art/press.mjs). These never change. */
+  --ink: #0f1b2d;
+  --paper: #f7ecd6;
+  --tomato: #e5482d;
+  --brick: #a92f1d;
+  --marigold: #f2b134;
 
-  --card: 214 34% 13%; /* #16202d */
-  --card-foreground: 206 26% 82%;
-
-  --muted: 213 28% 20%; /* ~#223244 */
-  --muted-foreground: 208 8% 59%; /* #8f98a0 */
-  --subtle-foreground: 210 8% 70%; /* #acb2b8, Steam's lighter grey */
-
-  --border: 211 30% 23%; /* ~#2a3f55, Steam keeps edges quiet */
-  --ring: 202 86% 68%; /* #66c0f4 */
-
-  --primary: 206 83% 68%; /* accent */
-  --primary-foreground: 214 55% 9%;
-
-  --secondary: 212 28% 22%;
-  --secondary-foreground: 206 28% 83%;
-
-  /* Extra Steam-ish tokens used via utility classes */
-  --steam-topbar: 222 18% 11%; /* #171a21, the global header */
-  --steam-panel: 213 33% 16%;
-  --steam-panel-2: 212 28% 22%;
-  --steam-link: 202 86% 68%; /* #66c0f4 */
-  --steam-accent: 207 100% 55%; /* #1a9fff, active tab in the client */
-  --steam-green: 86 53% 44%; /* online / available */
-  --steam-green-soft: 86 40% 56%;
-  --steam-gold: 41 78% 51%; /* achievements / badges */
-  --steam-orange: 22 90% 55%; /* alerts / sales */
-  --steam-purple: 269 64% 62%; /* rare items */
-  --steam-red: 0 80% 62%;
-
-  /* Topbar-specific text colors (so Light mode remains readable) */
-  --steam-topbar-foreground: 206 28% 83%;
-  --steam-topbar-muted: 210 10% 75%;
+  /* What they are used for. These change with the light. */
+  --ground: #16293f;
+  --wall: #0b1522; /* the front row of the skyline, the shelf, the end of the page */
+  --sheet: #1e3752;
+  --line: rgb(247 236 214 / 0.18);
+  --text: #f7ecd6;
+  --soft: #b9cbd9;
+  --accent: #f2b134;
+  --misprint: #e5482d; /* the second ink behind big type, a little out of place */
 }
 
-/* Optional "light" theme (still Steam flavored) */
 .light {
-  --background: 210 33% 96%;
-  --foreground: 220 20% 14%;
+  color-scheme: light;
+  --ground: #f7ecd6;
+  --wall: #143049;
+  --sheet: #fff8e9;
+  --line: rgb(15 27 45 / 0.2);
+  --text: #0f1b2d;
+  --soft: #3f4f62;
+  --accent: #a92f1d;
+  --misprint: #f2b134;
+}
 
-  --card: 0 0% 100%;
-  --card-foreground: 220 20% 14%;
-
-  --muted: 215 25% 92%;
-  /* Text tokens are dark enough for 4.5:1 on every light surface the site
-     uses (white, #f1f5f8, #e6eaf0), checked Dec 2026. */
-  --muted-foreground: 220 11% 38%;
-  --subtle-foreground: 220 14% 30%;
-
-  --border: 215 20% 85%;
-  --ring: 206 83% 48%;
-
-  --primary: 206 83% 48%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 215 25% 92%;
-  --secondary-foreground: 220 20% 14%;
-
-  /* Keep the Steam topbar dark even in Light mode */
-  --steam-topbar: 220 20% 18%;
-  --steam-panel: 0 0% 100%;
-  --steam-panel-2: 215 25% 92%;
-  --steam-link: 206 85% 35%;
-  --steam-green: 86 60% 25%;
-  --steam-green-soft: 86 40% 46%;
-  --steam-gold: 35 90% 28%;
-  --steam-orange: 22 90% 48%;
-  --steam-purple: 269 64% 52%;
-  --steam-red: 0 73% 42%;
-
-  /* Topbar-specific text colors for contrast on dark topbar */
-  --steam-topbar-foreground: 0 0% 98%;
-  --steam-topbar-muted: 210 10% 86%;
+/* Part of a page in fixed colours, whatever the light is. */
+.on-wall {
+  --ground: var(--wall);
+  --sheet: rgb(247 236 214 / 0.08);
+  --line: rgb(247 236 214 / 0.2);
+  --text: #f7ecd6;
+  --soft: #b9cbd9;
+  --accent: #f2b134;
+  --misprint: #e5482d;
+  background: var(--wall);
+  color: var(--text);
 }
 
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-subtle-foreground: hsl(var(--subtle-foreground));
-  --color-border: hsl(var(--border));
-  --color-ring: hsl(var(--ring));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-ground: var(--ground);
+  --color-wall: var(--wall);
+  --color-sheet: var(--sheet);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-tomato: var(--tomato);
+  --color-marigold: var(--marigold);
 
-  --font-sans: var(--font-steam);
-  /* System monospace: no web font download for a few labels and game scores. */
+  --font-sans: var(--font-albert), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-anybody), Impact, "Arial Black", sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, monospace;
 }
 
-body {
-  background: theme(--color-background);
-  color: theme(--color-foreground);
-  /* Room for the fixed status bar (44px) after the footer. This only works
-     while body grows with the page: an old "html, body { height: 100% }" kept
-     body one screen tall, the padding landed under the first screen, and the
-     bar covered the footer's last lines (fixed Dec 2026). */
-  padding-bottom: 44px;
+/* ------------------------------------------------------------------ type */
+
+html {
+  scroll-padding-top: calc(var(--bar) + 16px);
+  scrollbar-color: var(--soft) transparent;
 }
 
-/* Smooth fonts + nicer selection */
-* {
-  text-rendering: geometricPrecision;
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 ::selection {
-  background: color-mix(in oklab, theme(--color-foreground) 18%, transparent);
+  background: var(--marigold);
+  color: var(--ink);
 }
 
-/* A consistent max-width wrapper utility */
-.container-max {
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 96%;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: clamp(2.75rem, 7.2vw, 6rem);
+  text-shadow: 0.045em 0.045em 0 var(--misprint);
+}
+.h2 {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+.h3 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.lead {
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.wrap {
   width: 100%;
-  max-width: 72rem;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
 }
 
-/* The store background: the blue wash at the top of every Steam page that
-   settles into flat #1b2838 further down. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -50;
+.section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* The number of a box, in its colours. */
+.stamp {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(247 236 214 / 0.35);
+  font: 900 0.9375rem/1 var(--font-display);
+  transition: translate 140ms ease-out;
+}
+.stamp:hover {
+  translate: 0 -3px;
+}
+
+.quote {
   background:
-    radial-gradient(ellipse 1400px 620px at 50% -120px, rgba(42, 71, 94, 0.95), transparent 70%),
-    theme(--color-background);
-}
-.light body::before {
-  background: theme(--color-background);
+    radial-gradient(circle, rgb(200 121 26 / 0.55) 22%, transparent calc(22% + 0.7px)) 0 0 / 11px 11px,
+    var(--marigold);
+  color: var(--ink);
 }
 
-.steam-container {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  text-decoration-thickness: 3px;
 }
 
-/* Wider container for library/store pages */
-.steam-container-wide {
-  width: 100%;
-  max-width: 90rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
+/* --------------------------------------------------------------- buttons */
+
+/* Pressing one prints it: under the pointer the second ink shows, and it goes flat when it is pushed. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 1.1;
+  text-align: center;
+  background: var(--btn, var(--marigold));
+  color: var(--btn-type, var(--ink));
+  transition:
+    translate 140ms ease-out,
+    box-shadow 140ms ease-out;
+}
+.btn:hover {
+  translate: -3px -3px;
+  box-shadow: 6px 6px 0 var(--btn-shade, var(--tomato));
+}
+.btn:active {
+  translate: 0 0;
+  box-shadow: 0 0 0 var(--btn-shade, var(--tomato));
+}
+.btn-line {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+.btn-line:hover {
+  background: var(--text);
+  color: var(--ground);
+  box-shadow: 6px 6px 0 var(--btn-shade, var(--tomato));
+}
+.btn-small {
+  min-height: 40px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.9375rem;
+}
+.btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-/* Simple line clamping helpers */
-.clamp-2,
-.clamp-3,
-.clamp-4 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
-.clamp-2 { -webkit-line-clamp: 2; }
-.clamp-3 { -webkit-line-clamp: 3; }
-.clamp-4 { -webkit-line-clamp: 4; }
 
-/* Online/offline status dot */
-.status-dot {
-  display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 9999px;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3);
+.sheet {
+  border-radius: 3px;
+  background: var(--sheet);
 }
-.status-dot--online { background: hsl(var(--steam-green)); box-shadow: 0 0 8px hsl(var(--steam-green) / 0.7), 0 0 0 2px rgba(0,0,0,0.3); }
-.status-dot--offline { background: hsl(var(--muted-foreground)); }
-.status-dot--away { background: hsl(var(--steam-gold)); }
-.status-dot--busy { background: hsl(var(--steam-red)); }
-.status-dot--in-game { background: hsl(var(--steam-green-soft)); box-shadow: 0 0 10px hsl(var(--steam-green-soft) / 0.6), 0 0 0 2px rgba(0,0,0,0.3); }
 
-/* Pulsing notification dot */
-.pulse-dot {
-  position: relative;
+/* ----------------------------------------------------------------- frame */
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  translate: 0 -200%;
 }
-.pulse-dot::after {
+.skip:focus {
+  translate: 0 0;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar);
+  color: var(--text);
+}
+/* Over the first screen the bar has no ground of its own. It gets one as soon as something scrolls below it. */
+.bar::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  background: hsl(var(--steam-green));
-  opacity: 0.7;
-  animation: pulse-ring 1.6s ease-out infinite;
+  inset: 0;
   z-index: -1;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
 }
-@keyframes pulse-ring {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  80% { transform: scale(2.2); opacity: 0; }
-  100% { transform: scale(2.2); opacity: 0; }
+@supports (animation-timeline: scroll()) {
+  .bar::before {
+    animation: arrive linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
 }
-
-/* Steam-style glowing link */
-.steam-link {
-  color: hsl(var(--steam-link));
-  transition: color 150ms, text-shadow 150ms;
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
 }
-.steam-link:hover {
-  color: white;
-  text-shadow: 0 0 8px hsl(var(--steam-link) / 0.6);
-}
-
-/* Achievement toast slide-in */
-@keyframes achievement-slide {
-  0% { transform: translateX(110%); opacity: 0; }
-  10% { transform: translateX(0); opacity: 1; }
-  85% { transform: translateX(0); opacity: 1; }
-  100% { transform: translateX(110%); opacity: 0; }
-}
-.achievement-toast {
-  animation: achievement-slide 5s ease-in-out forwards;
-}
-
-/* Confetti particle */
-@keyframes confetti-fall {
-  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-}
-.confetti-piece {
-  position: fixed;
-  top: 0;
-  width: 8px;
-  height: 14px;
-  z-index: 9999;
-  pointer-events: none;
-  animation: confetti-fall 3s linear forwards;
-}
-
-/* Counter pop */
-@keyframes count-pop {
-  0% { transform: scale(0.85); opacity: 0; }
-  60% { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-.count-pop { animation: count-pop 0.6s ease-out backwards; }
-
-/* Marquee for download bar */
-@keyframes marquee {
-  0% { background-position: 0 0; }
-  100% { background-position: 40px 0; }
-}
-.download-bar {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    hsl(var(--steam-link) / 0.85) 0 10px,
-    hsl(var(--steam-link) / 0.55) 10px 20px
-  );
-  background-size: 40px 100%;
-  animation: marquee 1.2s linear infinite;
-}
-
-/* Game-card hover lift */
-.game-card {
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-}
-.game-card:hover {
-  transform: translateY(-2px);
-  border-color: hsl(var(--steam-link) / 0.5);
-  box-shadow: 0 12px 28px -10px hsl(var(--steam-link) / 0.35), inset 0 1px 0 0 rgba(255,255,255,0.08);
-}
-
-/* Steam-style scrollbar inside library list */
-.steam-scroll::-webkit-scrollbar { width: 8px; }
-.steam-scroll::-webkit-scrollbar-track { background: transparent; }
-.steam-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--steam-link) / 0.3);
-  border-radius: 4px;
-}
-.steam-scroll::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.6); }
-
-/* ============================================================
-   Reusable Steam UI utilities (premium panel system)
-   ============================================================ */
-
-/* Page-level scrollbar to match the Steam vibe */
-html { scrollbar-color: hsl(var(--steam-link) / 0.35) transparent; }
-body::-webkit-scrollbar { width: 12px; }
-body::-webkit-scrollbar-thumb {
-  background: hsl(var(--steam-link) / 0.28);
-  border: 3px solid transparent;
-  background-clip: padding-box;
-  border-radius: 999px;
-}
-body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); background-clip: padding-box; }
-
-/* Crisp, consistent focus ring everywhere */
-:where(a, button, [role="button"], input, textarea, select):focus-visible {
-  outline: 2px solid hsl(var(--steam-link) / 0.8);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* The core panel surface. Use instead of repeating the inline gradient. */
-/* Steam corners are nearly square and its surfaces are dark glass, not cards. */
-.panel {
-  border: 1px solid rgba(0, 0, 0, 0.35);
-  border-radius: 3px;
-  background:
-    linear-gradient(180deg, rgba(42, 71, 94, 0.35), transparent 120px),
-    rgba(16, 24, 34, 0.78);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
-}
-.panel-strong {
-  background:
-    linear-gradient(180deg, rgba(42, 71, 94, 0.55), transparent 160px),
-    rgba(16, 24, 34, 0.85);
-}
-.light .panel,
-.light .panel-strong {
-  border-color: hsl(var(--border));
-  background: hsl(var(--steam-panel));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-/* Inset sub-surface inside a panel */
-.inset {
-  border: 0;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.22);
-}
-.light .inset {
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--muted));
-}
-
-/* Small section label. Plain case: the tracked-caps eyebrow is a template tell. */
-.eyebrow {
-  font-size: 12px;
-  font-weight: 400;
-  color: #8f98a0;
-}
-.light .eyebrow {
-  color: hsl(var(--muted-foreground));
-}
-
-/* Accent bar used next to headings */
-/* Steam has no glowing pills beside its headings. */
-.accent-bar {
-  display: none;
-}
-
-/* Pill links (GitHub / LinkedIn / Resume etc.) */
-.link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 0.375rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(0 0% 100% / 0.05);
-  padding: 0.5rem 0.85rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-  transition: background 150ms, border-color 150ms, transform 150ms;
-}
-.link-pill:hover {
-  background: hsl(var(--steam-link) / 0.14);
-  border-color: hsl(var(--steam-link) / 0.5);
-  transform: translateY(-1px);
-}
-
-/* Hover lift used on game / project tiles (kept name for compatibility) */
-.game-card {
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-}
-.game-card:hover {
-  transform: translateY(-3px);
-  border-color: hsl(var(--steam-link) / 0.55);
-  box-shadow: 0 16px 34px -12px hsl(var(--steam-link) / 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-}
-
-
-/* Marquee row for skill chips */
-.chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-/* ============================================================
-   Steam UI primitives
-   ============================================================ */
-
-/* The green "Install Steam" / "Add to Cart" button */
-.steam-btn-green {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border-radius: 2px;
-  padding: 0 14px;
-  /* Steam's own #d2efa9 on #75b022 is about 2.5:1. White on a deeper green keeps
-     the look and stays above 4.5:1 across the whole button. */
-  color: #fff;
-  background: linear-gradient(to right, #568018 5%, #426612 95%);
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.15);
-  transition: color 120ms;
-}
-.steam-btn-green:hover {
-  color: #fff;
-  background: linear-gradient(to right, #5e8a1a 5%, #4a7016 95%);
-}
-
-/* The blue "Play" button */
-.steam-btn-blue {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border-radius: 2px;
-  padding: 0 14px;
-  color: #fff;
-  background: linear-gradient(to right, #2878cc 5%, #1a44c2 95%);
-}
-.steam-btn-blue:hover {
-  background: linear-gradient(to right, #2f80d4 5%, #1f4ccc 95%);
-}
-
-/* The store's quiet secondary button: tinted blue, fills in on hover */
-.steam-btn-soft {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border-radius: 2px;
-  padding: 0 14px;
-  color: #67c1f5;
-  background: rgba(103, 193, 245, 0.2);
-  transition: color 120ms;
-}
-.steam-btn-soft:hover {
-  color: #fff;
-  background: linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%);
-}
-.light .steam-btn-soft {
-  color: hsl(var(--steam-link));
-  background: hsl(var(--steam-link) / 0.12);
-}
-
-/* User tags on a store page */
-.steam-tag {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 2px;
-  padding: 2px 7px;
-  font-size: 12px;
-  line-height: 19px;
-  color: #67c1f5;
-  background: rgba(103, 193, 245, 0.2);
+.bar-name {
+  font-size: 1.125rem;
   white-space: nowrap;
 }
-.light .steam-tag {
-  color: hsl(var(--steam-link));
-  background: hsl(var(--steam-link) / 0.12);
+/* On the title screen the name is already there, large. The small one comes when it has gone. */
+@supports (animation-timeline: scroll()) {
+  body:has(.title) .bar-name {
+    animation: arrive linear both;
+    animation-timeline: scroll();
+    animation-range: 220px 320px;
+  }
+  body:has(.title) .bar-name:focus-visible {
+    animation: none;
+  }
+}
+.bar-link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 0.75rem;
+  font: 800 1rem/1 var(--font-display);
+}
+.bar-link:is(:hover, [aria-current="page"]) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.45em;
 }
 
-/* Profile showcase heading: Steam's profile uses plain case, not the store's caps */
-.profile-heading {
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: #fff;
+.pause {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0 1.125rem 2rem;
+  overflow-y: auto;
 }
-.light .profile-heading {
-  color: hsl(var(--foreground));
+.pause-link {
+  display: block;
+  padding-block: 0.625rem;
 }
-
-/* Store section heading: uppercase and white, with the fading rule underneath */
-.steam-heading {
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+.pause-link .display {
+  display: block;
+  font-size: 2.25rem;
   text-transform: uppercase;
-  color: #fff;
-  padding-bottom: 6px;
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(to right, #3b6e8c 5%, rgba(59, 110, 140, 0) 70%) 1;
 }
-.light .steam-heading {
-  color: hsl(var(--foreground));
+.pause-link small {
+  font-size: 1rem;
+  color: var(--soft);
 }
-
-/* The blue store navigation bar under the header */
-.steam-subnav {
-  border-radius: 3px;
-  background: linear-gradient(90deg, rgba(62, 103, 150, 0.92) 11%, rgba(58, 120, 177, 0.8) 25%, rgb(15, 33, 110) 100%);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
-}
-/* The same bar, mixed onto the dark page ahead of time: see-through over a
-   light page it went pale and the white tab labels dropped to 2.6:1. */
-.light .steam-subnav {
-  background: linear-gradient(90deg, #3b628f 11%, #346899 25%, #0f216e 100%);
+.pause-link:is(:hover, :focus-visible, [aria-current="page"]) .display {
+  color: var(--accent);
 }
 
-/* The purchase strip on a store page */
-.steam-purchase {
-  border-radius: 4px;
-  background: linear-gradient(-60deg, rgba(226, 244, 255, 0.3) 5%, rgba(84, 107, 115, 0.3) 95%);
+.foot-link {
+  display: inline-block;
+  padding-block: 0.1875rem;
 }
-.light .steam-purchase {
-  background: hsl(var(--muted));
-}
-.steam-purchase-action {
-  border-radius: 2px;
-  background: #000;
-  padding: 2px 2px 2px 0;
+.foot-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-/* Profile header band, laid over the animated profile background */
-.profile-band {
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+/* Day and night: the new light spreads as a circle (components/shell/useSky.ts). */
+html[data-turning]::view-transition-old(root),
+html[data-turning]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-.light .profile-band {
-  background: hsl(var(--steam-panel) / 0.92);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+/* What comes first on a page starts at the very top, behind the bar. */
+.under-bar {
+  margin-top: calc(-1 * var(--bar));
+  padding-top: var(--bar);
 }
 
 /* ============================================================
@@ -567,8 +386,8 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   }
 
   /* Everything that is site chrome rather than resume. */
-  body > div > header,
-  footer,
+  .bar,
+  .foot,
   .resume-actions,
   [data-print-hide] {
     display: none !important;
@@ -614,7 +433,6 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
   }
 }
 
-/* Reduced-motion respect: no animation or transition anywhere, then the specifics */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -624,10 +442,4 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(var(--steam-link) / 0.5); 
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .achievement-toast,
-  .pulse-dot::after,
-  .download-bar,
-  .count-pop,
-  .confetti-piece { animation: none !important; }
-  .game-card:hover { transform: none; }
 }

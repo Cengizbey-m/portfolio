@@ -1,119 +1,74 @@
 /**
- * Skills, with receipts instead of self-ratings.
+ * Skills, and where to check them: every one lists the boxes it was used in.
  *
- * Every skill lists where I actually used it: a project slug from
- * data/projects.ts (rendered as a link to its case study), "coursework" for
- * something I only did in class at Sheridan, or "certificate" when a course
- * certificate backs it. A dot-out-of-five rating says nothing a recruiter can
- * check; a link to the project does.
- *
- * Rule, same as the resume: nothing goes in here without a project or the
- * transcript behind it. Only list a project where *I* wrote that part. On
- * Feather that means the gateway, the security work and CI, not the team's
- * React frontend or the forecasting services.
+ * Rule, same as the resume: nothing goes in here without a project or the transcript behind it. Only list a project
+ * where *I* wrote that part. On Feather that means the gateway, the security work and CI, not the team's React frontend
+ * or the forecasting services.
  */
+export type Skill = { name: string; boxes: number[] };
 
-export type Receipt = string; // project slug, "coursework" or "certificate"
-
-export type Skill = { name: string; where: Receipt[] };
-
-export type SkillGroup = {
-  id: string;
-  title: string;
-  skills: Skill[];
-};
-
-export const skillGroups: SkillGroup[] = [
+export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
-    id: "frontend",
     title: "Frontend",
     skills: [
-      { name: "React", where: ["thetripman", "bloom", "le-pathetique"] },
-      { name: "Next.js", where: ["thetripman", "puffy", "le-pathetique"] },
-      { name: "TypeScript", where: ["thetripman", "bloom", "capstone-ai-finance"] },
-      { name: "Tailwind CSS", where: ["thetripman", "bloom", "puffy"] },
-      { name: "Offline-first PWA", where: ["bloom"] },
+      { name: "TypeScript", boxes: [1, 2, 4, 5, 6, 7, 8, 10] },
+      { name: "React", boxes: [1, 4, 5, 6, 7, 8, 10] },
+      { name: "Next.js", boxes: [1, 7, 8, 10] },
+      { name: "Tailwind CSS", boxes: [1, 6, 7, 8, 10] },
+      { name: "Accessibility", boxes: [1, 3, 4, 5, 6, 10] },
+      { name: "Offline first, PWA", boxes: [6] },
     ],
   },
   {
-    id: "backend",
-    title: "Backend & APIs",
+    title: "Backend",
     skills: [
-      { name: "REST API routes", where: ["thetripman", "capstone-ai-finance"] },
-      { name: "Stripe Checkout and webhooks", where: ["thetripman"] },
-      { name: "Edge functions (Vercel)", where: ["capstone-ai-finance"] },
-      { name: "Node.js, Express, Socket.io", where: ["formally-prototype"] },
-      { name: "AI APIs (Gemini, Vision, ElevenLabs)", where: ["le-pathetique"] },
+      { name: "Node.js, Fastify, Express", boxes: [1, 4, 9] },
+      { name: "C#, ASP.NET Core", boxes: [5] },
+      { name: "Python, FastAPI", boxes: [2, 3] },
+      { name: "REST APIs", boxes: [1, 2, 3, 4, 5, 9] },
+      { name: "Stripe and webhooks", boxes: [1] },
+      { name: "WebSocket, Socket.io", boxes: [4, 9] },
     ],
   },
   {
-    id: "data",
     title: "Data",
     skills: [
-      { name: "PostgreSQL", where: ["thetripman", "bloom", "capstone-ai-finance"] },
-      { name: "Prisma", where: ["thetripman"] },
-      { name: "Supabase (Auth, Realtime)", where: ["bloom"] },
-      { name: "SQL schema design", where: ["thetripman", "coursework"] },
-      { name: "MongoDB (Mongoose)", where: ["formally-prototype"] },
+      { name: "PostgreSQL", boxes: [1, 2, 4, 6] },
+      { name: "SQL Server, EF Core", boxes: [5] },
+      { name: "Prisma", boxes: [1] },
+      { name: "Supabase", boxes: [6, 9] },
+      { name: "MongoDB", boxes: [9] },
     ],
   },
   {
-    id: "security",
-    title: "Auth & Security",
+    title: "AI",
     skills: [
-      { name: "Token verification (JWT, JWKS)", where: ["capstone-ai-finance"] },
-      { name: "Row Level Security", where: ["bloom", "capstone-ai-finance"] },
-      { name: "Rate limiting", where: ["capstone-ai-finance", "thetripman"] },
-      { name: "Auditing live systems", where: ["capstone-ai-finance", "puffy"] },
-      { name: "Role-based access", where: ["formally-prototype"] },
+      { name: "Agents with LangGraph", boxes: [3] },
+      { name: "Embeddings and retrieval", boxes: [3] },
+      { name: "MCP servers", boxes: [3] },
+      { name: "Vision, speech and text APIs", boxes: [8] },
     ],
   },
   {
-    id: "testing",
-    title: "Testing & Delivery",
+    title: "Security",
     skills: [
-      { name: "Jest, React Testing Library", where: ["thetripman"] },
-      { name: "Accessibility tests (jest-axe)", where: ["thetripman"] },
-      { name: "Vitest, pytest, GitHub Actions", where: ["capstone-ai-finance"] },
-      { name: "Docker", where: ["capstone-ai-finance", "formally-prototype"] },
-      { name: "Vercel, Google Cloud Run", where: ["thetripman", "capstone-ai-finance"] },
+      { name: "JWT and JWKS", boxes: [2, 9] },
+      { name: "Row level security", boxes: [2, 6] },
+      { name: "Rate limiting", boxes: [1, 2, 3, 5] },
+      { name: "Auditing live systems", boxes: [2, 7] },
     ],
   },
   {
-    id: "networking",
-    title: "Networking & Systems",
+    title: "Tests and delivery",
     skills: [
-      { name: "TCP/IP, subnetting, IPv6", where: ["coursework", "certificate"] },
-      { name: "Network security", where: ["coursework", "certificate"] },
-      { name: "Linux / UNIX", where: ["coursework"] },
-      { name: "Cloud networking (AWS)", where: ["coursework"] },
-    ],
-  },
-  {
-    id: "languages",
-    title: "Other languages",
-    skills: [
-      { name: "Python, FastAPI", where: ["capstone-ai-finance", "coursework"] },
-      { name: "Java", where: ["coursework"] },
-      { name: "C#, .NET", where: ["coursework"] },
-      { name: "Swift (iOS)", where: ["coursework"] },
-      { name: "Angular", where: ["coursework"] },
+      { name: "Jest, Vitest, pytest, xUnit", boxes: [1, 2, 3, 4, 5, 6] },
+      { name: "Playwright, axe", boxes: [3, 4, 5, 6, 10] },
+      { name: "GitHub Actions", boxes: [1, 2, 3, 4, 5, 6, 9, 10] },
+      { name: "Docker, Kubernetes", boxes: [2, 3, 4, 5, 9] },
+      { name: "Vercel, Google Cloud Run", boxes: [1, 2, 3, 4, 5, 6, 7, 10] },
     ],
   },
 ];
 
-/** Short keyword list for the sidebar, for a recruiter scanning for a match. */
-export const topSkills = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "PostgreSQL",
-  "Prisma",
-  "Stripe",
-  "Supabase",
-  "Tailwind CSS",
-  "Python",
-  "Docker",
-  "Networking",
-];
+/** On the transcript or on a certificate, and in none of the boxes yet. */
+export const fromClass = ["Java", "Swift for iOS", "Angular", "AWS", "Linux", "TCP/IP and subnetting", "Network security", "Unity"];
