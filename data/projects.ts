@@ -231,6 +231,7 @@ export const projects: Project[] = [
       { date: "2026-12-22", title: "Public on GitHub, and the Kubernetes test passes in CI" },
       { date: "2026-12-27", title: "The counter becomes a motel at night" },
       { date: "2026-12-27", title: "A public demo: the whole floor in the browser" },
+      { date: "2026-12-27", title: "A visitor of the demo stays at one copy of the server" },
     ],
     links: {
       live: { label: "Run the counter", href: "https://lan-lord.vercel.app" },
@@ -250,7 +251,7 @@ export const projects: Project[] = [
     short:
       "Every law firm has to ask that before it takes a new client. Clear to Act searches everyone the firm has ever dealt with, explains each match in one sentence, and keeps the matter closed until a person has answered every open question.",
     mine: "Solo, in December 2026, with Claude Code as a coding assistant. The rules follow the Model Code of the Federation of Law Societies of Canada.",
-    proof: "80 tests, one of them with 5,000 random typing mistakes, on SQL Server 2022 in CI. A search among 100,000 names takes 3.5 ms at the median.",
+    proof: "82 tests, one of them with 5,000 random typing mistakes, on SQL Server 2022 in CI. A search among 100,000 names takes 3.5 ms at the median.",
     builtWith: ["C#", ".NET 10", "ASP.NET Core", "SQL Server", "React"],
     problem:
       "A firm may not act against its own client, not even in an unrelated matter, unless both agree. The names that would tell are in old files, spelled three different ways. A typing mistake must not hide a conflict, and nobody reads a list with a hundred false alarms.",
@@ -271,6 +272,7 @@ export const projects: Project[] = [
     history: [
       { date: "2026-12-27", title: "First version: names, rules, API, page, and tests on SQL Server" },
       { date: "2026-12-27", title: "A demo for everybody: one click to enter, an own copy of the firm for each visitor" },
+      { date: "2026-12-27", title: "The demo no longer forgets a visitor when another copy of the server answers" },
     ],
     links: { live: { label: "Enter the firm", href: "https://clear-to-act.vercel.app" } },
     assistant: WITH_CLAUDE,

@@ -28,9 +28,15 @@ Some matters are confidential inside the firm. A colleague who runs into one has
 
 The history is final as well. A trigger in the database refuses to change or delete an entry, no matter who asks.
 
+## The demo that forgot its visitors
+
+On its first evening the public demo signed people out in the middle of a visit. Six browsers were sent in at once, and none of them got through. The host had started several copies of the server. Each copy had made its own key for the sign-in and its own database files, and every click could reach a different one.
+
+Now nothing stays on the server. All copies begin with the same file and the same key, and what a visitor changes travels with the visitor. It sits in a sealed cookie: the changed database file, compressed against the original, so an evening of clicks fits into a few kilobytes. A test lets two servers answer one visitor in turn.
+
 ## Tests
 
-80 tests cover the rules, the names and the API with real requests. One of them makes 5,000 random typing mistakes and expects every name to be found. They run on SQLite within seconds, and GitHub Actions repeats all of them on SQL Server 2022, checks the page in a browser on computer and phone size, and starts the container.
+82 tests cover the rules, the names and the API with real requests. One of them makes 5,000 random typing mistakes and expects every name to be found. They run on SQLite within seconds, and GitHub Actions repeats all of them on SQL Server 2022, checks the page in a browser on computer and phone size, and starts the container.
 
 ## Where it stops
 

@@ -16,6 +16,32 @@ test("title screen: the arrow keys move the marker and Enter opens", async ({ pa
   await expect(page).toHaveURL(/\/arcade$/);
 });
 
+test("title screen: the streetcar drives when the page is scrolled", async ({ page }) => {
+  await page.goto("/");
+  const left = () => page.locator(".title-tram").evaluate((tram) => tram.getBoundingClientRect().left);
+  const parked = await left();
+  await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
+  await expect.poll(left).toBeGreaterThan(parked + 100);
+});
+
+test("a box that is opened moves its own cover to the next page and no other", async ({ page }) => {
+  await page.goto("/projects");
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { moved: Set<string> }).moved = new Set<string>());
+    const look = () => {
+      for (const { effect } of document.getAnimations()) {
+        const name = (effect as KeyframeEffect | null)?.pseudoElement?.match(/\((cover-.+)\)$/)?.[1];
+        if (name) seen.add(name);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.getByRole("link", { name: /^Bloom/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bloom");
+  await expect.poll(() => page.evaluate(() => [...(window as unknown as { moved: Set<string> }).moved])).toEqual(["cover-bloom"]);
+});
+
 test("shelf: a chosen box shows its back, and the box opens", async ({ page }) => {
   await page.goto("/");
   const back = page.getByRole("tabpanel");

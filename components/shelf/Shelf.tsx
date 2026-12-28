@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Cover, Spine } from "@/components/project/Cover";
+import { Cover, Moving, Spine } from "@/components/project/Cover";
 import type { Project } from "@/data/projects";
 import "./shelf.css";
 
@@ -67,7 +67,9 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
             style={{ "--ground": box.colours.ground, "--type": box.colours.type } as React.CSSProperties}
           >
             <span className="box-body">
-              <Cover slug={box.slug} sizes="(max-width: 767px) 62vw, 270px" className="box-front" />
+              <Moving slug={box.slug}>
+                <Cover slug={box.slug} sizes="(max-width: 767px) 62vw, 270px" className="box-front" />
+              </Moving>
               <Spine name={box.name} no={box.no} />
             </span>
             <span className="sr-only">

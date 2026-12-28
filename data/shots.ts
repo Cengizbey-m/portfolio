@@ -66,9 +66,9 @@ export const shots: Record<string, Shot[]> = {
     shot(landlordStart, "The dialog that starts a PC, with a name, a time, and the highest price it can come to."),
   ],
   "clear-to-act": [
-    shot(clearMatter, "A new matter with four findings, two of them marked Stop. One says that a similar name is a client today."),
-    shot(clearMatters, "The list of matters that wait for the conflicts desk, with the number of open questions."),
-    shot(clearNew, "The form for a new matter: our client, the other side, and who owns them."),
+    shot(clearMatter, "What the search found for a new matter: two findings marked Stop and two to look into, each explained in one sentence."),
+    shot(clearMatters, "The list of all matters. The newest three are proposed, and two of them still have questions to answer."),
+    shot(clearNew, "The form for a new matter: our client and the company that owns it, and the other side."),
   ],
   bloom: [
     shot(bloomHome, "The home page of Bloom in the morning: the tasks of the day, the schedule, habits and a mood."),
@@ -94,8 +94,8 @@ export const shots: Record<string, Shot[]> = {
     shot(formallyBuilder, "The form that builds a training program."),
   ],
   "this-site": [
-    shot(siteDay, "The title screen of this site."),
-    shot(siteShelf, "The shelf with the ten boxes."),
-    shot(siteArcade, "The arcade."),
+    shot(siteDay, "The title screen by night: my name, a menu, the skyline of Toronto with a streetcar, and an ink portrait in front of the moon."),
+    shot(siteShelf, "The shelf at noon. Ten boxes stand on it, the one of Cited faces you, and its back lies open below."),
+    shot(siteArcade, "Cache Match in the arcade: a blue handheld with twelve cards, five pairs of covers found."),
   ],
 };

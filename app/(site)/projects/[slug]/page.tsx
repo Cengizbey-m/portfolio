@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, StandingBox } from "@/components/project/Cover";
+import { StandingBox } from "@/components/project/Cover";
+import { NextLink } from "@/components/project/NextLink";
 import { Shots } from "@/components/project/Shots";
 import { inWorldOf } from "@/components/shelf/world";
 import { getProject, projects, type Project } from "@/data/projects";
@@ -156,14 +157,11 @@ function NextBox({ project: p }: { project: Project }) {
   return (
     <nav aria-label="Other projects" className="next-box" style={inWorldOf(p)}>
       <div className="wrap">
-        <Link href={`/projects/${p.slug}`} className="next-box-link">
-          <Cover slug={p.slug} sizes="180px" />
-          <span>
-            <span className="next-box-label">The next box</span>
-            <span className="display next-box-name">{p.name}</span>
-            <span className="block">{p.subtitle}</span>
-          </span>
-        </Link>
+        <NextLink slug={p.slug}>
+          <span className="next-box-label">The next box</span>
+          <span className="display next-box-name">{p.name}</span>
+          <span className="block">{p.subtitle}</span>
+        </NextLink>
         <Link href="/projects" className="btn btn-line">
           All ten boxes
         </Link>

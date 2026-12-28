@@ -314,6 +314,11 @@ body {
   padding-inline: 0.75rem;
   font: 800 1rem/1 var(--font-display);
 }
+@media (max-width: 899px) {
+  .bar-link {
+    padding-inline: 0.5rem;
+  }
+}
 .bar-link:is(:hover, [aria-current="page"]) {
   text-decoration: underline;
   text-decoration-color: var(--accent);

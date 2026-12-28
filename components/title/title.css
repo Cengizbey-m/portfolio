@@ -169,19 +169,19 @@
     .title-tram {
       left: 0;
       animation: drive linear both;
-      animation-timeline: scroll();
+      animation-timeline: scroll(root);
       animation-range: 0 100svh;
     }
     .title-disc {
       animation: set linear both;
-      animation-timeline: scroll();
+      animation-timeline: scroll(root);
       animation-range: 0 100svh;
     }
   }
 }
 @keyframes drive {
   from {
-    transform: translateX(-260px);
+    transform: translateX(-38%);
   }
   to {
     transform: translateX(105vw);
@@ -246,7 +246,8 @@
 
 @media (min-width: 768px) {
   .title {
-    --u: clamp(600px, 100svh, 960px);
+    /* On a tablet held upright the width sets the size, or the picture would cover the words. */
+    --u: clamp(600px, min(100svh, 75vw), 960px);
     --name: min(9.2vw, var(--u) * 0.165);
     min-height: var(--u);
   }
@@ -280,7 +281,19 @@
     bottom: calc(var(--u) * -0.09);
   }
 }
+/* Light words must not run into the light disc. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .title-role {
+    font-size: 1.25rem;
+  }
+  .title-disc {
+    right: calc(var(--u) * -0.12);
+  }
+}
 @media (min-width: 768px) and (max-width: 1023px) {
+  .title-pitch {
+    max-width: 24rem;
+  }
   .title-me {
     right: calc(var(--u) * -0.3);
   }

@@ -8,7 +8,7 @@
   align-items: flex-end;
   max-width: 88rem;
   margin-inline: auto;
-  padding: 2.75rem 1.5rem 0;
+  padding: 2.75rem 1.5rem 0 calc(1.5rem + var(--d)); /* the spines look out to the left */
 }
 
 .box {

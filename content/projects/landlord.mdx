@@ -30,9 +30,15 @@ The live demo lends you a PC. Open its screen on your phone, press Start at the 
 
 On a stop signal the server first fails its readiness check, waits until Kubernetes sends it no more traffic, and only then closes. CI proves it on every push. It creates a fresh cluster and starts two copies, and while a client keeps asking for its time, it ships a new version, ships a broken one, and rolls that back. One failed request fails the build.
 
+## A demo without a common database
+
+In a shop, all copies of the server work on one PostgreSQL. The public demo has none. Each copy brings its own, and the host starts as many copies as it likes. For a few hours that broke the best part: the page showed the floor of one copy, the button reached another, and in the experiment with two counters both of them won the seat.
+
+So a page of the demo stays with the copy it started with. Its commands travel over the connection that is open anyway, and the screen on your phone looks until it finds the copy of its counter. The browser tests now run against two copies that answer in turn, because a single one had never shown the fault.
+
 ## Tests
 
-63 tests run in a few seconds against PostgreSQL compiled to WebAssembly, and CI repeats the server ones on a real PostgreSQL. A browser then plays a visitor's evening from the first click to the receipt, on a computer and on a phone, with an accessibility check on the way.
+71 tests run in a few seconds against PostgreSQL compiled to WebAssembly, and CI repeats the server ones on a real PostgreSQL. A browser then plays a visitor's evening from the first click to the receipt, on a computer and on a phone, with an accessibility check on the way.
 
 ## Where it stops
 

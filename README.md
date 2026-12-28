@@ -2,131 +2,76 @@
 
 [![CI](https://github.com/Cengizbey-m/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Cengizbey-m/portfolio/actions/workflows/ci.yml)
 
-My portfolio at [muhammedcengiz.vercel.app](https://muhammedcengiz.vercel.app), built to look and work like a Steam
-account. The profile, the store pages, the badges, the patch notes and Year in Code all follow
-real Steam layouts, and every number on them comes from something you can check: git history, the project repos or the
-resume. The case study for the site itself is at [/projects/this-site](https://muhammedcengiz.vercel.app/projects/this-site).
+My portfolio at **[muhammedcengiz.vercel.app](https://muhammedcengiz.vercel.app)**: ten projects as ten boxed games on a shelf in
+Toronto. The front of a box makes one promise, and the back has to prove it.
 
-Built with Next.js (App Router), TypeScript and Tailwind CSS. The later redesigns, this one included, were built with
-Claude Code as a coding assistant.
+![The title screen by night: a skyline, the name, and a menu like the one of an old console game](public/images/this-site/site-1.webp)
 
-## Site map
+Built with Next.js (App Router), React and TypeScript, with Claude Code as a coding assistant. The story of the site itself is on
+[the back of its own box](https://muhammedcengiz.vercel.app/projects/this-site).
+
+## What is where
 
 | Route | What it is |
 | --- | --- |
-| `/` | Profile: level, featured project, projects, recent activity, skills, about, comments, hiring facts |
-| `/projects/[slug]` | A Steam store page per project: screenshots, case study (MDX), patch notes, system requirements, phone check, achievements |
-| `/library`, `/library/arcade` | Catalog of projects, and an arcade with six browser mini-games |
-| `/store` | "Hire me", as a Steam store page |
-| `/badges` | Every badge with the month it was earned, and how the level is worked out |
-| `/patch-notes` | The site's own history, each entry linked to its commits |
-| `/replay` | Year in Code 2026: commits by month and by project, with a table view |
-| `/resume`, `/contact`, `/about` | Resume and PDF, contact form, full bio |
+| `/` | Title screen, the shelf, experience, skills, contact |
+| `/projects`, `/projects/[slug]` | All covers, and the back of each box: pictures, facts, a case study, the version history |
+| `/arcade`, `/arcade/[game]` | Six small games for a handheld, with sound off until you ask for it |
+| `/resume` | One Letter page. `public/resume.pdf` is printed from it |
+| `/replay` | The year in code as a till receipt |
+| `/patch-notes` | What changed on this site, and in which commits |
+| `/about`, `/contact` | The person, and a form that sends mail |
 
-`/community` and `/projects` redirect into the profile and library respectively.
+The site has a day and a night. `lib/sky.ts` works out whether the sun is up in Toronto, before the first paint, and the clock in the
+corner overrules it.
+
+## The covers are programs
+
+Every cover is one file in `art/covers`, a function that builds an SVG. `art/press.mjs` holds what they share: four inks, paper
+grain, halftone dots, and a second colour that is printed a little out of place.
+
+```bash
+npm run covers            # all boxes, or: npm run covers -- cited
+npm run share             # the pictures that a link to a page shows
+```
+
+Both open the drawings in Chromium, take a picture and pack it, so the site only ever serves pictures.
 
 ## Where the numbers come from
 
 | On the page | Source |
 | --- | --- |
-| Commit counts and Recent Activity | `npm run snapshot` reads the git history of each project and writes `data/activity.json` (counts only, no messages or emails) |
-| The level | Worked out from the badges with Steam's XP curve, in `lib/level.ts` |
-| Badges | `data/badges.ts`, one real event each, with its month |
+| Commits, months, streaks | `npm run snapshot` counts my commits in the project folders next to this one and writes `data/activity.json`. Only counts and dates, no messages and no addresses |
+| Everything about a project | `data/projects.ts` and `content/projects/<slug>.mdx`, checked against the project's own README and tests |
+| Resume | `data/resume.ts`. `npm run resume` prints the page to PDF and refuses anything but one full Letter page |
 | Patch notes | `data/patchNotes.ts`, written from this repo's git log |
-| Phone ratings | Each live site opened at 375 px on the date shown; "Unknown" means nobody checked |
-| Build line in the footer | The commit Vercel built, injected at build time in `next.config.ts` |
 
-## Getting started
+## Work on it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev               # http://localhost:3000
 npm run lint
 npm run typecheck
-npm test           # node:test: the level curve, the date helpers, and checks that the activity snapshot adds up
-npm run build
-npm run snapshot   # refresh data/activity.json from the sibling project folders
+npm test                  # the sun, the barcodes, dates, the puzzle, and whether the activity snapshot adds up
+npm run build && npm start
+npm run e2e               # every page in a browser, computer and phone, by day and by night, with axe; and all six games
 ```
 
-CI runs lint, type checks, the unit tests and a production build on every push (`.github/workflows/ci.yml`, actions pinned to commit SHAs).
-Dependabot keeps npm packages and the actions current.
+The browser tests start the built site by themselves. `BASE_URL` points them at another copy, for example the live one, and
+`BROWSER_CHANNEL=chrome` takes the installed Chrome. CI runs all of this on every push, with the actions pinned to commits.
+Dependabot keeps the packages current.
 
-## Where to edit content
+## The contact form
 
-- `data/profile.ts`: name, role, status, links
-- `data/cv.ts`: bio, education, certificates, timeline
-- `data/projects.ts`: every project's facts, requirements, phone check and patch notes; case studies live in `content/projects/<slug>.mdx`
-- `data/badges.ts`, `data/patchNotes.ts`, `data/skills.ts`, `data/reviews.ts`
-
-## Resume PDF
-
-The resume is not a hand-made PDF. It is generated from source:
-
-- Content lives in `data/resume.ts`
-- Layout lives in `components/resume/ResumeDocument.tsx`
-- `/resume/print` renders the bare sheet, `/resume` embeds `public/resume.pdf`
-
-To regenerate `public/resume.pdf` after editing content, run the dev server and
-print the print view headlessly:
-
-```bash
-chrome --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/resume.pdf http://localhost:3000/resume/print
-```
-
-Any Chromium works (`msedge` is fine). `--no-pdf-header-footer` is required, or
-the browser stamps a date, URL, and page number onto the sheet.
-
-Two things to preserve when editing:
-
-- **Sizes are in points, not pixels.** A printed page is measured in points, so
-  `9.2pt` puts 9.2pt on paper regardless of pixel ratio. `T` at the top of
-  `ResumeDocument.tsx` is the single tuning knob for density.
-- **The sheet must stay on one page.** Check it before regenerating: open
-  `/resume/print` and compare the sheet height to A4 (1123px at 96dpi).
-
-  ```js
-  const h = document.querySelector('.resume-sheet').getBoundingClientRect().height;
-  console.log((h / (297 / 25.4 * 96) * 100).toFixed(1) + '% of A4');
-  ```
-
-  Aim for 96 to 98%. At 100% a one-line reflow silently spills onto page two.
-
-## Contact form (Resend)
-
-The contact form sends email via Resend if you configure environment variables.
-
-Local: create `.env.local`
-
-```bash
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-RESEND_API_KEY=your_resend_key
-CONTACT_TO_EMAIL=your.email@example.com
-CONTACT_FROM_EMAIL=onboarding@resend.dev
-```
-
-Production (Vercel): Project → Settings → Environment Variables → add the same keys.
-
-## Deploy to Vercel
-
-1. Push this repo to GitHub
-2. In Vercel, click **New Project** → import the repo
-3. Set Environment Variables (optional):
-   - `NEXT_PUBLIC_SITE_URL` = your production URL (e.g. `https://your-domain.com`)
-   - Resend vars if you want the form to send email
-4. Deploy
+It sends mail with [Resend](https://resend.com) when `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` are set. Without
+them it says so and offers the address instead.
 
 ## Credits
 
-- Badge emblems: icons by [Lorc](https://lorcblog.blogspot.com) and [Delapouite](https://delapouite.com) from
-  [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-  Recoloured and set into drawn badge shapes; the paths live in `components/steam/badgeArt.ts`.
-- Home background: "City skyline" (Toronto) from [Mixkit](https://mixkit.co/free-stock-video/city-skyline-1640/),
-  used under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree).
-- Typeface: [Albert Sans](https://fonts.google.com/specimen/Albert+Sans), SIL Open Font License, served by
-  `next/font` from this site.
-- The layout and colours are styled after Steam, which belongs to Valve. This site is not affiliated with Valve, and it
-  uses none of Steam's artwork or fonts.
+- [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Albert Sans](https://github.com/usted/Albert-Sans), both under the SIL
+  Open Font License. The licence texts lie next to the font files.
+- Covers, skyline, cartridges and icons are drawn in code in this repo. The portrait is an ink drawing of me.
+- Pictures of the projects are screenshots of the projects.
 
-## A note on TheTripMan
-
-Its production code stays private. The portfolio only shows safe screenshots and high-level architecture notes.
+TheTripMan's production code stays private. The site shows only screens that every visitor of thetripman.com can see.
