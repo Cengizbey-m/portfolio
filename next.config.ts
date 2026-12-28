@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Addresses from the time when this site looked like a Steam profile.
-    const moved = { "/library": "/projects", "/store": "/projects", "/community": "/", "/badges": "/arcade", "/inventory": "/arcade" };
+    const moved = { "/library": "/projects", "/store": "/projects", "/community": "/", "/badges": "/arcade", "/inventory": "/arcade", "/resume/print": "/resume", "/resume/variants": "/resume" };
     return [
       { source: "/library/arcade/:game*", destination: "/arcade/:game*", permanent: true },
       ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true })),
