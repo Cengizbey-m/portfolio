@@ -1,5 +1,5 @@
 /**
- * What the doorman of Secure Boot does, with real signatures and real fingerprints. A real one checks RSA signatures of
+ * What the bouncer of Secure Boot does, with real signatures and real fingerprints. A real one checks RSA signatures of
  * whole programs, this one checks ECDSA signatures of short texts. The questions are the same, and so is their order.
  */
 import { hex } from "./question.ts";

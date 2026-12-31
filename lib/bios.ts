@@ -251,10 +251,10 @@ export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
             {
               label: secureBoot.path.at(-1)!,
               values: [secureBoot.set === "Enabled" ? "Disabled" : "Other OS", secureBoot.set],
-              help: "Puts the doorman in front of the door.",
-              needs: { ...csm, help: `Grey as long as ${csm.path.at(-1)} says ${old}. The old way in has no doorman.` },
+              help: "Puts the bouncer in front of the door.",
+              needs: { ...csm, help: `Grey as long as ${csm.path.at(-1)} says ${old}. The old way in has no bouncer.` },
             },
-            { label: "Key Management", reads: "Factory keys", help: "The lists of the doorman. Look, don't touch." },
+            { label: "Key Management", reads: "Factory keys", help: "The lists of the bouncer. Look, don't touch." },
           ]
         : [{ label: secureBoot.path.at(-1)!, reads: "Off", help: "Another switch that games ask for, and another chapter." }],
     },

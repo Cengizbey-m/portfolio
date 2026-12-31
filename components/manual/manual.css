@@ -321,6 +321,49 @@
   background: var(--text);
   color: var(--shade);
 }
+/* Something to pull along. */
+.fm-slide {
+  display: block;
+}
+.fm-slide input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+.fm-slide input::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--ink);
+}
+.fm-slide input::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--ink);
+}
+.fm-slide input::-webkit-slider-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: -0.875rem;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--tomato);
+}
+.fm-slide input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--tomato);
+}
+.fm-slide input:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+}
 .fm-says {
   min-height: 3em;
   margin-top: 0.875rem;
@@ -510,6 +553,9 @@
   }
   .fm-tabs [data-ink="marigold"] {
     --tab: #f2b134;
+  }
+  .fm-tabs [data-ink="teal"] {
+    --tab: #46a79f;
   }
   .fm-tabs [data-ink="sky"] {
     --tab: #6fbde4;

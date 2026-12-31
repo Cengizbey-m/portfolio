@@ -12,7 +12,7 @@ const lists: Lists = {
   banned: new Set([await fingerprint(helper)]),
 };
 
-test("a file with a card that fits comes in, and the doorman knows whose card it is", async () => {
+test("a file with a card that fits comes in, and the bouncer knows whose card it is", async () => {
   const look = await letIn({ file: windows, card: await stamp(microsoft, windows) }, lists);
   assert.deepEqual(look, { by: "Microsoft", banned: false, enters: true });
 });
@@ -27,7 +27,7 @@ test("a card belongs to one file, so a copied one is worth nothing", async () =>
   assert.equal((await letIn({ file: `${windows}.`, card }, lists)).by, undefined);
 });
 
-test("a card from somebody the doorman has never heard of does not count", async () => {
+test("a card from somebody the bouncer has never heard of does not count", async () => {
   assert.equal((await letIn({ file: windows, card: await stamp(somebody, windows) }, lists)).enters, false);
 });
 

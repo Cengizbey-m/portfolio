@@ -1,7 +1,7 @@
 "use client";
 
 import { Practice } from "../Practice";
-import { useBoard } from "./board";
+import { useBoard } from "../board";
 
 /** The first mission: switch the TPM on, on the board that was picked at the signpost. */
 export function PracticeRun() {

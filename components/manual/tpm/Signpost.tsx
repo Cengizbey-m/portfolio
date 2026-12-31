@@ -2,7 +2,7 @@
 
 import { boardOf, chips, keys, makers } from "@/data/boards";
 import { sfx } from "@/lib/sound";
-import { pickBoard, useBoard } from "./board";
+import { pickBoard, useBoard } from "../board";
 
 /** The same switch has another name and another place on every board. Pick yours and follow the signs. */
 export function Signpost() {

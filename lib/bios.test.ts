@@ -150,7 +150,7 @@ for (const board of boards) {
   });
 }
 
-test("a doorman without the second switch is no doorman", () => {
+test("a bouncer with an open back door is no bouncer", () => {
   const setup = setupFor(boardOf("Gigabyte", "AMD"), "secure-boot");
   const half = run(setup, choose("Disabled", walk(setup, doors.Gigabyte.csm.path), setup), "save", "yes");
   assert.equal(half.where, "windows");
