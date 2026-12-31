@@ -1,15 +1,16 @@
 /** The hand that points at things, like in the margins of very old books. The sleeve is from the jacket on the title screen. */
 export function Hand({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 190 104"
-      aria-hidden="true"
-      stroke="#0f1b2d"
-      strokeWidth="5"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-    >
+    <svg className={className} viewBox="0 0 190 104" aria-hidden="true">
+      <HandLines />
+    </svg>
+  );
+}
+
+/** Only the lines, for bigger drawings. The finger tip is at 177, 47. */
+export function HandLines() {
+  return (
+    <g stroke="#0f1b2d" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
       <path d="M-6 26 54 20l6 66-66 4z" fill="#e5482d" />
       <path d="M-6 68c22-6 40-6 64 0l2 18-66 4z" fill="#a92f1d" stroke="none" />
       <path d="M-6 26 54 20l6 66-66 4" fill="none" />
@@ -21,6 +22,6 @@ export function Hand({ className }: { className?: string }) {
       />
       <path d="M129 56h-20M130 72h-18M127 87h-14" fill="none" strokeWidth="4" />
       <path d="M160 41c5 1 9 3 10 6" fill="none" strokeWidth="3" />
-    </svg>
+    </g>
   );
 }

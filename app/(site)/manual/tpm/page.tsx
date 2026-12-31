@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Chapter } from "@/components/manual/Chapter";
+import { Claims } from "@/components/manual/tpm/Claims";
 import { Clerk } from "@/components/manual/tpm/Clerk";
+import { Mainboard } from "@/components/manual/tpm/Mainboard";
 import { Paint } from "@/components/manual/tpm/Paint";
+import { PracticeRun } from "@/components/manual/tpm/PracticeRun";
+import { Question } from "@/components/manual/tpm/Question";
+import { Signpost } from "@/components/manual/tpm/Signpost";
 import { mix, TINS } from "@/components/manual/tpm/tins";
 import { chapterOf } from "@/data/manual";
 import "@/components/manual/tpm/tpm.css";
@@ -14,21 +19,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/manual/tpm" },
 };
 
-const empty = <figure className="fm-page fm-plate" data-ink="navy" />;
-
 export default async function TpmPage() {
   const yesterday = await mix(TINS.map(() => false));
   return (
     <Chapter
       slug="tpm"
-      opening={empty}
+      opening={<Mainboard />}
       figures={{
         clerk: <Clerk />,
         paint: <Paint yesterday={yesterday} />,
-        question: empty,
-        limits: empty,
-        before: empty,
-        practice: empty,
+        question: <Question />,
+        limits: <Claims />,
+        before: <Signpost />,
+        practice: <PracticeRun />,
       }}
     />
   );

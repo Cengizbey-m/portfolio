@@ -51,7 +51,6 @@
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  margin-top: 2.5rem;
   color: var(--soft);
   font-size: 0.9375rem;
 }
@@ -60,6 +59,13 @@
   font: 900 1.375rem/1 var(--font-display);
 }
 
+.fm-words > .fm-foot {
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+.fm-words > .fm-try + .fm-foot {
+  margin-top: 0;
+}
 .fm-words > :is(p, ul, ol) {
   max-width: 34rem;
   font-size: 1.125rem;
@@ -85,6 +91,24 @@
 .fm-try > div {
   font: 800 1.125rem/1.35 var(--font-display);
   text-wrap: balance;
+}
+.fm-words > ol {
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
+}
+.fm-words > ol > li {
+  position: relative;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.fm-words > ol > li::before {
+  content: counter(step);
+  position: absolute;
+  top: -0.0625rem;
+  left: 0;
+  color: var(--brick);
+  font: 900 2.125rem/1 var(--font-display);
 }
 .fm-words h2 {
   margin-bottom: 1.5rem;
@@ -147,6 +171,10 @@
     opacity: 0.34;
     pointer-events: none;
   }
+  .fm-plate::after {
+    width: 42px;
+    mask-image: url(/manual/crease.svg);
+  }
   .fm-spread:not(.flip) > .fm-page:last-child::after,
   .fm-spread.flip > .fm-page:first-child::after {
     right: auto;
@@ -186,6 +214,17 @@
 }
 .fm-stage > * {
   position: relative;
+}
+/* A picture that fills the whole page. */
+.fm-art {
+  min-height: 26rem;
+  overflow: hidden;
+}
+.fm-art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .fm-panel {
   padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
@@ -230,6 +269,14 @@
   --line: rgb(247 236 214 / 0.3);
   --accent: #f2b134;
 }
+.fm-plate[data-ink="sky"] {
+  --ground: #6fbde4;
+  --shade: #1b4f78;
+  --text: #f7ecd6;
+  --soft: #dbe9f2;
+  --line: rgb(247 236 214 / 0.35);
+  --accent: #f2b134;
+}
 .fm-plate[data-ink="violet"] {
   --ground: #4a2b5e;
   --shade: #2f1a3f;
@@ -252,10 +299,27 @@
   font-weight: 900;
 }
 
+.fm-tools + .fm-tools {
+  margin-top: 0.625rem;
+}
 .fm-tools {
   display: flex;
   flex-wrap: wrap;
   gap: 0.625rem;
+}
+@media (max-width: 479px) {
+  .fm-tools {
+    gap: 0.5rem;
+  }
+  .fm-tools .btn {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+.fm-tools .btn[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--shade);
 }
 .fm-says {
   min-height: 3em;
@@ -302,7 +366,10 @@
       inset: auto;
       margin: 10px 0;
       position-area: bottom span-right;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
     }
   }
 }

@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { hex } from "@/lib/question";
 import { askForKey, fits, openBooth, sealPath, stamp, type Booth } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
+import { StampingArm } from "./StampingArm";
 
 type Seal = { bytes: Uint8Array<ArrayBuffer>; picture: string };
 type Check = { text: string; good: boolean };
 
 const wait = (ms: number) =>
   new Promise((done) => setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms));
-
-const hex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0").toUpperCase());
 
 /** The booth. The paper is pushed through the slot, stamped with a real signature and pushed back out. */
 export function Clerk() {
@@ -80,8 +80,8 @@ export function Clerk() {
                 <svg className="clerk-seal" viewBox="-50 -50 100 100" aria-hidden="true">
                   <path d={seal.picture} />
                   <circle r="25" />
-                  <text y="-3">{hex(seal.bytes.slice(0, 2)).join(" ")}</text>
-                  <text y="12">{hex(seal.bytes.slice(2, 4)).join(" ")}</text>
+                  <text y="-3">{hex(seal.bytes.slice(0, 2))}</text>
+                  <text y="12">{hex(seal.bytes.slice(2, 4))}</text>
                 </svg>
               ) : null}
             </div>
@@ -173,15 +173,8 @@ function Booth() {
             <path d="M212 219c8-10 20-11 28-4 8-7 20-6 28 4-10 5-20 5-28-1-8 6-18 6-28 1z" fill="#0f1b2d" />
           </g>
         </g>
-        <g className="clerk-arm" stroke="#0f1b2d" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-          <path d="M300 296c-4-30 4-50 26-66l22 16c-14 14-18 30-14 50z" fill="#e5482d" />
-          <path d="M318 226 332 214l24 18-10 16z" fill="#fffaf0" />
-          <path d="M338 206h22v26h-22z" fill="#c8791a" />
-          <path d="M324 232h50c5 0 7 3 7 7v11h-64v-11c0-4 2-7 7-7z" fill="#c8791a" />
-          <path d="M317 250h64v9h-64z" fill="#e5482d" />
-          <circle cx="349" cy="184" r="14" fill="#c8791a" />
-          <path d="M328 204c0-7 4-10 11-10h20c8 0 11 5 9 9 5 2 5 9 0 11 3 5-1 10-8 10h-20c-8 0-12-6-12-20z" fill="#f7ecd6" />
-          <path d="M368 203h-15M368 214h-15" fill="none" strokeWidth="3.500" />
+        <g className="clerk-arm">
+          <StampingArm />
         </g>
       </g>
       <path d="M100 118h280v150H100z" fill="none" stroke="#0f1b2d" strokeWidth="5" />

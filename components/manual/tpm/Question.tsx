@@ -1,0 +1,262 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { judge, nameOf, newNumber, reply, type Answer, type Verdict } from "@/lib/question";
+import { openBooth, sealPath, type Booth } from "@/lib/seal";
+import { sfx } from "@/lib/sound";
+import { StampingArm } from "./StampingArm";
+import { mix, TINS, type Mixed } from "./tins";
+
+const EVENINGS = [
+  { id: "normal", name: "Normal evening", paper: "The clerk fills it in and stamps it." },
+  { id: "cheat", name: "Cheat starts first", paper: "The clerk writes what is in the bucket." },
+  { id: "old", name: "Old answer", paper: "The cheat has a paper from last night." },
+  { id: "paint", name: "Cheat paints over it", paper: "The cheat puts the right colour on top." },
+  { id: "banned", name: "Banned, new account", paper: "New name, new password. Same clerk." },
+] as const;
+
+type Evening = (typeof EVENINGS)[number];
+
+type Scene = {
+  evening: Evening;
+  number: string;
+  booth: string;
+  answer: Answer;
+  paint: Mixed;
+  verdict: Verdict;
+  run: number;
+  moves: boolean;
+};
+
+/** What the server says, and what it means. The first thing that is wrong decides. */
+function endOf({ stamp, known, number, colour }: Verdict) {
+  if (!stamp)
+    return ["Nice painting. No.", "The cheat runs on your PC, so it can change the paper. It can't make a new stamp for it."];
+  if (known) return ["I know this stamp. Goodbye.", "A new account takes five minutes. A new clerk takes new hardware."];
+  if (!number) return ["I heard that one last night.", "An honest answer, but an old one. That is all the number is for."];
+  if (!colour)
+    return ["Something got up before Windows. Not tonight.", "The clerk takes nobody's side. What started is in the bucket."];
+  return ["Come in. Have fun.", "Real stamp, tonight's number, clean start. You press Play and never notice any of this."];
+}
+
+export function Question() {
+  const booth = useRef<Promise<Booth>>(undefined);
+  const [scene, setScene] = useState<Scene>();
+
+  async function play(evening: Evening, moves = false) {
+    const { id } = evening;
+    const clerk = await (booth.current ??= openBooth());
+    const number = newNumber();
+    const clean = await mix(TINS.map(() => false));
+    const today = id === "cheat" || id === "paint" ? await mix(TINS.map((_, i) => i === 1)) : clean;
+    const honest = await reply(clerk, id === "old" ? newNumber() : number, today.name);
+    const answer = id === "paint" ? { ...honest, colour: clean.name } : honest;
+    const name = await nameOf(clerk);
+    const verdict = await judge(clerk, answer, { number, colour: clean.name, thrownOut: id === "banned" ? [name] : [] });
+    const paint = id === "paint" ? clean : today;
+    setScene((last) => ({ evening, number, booth: name, answer, paint, verdict, run: (last?.run ?? 0) + 1, moves }));
+  }
+
+  useEffect(() => {
+    void play(EVENINGS[0]);
+  }, []);
+
+  const verdict = scene?.verdict;
+  const [answer, meaning] = verdict ? endOf(verdict) : ["", ""];
+  const good = verdict ? verdict.stamp && !verdict.known && verdict.number && verdict.colour : true;
+
+  return (
+    <figure className="fm-page fm-plate" data-ink="marigold">
+      <div className="fm-stage">
+        <ol className={scene?.moves ? "strip moves" : "strip"} key={scene?.run}>
+          <Panel says="You press Play." tone="#6fbde4">
+            <Server mood="asks" />
+            <p className="strip-bubble">
+              Prove it. Put <code>{scene?.number ?? "a number"}</code> on your paper.
+            </p>
+          </Panel>
+          <Panel says={scene?.evening.paper ?? EVENINGS[0].paper} tone="#0f6c74">
+            <div className="strip-paper">
+              <span>
+                Booth <code>{scene?.booth}</code>
+              </span>
+              <span>
+                Number <code>{scene?.answer.number}</code>
+              </span>
+              <span>
+                Colour <code>{scene?.answer.colour}</code>
+              </span>
+              <i style={{ "--mix": scene?.paint.after.at(-1) } as CSSProperties} />
+              {scene ? (
+                <svg className="strip-seal" viewBox="-50 -50 100 100" aria-hidden="true">
+                  <path d={sealPath(scene.answer.seal, 48)} />
+                  <circle r="25" />
+                </svg>
+              ) : null}
+            </div>
+            {scene?.evening.id === "paint" ? (
+              <Brush mix={scene.paint.after.at(-1)!} />
+            ) : scene?.evening.id === "old" ? null : (
+              <Stamping />
+            )}
+          </Panel>
+          <Panel says="The server looks at three things." tone="#f7ecd6">
+            <ul className="strip-checks">
+              <Check good={!verdict || (verdict.stamp && !verdict.known)}>
+                {!verdict || verdict.stamp
+                  ? verdict?.known
+                    ? "Real stamp, thrown out in May"
+                    : "The stamp is real"
+                  : "The stamp doesn't fit"}
+              </Check>
+              <Check good={!verdict || verdict.number}>
+                {!verdict || verdict.number ? "It is tonight's number" : "The number is an old one"}
+              </Check>
+              <Check good={!verdict || verdict.colour}>
+                {!verdict || verdict.colour ? "The colour is right" : "The colour is wrong"}
+              </Check>
+            </ul>
+          </Panel>
+          <Panel says="Then it decides." tone={good ? "#0e4f3f" : "#a92f1d"}>
+            <Server mood={good ? "glad" : "cross"} />
+            <p className="strip-bubble">{answer}</p>
+          </Panel>
+        </ol>
+      </div>
+      <div className="fm-panel">
+        <div className="fm-tools" role="group" aria-label="Pick an evening">
+          {EVENINGS.map((evening) => (
+            <button
+              type="button"
+              key={evening.id}
+              className="btn btn-small btn-line"
+              aria-pressed={scene?.evening.id === evening.id}
+              onClick={() => {
+                sfx.move();
+                void play(evening, true);
+              }}
+            >
+              {evening.name}
+            </button>
+          ))}
+        </div>
+        <p className="fm-says" role="status">
+          {meaning}
+        </p>
+        <figcaption>
+          <b /> Number, stamp and the three checks are real, made by your browser. A real server also wants to see a certificate
+          from the maker, so that nobody can build a clerk of their own.
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+function Panel({ says, tone, children }: { says: string; tone: string; children: ReactNode }) {
+  return (
+    <li style={{ "--tone": tone } as CSSProperties}>
+      <p className="strip-says">{says}</p>
+      {children}
+    </li>
+  );
+}
+
+function Check({ good, children }: { good: boolean; children: ReactNode }) {
+  return (
+    <li>
+      <svg viewBox="0 0 44 40" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 8h26v26H4z" stroke="#0f1b2d" strokeWidth="4" fill="#fffaf0" />
+        <path d={good ? "m9 19 9 10L38 4" : "m8 11 19 19M29 9 7 32"} stroke={good ? "#0e6b4f" : "#e5482d"} strokeWidth="7" />
+      </svg>
+      {children}
+    </li>
+  );
+}
+
+/** The game server: a cabinet full of lights that has to judge people it can't see. */
+function Server({ mood }: { mood: "asks" | "glad" | "cross" }) {
+  return (
+    <svg
+      className={`strip-server ${mood}`}
+      viewBox="0 0 160 200"
+      aria-hidden="true"
+      stroke="#0f1b2d"
+      strokeWidth="5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M12 26h136v190H12z" fill="#8fa3b5" />
+      <path d="M12 26h18v190H12z" fill="#6f8598" />
+      <rect x="40" y="38" width="98" height="66" rx="7" fill="#0f1b2d" />
+      {mood === "glad" ? (
+        <path d="M54 76c4-14 20-14 24 0M100 76c4-14 20-14 24 0" fill="none" stroke="#f7ecd6" strokeWidth="7" />
+      ) : (
+        <>
+          <g fill="#f7ecd6" stroke="none">
+            <circle cx="66" cy="72" r="15" />
+            <circle cx="112" cy="72" r="15" />
+          </g>
+          <g fill="#0f1b2d" stroke="none">
+            <circle cx={mood === "asks" ? 71 : 68} cy="74" r="6" />
+            <circle cx={mood === "asks" ? 117 : 110} cy="74" r="6" />
+          </g>
+          {mood === "asks" ? (
+            <path d="M54 50q12-7 24-1M100 47q12-8 24 2" fill="none" stroke="#f2b134" strokeWidth="6" />
+          ) : (
+            <path d="m48 50 32 14M130 50 98 64" fill="none" stroke="#e5482d" strokeWidth="9" />
+          )}
+        </>
+      )}
+      <rect x="44" y="116" width="90" height="13" rx="6" fill="#0f1b2d" stroke="none" />
+      {mood === "asks" ? null : (
+        <>
+          <path d="M56 122h66v50l-11-7-11 7-11-7-11 7-11-7-11 7z" fill="#fffaf0" strokeWidth="4" />
+          <path d="M66 135h30M66 146h22" strokeWidth="4" />
+          <path d="M44 122h90" strokeWidth="7" />
+        </>
+      )}
+      <g fill="#5b7186" strokeWidth="4">
+        <path d="M40 180h98v16H40z" />
+        {mood === "asks" ? <path d="M40 146h98v16H40z" /> : null}
+      </g>
+      <g stroke="none">
+        <circle cx="52" cy="188" r="4" fill="#f2b134" />
+        <circle cx="66" cy="188" r="4" fill="#8fd6b0" />
+        <circle cx="80" cy="188" r="4" fill="#8fd6b0" />
+        {mood === "asks" ? (
+          <>
+            <circle cx="52" cy="154" r="4" fill="#8fd6b0" />
+            <circle cx="66" cy="154" r="4" fill="#e5482d" />
+          </>
+        ) : null}
+      </g>
+    </svg>
+  );
+}
+
+function Stamping() {
+  return (
+    <svg className="strip-arm" viewBox="282 160 116 142" aria-hidden="true">
+      <StampingArm />
+    </svg>
+  );
+}
+
+/** Comes from below and only covers the colour it changes. */
+function Brush({ mix }: { mix: string }) {
+  return (
+    <svg
+      className="strip-brush"
+      viewBox="0 0 120 110"
+      aria-hidden="true"
+      stroke="#0f1b2d"
+      strokeWidth="5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M58 52 8 104c-6 6 6 18 12 12L70 64z" fill="#c8791a" />
+      <path d="m54 48 8-10 22 20-10 8z" fill="#8fa3b5" />
+      <path d="M62 38c-2-12 8-24 22-26 12-2 20-6 30-10-2 12-6 20-8 32-2 14-12 24-22 24z" fill={mix} />
+    </svg>
+  );
+}

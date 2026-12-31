@@ -15,5 +15,6 @@ export const achievements: Achievement[] = [
   { id: "reflex-streak", game: "shipit", title: "Friday deploy", how: "Hit the zone five times in a row." },
   { id: "play-echo", game: "echo", title: "Listening", how: "Play a round of Packet Echo." },
   { id: "echo-master", game: "echo", title: "Low latency", how: "Repeat eight packets in a row." },
+  { id: "manual-bios", title: "First boot", how: "Open the BIOS in the Fine Manual and switch the TPM on." },
   { id: "konami", title: "Up up down down", how: "You knew the code.", hidden: true },
 ];

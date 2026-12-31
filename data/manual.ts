@@ -46,10 +46,78 @@ export const chapters: Chapter[] = [
       },
       {
         ask: "Can I just switch it on?",
-        answer: "Most of the time, yes. Read page 14 first. There is one key you want to have on paper before you touch anything.",
+        answer:
+          "Most of the time, yes. Read page 14 first. There is one key you want to have on paper before you touch anything.",
       },
     ],
-    sources: [],
+    sources: [
+      {
+        title: "How Windows uses the TPM",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/how-windows-uses-the-tpm",
+      },
+      {
+        title: "Trusted Platform Module (TPM) fundamentals",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals",
+      },
+      {
+        title: "Understand PCR banks on TPM 2.0 devices",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/switch-pcr-banks-on-tpm-2-0-devices",
+      },
+      {
+        title: "TPM recommendations",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-recommendations",
+      },
+      {
+        title: "Troubleshoot the TPM",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm",
+      },
+      {
+        title: "BitLocker recovery overview",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview",
+      },
+      {
+        title: "Find your BitLocker recovery key",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+      },
+      {
+        title: "Enable TPM 2.0, with the menus of the board makers",
+        by: "Riot Games",
+        url: "https://support.riotgames.com/en-us/riot/client/tpm-20-guide",
+      },
+      {
+        title: "/dev: Vanguard x LoL",
+        by: "Riot Games, 2024",
+        url: "https://www.leagueoflegends.com/en-us/news/dev/dev-vanguard-x-lol/",
+      },
+      { title: "TPM Report", by: "Activision", url: "https://support.activision.com/tpm-report" },
+      {
+        title: "Secure Boot information",
+        by: "EA, 2025",
+        url: "https://www.ea.com/games/battlefield/battlefield-6/news/secure-boot-information",
+      },
+      {
+        title: "Which ASUS model supports Windows 11 and how to set up TPM 2.0",
+        by: "ASUS",
+        url: "https://www.asus.com/support/faq/1046215/",
+      },
+      {
+        title: "What is Intel Platform Trust Technology",
+        by: "Intel",
+        url: "https://www.intel.com/content/www/us/en/support/articles/000094205/processors/intel-core-processors.html",
+      },
+      {
+        title: "The Ryzen TPM stuttering bug is finally fixed on Windows 11",
+        by: "Digital Trends, 2022",
+        url: "https://www.digitaltrends.com/computing/ryzen-tpm-stuttering-bug-windows-11-patch/",
+      },
+    ],
   },
 ];
 

@@ -17,13 +17,13 @@ const file = (name, w, h, d) =>
   file("rise", step, rows * row, d);
 }
 
-// The shadow in the fold between two pages. Repeats downwards.
-{
-  const step = 7, columns = 11, w = step * columns;
+// The shadow in the fold between two pages, wide on the page with the words and narrow on the plate. Repeats downwards.
+for (const [name, columns] of [["fold", 11], ["crease", 6]]) {
+  const step = 7, w = step * columns;
   let d = "";
   for (let i = 0; i < columns; i++) {
     const r = 3 * (i / (columns - 1)) ** 1.5;
     if (r > 0.35) for (const y of i % 2 ? [0, step] : [step / 2]) d += dot(i * step + step / 2, y, r);
   }
-  file("fold", w, step, d);
+  file(name, w, step, d);
 }

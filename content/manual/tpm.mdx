@@ -32,7 +32,7 @@ You press Play. The server of the game has never seen your PC, and it knows that
 
 It sends a random number. The clerk writes that number and the colour of the bucket on a paper, stamps it and sends it back. The stamp says who is answering. The colour says what started. The number says that the answer is from today.
 
-This is called <Word is="attestation">attestation</Word>. Some games do all of it. Others only look whether the clerk is there, or remember the stamp of a PC they have thrown out.
+This is called <Word is="attestation">attestation</Word>. Call of Duty does all of it and lets a server of Microsoft check the paper. Riot, who make Valorant, wrote in 2024 what else the stamp is good for: "we could easily banish the chip from this realm forever."
 
 </Spread>
 
@@ -40,7 +40,11 @@ This is called <Word is="attestation">attestation</Word>. Some games do all of i
 
 ## What it can't do
 
-A switch that so many games ask for sounds like a cure. It is a lock on one door.
+A switch that so many games ask for sounds like a cure. It is a lock on one door, the one that stands open while your PC starts.
+
+A cheat that comes in later uses another door. That is why these games still bring a guard of their own, and why there are still cheaters in games that ask for a TPM.
+
+What the lock does well: it is hard to lie about how the PC started, and a new name is not enough to come back.
 
 </Spread>
 
@@ -48,10 +52,23 @@ A switch that so many games ask for sounds like a cure. It is a lock on one door
 
 ## Before you flip the switch
 
+1. **Look first.** Press the Windows key and R, type `tpm.msc` and press Enter. If it says "ready for use" and version 2.0, somebody has done it for you. Go and play.
+2. **Find the long key.** Windows may have locked your disk with <Word is="bitlocker">BitLocker</Word>, and changes in the <Word is="bios">BIOS</Word> can make it ask for a key with 48 digits. Open aka.ms/myrecoverykey on your phone and write it down. Microsoft can't make you a new one.
+3. **Pause the lock.** If BitLocker is on, the Control Panel has a line called "Suspend protection". It comes back by itself after a restart.
+4. **Switch it on, never clear it.** "Enable" opens the booth. "Clear" throws the keys away.
+
 </Spread>
 
 <Spread no="6" id="practice">
 
 ## Practice run
+
+You only get one first time in the BIOS. Have it here, where nothing can break.
+
+Press the power button. Right after that comes the only hard part: one key, pressed while the logo shows. Then follow the signs from the page before, change one word, and save.
+
+Too slow every time? Windows 11 can take you there: Settings, System, Recovery, Advanced startup, Restart now. On the blue screen after it choose Troubleshoot, Advanced options, UEFI Firmware Settings.
+
+<Try>Pick your board on the page before, and this one becomes the same.</Try>
 
 </Spread>
