@@ -97,9 +97,29 @@ export const chapters: Chapter[] = [
         url: "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
       },
       {
+        title: "BitLocker Drive Encryption, and which Windows has it",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/windows/security/encryption/bitlocker-drive-encryption",
+      },
+      {
+        title: "Device Encryption, the one on Windows Home",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows",
+      },
+      {
+        title: "Enable TPM 2.0 on your PC",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc",
+      },
+      {
         title: "Enable TPM 2.0, with the menus of the board makers",
         by: "Riot Games",
         url: "https://support.riotgames.com/en-us/riot/client/tpm-20-guide",
+      },
+      {
+        title: "Secure Boot, and how to find the name of your board",
+        by: "Riot Games",
+        url: "https://support.riotgames.com/en-us/riot/client/secure-boot-guide",
       },
       {
         title: "/dev: Vanguard x LoL",
@@ -107,6 +127,11 @@ export const chapters: Chapter[] = [
         url: "https://www.leagueoflegends.com/en-us/news/dev/dev-vanguard-x-lol/",
       },
       { title: "TPM Report", by: "Activision", url: "https://support.activision.com/tpm-report" },
+      {
+        title: "TPM 2.0 and Secure Boot for Call of Duty",
+        by: "Activision, 2026",
+        url: "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+      },
       {
         title: "Secure Boot information",
         by: "EA, 2025",

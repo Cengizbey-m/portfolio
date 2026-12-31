@@ -18,8 +18,9 @@ export function Booklet() {
             who have never written a line of code.
           </p>
           <p className="mt-4 max-w-2xl">
-            Every drawing in it is a working program. The stamps are real signatures from your browser, the paint is a real hash
-            function, and the BIOS you can practise in has the menus of four board makers, each of them walked through by a test.
+            Every figure in it is a small working program. The stamps are real signatures from your browser, the paint is a real
+            hash function, and the practice BIOS has its switches where four board makers put theirs. A test finds the way to each
+            of them.
           </p>
           <p className="mt-8 flex flex-wrap gap-3">
             <Link href="/manual" className="btn">

@@ -17,9 +17,9 @@ export type Lists = {
 
 export type Look = { by?: string; banned: boolean; enters: boolean };
 
-/** SHA-256, the first six bytes of it. Enough to tell a handful of guests apart. */
+/** SHA-256, the first four bytes of it. Enough to tell a handful of guests apart, and it fits on a small tag. */
 export async function fingerprint(file: string) {
-  return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(file))).slice(0, 6));
+  return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(file))).slice(0, 4));
 }
 
 export async function letIn({ file, card }: Guest, { trusted, banned }: Lists): Promise<Look> {

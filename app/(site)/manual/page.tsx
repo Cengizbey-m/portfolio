@@ -78,7 +78,8 @@ export default function ManualPage() {
               <h2>How to use it</h2>
               <p>
                 Every figure works, right here in your browser, and nothing you press is sent anywhere. The clerk signs with a
-                real key, the paint is mixed by a real hash function, and the BIOS has the menus of the real boards.
+                real key, the paint is mixed by a real hash function, and the practice BIOS has its switches where the board
+                makers put theirs.
               </p>
               <p>
                 A dotted line under a word means that a slip of paper is stuck behind it. All the slips together are at the back.

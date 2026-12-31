@@ -17,13 +17,13 @@ export const siteUpdates: SiteUpdate[] = [
     version: "v5.1",
     title: "There is a manual in the box",
     notes: [
-      "The Fine Manual is new: a booklet about the switches people flip because a game told them to. The first chapter is TPM 2.0.",
-      "Its figures run the real thing. A clerk signs with a real key, a bucket of paint is mixed by SHA-256, and a server checks both.",
-      "There is a BIOS to practise in. Pick your board, press the key in time and find the switch. A test finds it on eight kinds of boards.",
-      "35 words are explained at the back, and every chapter ends with its sources.",
+      "The Fine Manual is new: a booklet about the switches people flip because a game told them to. Chapter 1 is TPM 2.0, chapter 2 is Secure Boot.",
+      "Its figures run the real thing. A clerk signs with a real key, a bucket of paint is mixed by SHA-256, and a bouncer checks the cards of Windows, Linux and two cheats.",
+      "There is a BIOS to practise in, with arrow keys or with a finger. Pick your board, press the key in time and find the switch. Tests walk every way in it.",
+      "33 words are explained at the back, and every chapter ends with its sources.",
       "One more trophy, for the first BIOS without a scratch.",
     ],
-    commits: ["f568a38", "ab27eb2", "b088235"],
+    commits: ["f568a38", "ab27eb2", "b088235", "cd38bbb", "da0a259"],
   },
   {
     date: "2026-12-27",
@@ -73,7 +73,10 @@ export const siteUpdates: SiteUpdate[] = [
     date: "2026-12-22",
     kind: "Patch",
     title: "Security fixes and a friendlier README",
-    notes: ["Dependency advisories fixed with npm audit (DOMPurify, es-toolkit, cross-spawn).", "README rewritten so it reads like a person wrote it."],
+    notes: [
+      "Dependency advisories fixed with npm audit (DOMPurify, es-toolkit, cross-spawn).",
+      "README rewritten so it reads like a person wrote it.",
+    ],
     commits: ["bb7f596", "64b05c4"],
   },
   {
@@ -196,14 +199,19 @@ export const siteUpdates: SiteUpdate[] = [
     kind: "Major update",
     version: "v2.0",
     title: "Steam overhaul",
-    notes: ["The whole site redone in the Steam style, with Le Pathétique as the newest game in the library.", "next-mdx-remote upgraded to v6 for a security fix."],
+    notes: [
+      "The whole site redone in the Steam style, with Le Pathétique as the newest game in the library.",
+      "next-mdx-remote upgraded to v6 for a security fix.",
+    ],
     commits: ["016874f", "8c48316"],
   },
   {
     date: "2026-01-10",
     kind: "Small update",
     title: "Project pages and a resume PDF",
-    notes: ["Project pages with media galleries, an animated profile background, a hardened contact form, and the first resume PDF."],
+    notes: [
+      "Project pages with media galleries, an animated profile background, a hardened contact form, and the first resume PDF.",
+    ],
     commits: ["c637b68", "2cb7068"],
   },
   {

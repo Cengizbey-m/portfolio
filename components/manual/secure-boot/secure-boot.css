@@ -232,9 +232,15 @@
 }
 .names-day {
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: clamp(6.5rem, 22vw, 9rem) minmax(0, auto);
   align-items: center;
-  gap: 1.75rem;
+  justify-content: start;
+  gap: clamp(1rem, 4vw, 1.75rem);
+}
+.names-day ul {
+  padding: 0.75rem 1.25rem 0.75rem 1rem;
+  background: #fffaf0;
+  box-shadow: 5px 5px 0 rgb(11 21 34 / 0.45);
 }
 .names-page {
   display: grid;
@@ -253,7 +259,7 @@
   text-align: center;
 }
 .names-page b {
-  font-size: 4.5rem;
+  font-size: clamp(3.5rem, 3rem + 2vw, 4.5rem);
   font-weight: 900;
   line-height: 1.1;
 }
@@ -271,7 +277,6 @@
   width: 1.75rem;
   padding: 0.25rem;
   border: 3px solid var(--ink);
-  background: #fffaf0;
   stroke: var(--tomato);
 }
 .names-day [data-good] svg {

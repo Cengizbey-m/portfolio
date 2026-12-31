@@ -47,6 +47,11 @@ test("a word knows the page it is explained on", () => {
   assert.equal(placeOf("vpn"), undefined);
 });
 
+test("a word with a chapter of its own leads to the first page of it", () => {
+  assert.deepEqual(placeOf("tpm"), { href: "/manual/tpm", page: 4 });
+  assert.deepEqual(placeOf("secure-boot"), { href: "/manual/secure-boot", page: 20 });
+});
+
 test("the words are in order, and none is there twice", () => {
   const names = words.map(({ name }) => name.toLowerCase());
   assert.deepEqual(names, [...new Set(names)].toSorted());
