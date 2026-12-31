@@ -3,17 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Entry } from "@/data/words";
+import { find } from "@/lib/find";
 
 type Placed = Entry & { place?: { href: string; page: number } };
 
-/** The words at the back, with a search that looks at the names first and then at what they mean. */
+/** The words at the back, and a search that also knows what else people call them. */
 export function Words({ words }: { words: Placed[] }) {
   const [query, setQuery] = useState("");
-  const wanted = query.trim().toLowerCase();
-  const found = [
-    ...words.filter(({ name }) => name.toLowerCase().includes(wanted)),
-    ...words.filter(({ name, means }) => !name.toLowerCase().includes(wanted) && means.toLowerCase().includes(wanted)),
-  ];
+  const found = find(words, query);
 
   return (
     <>
@@ -22,7 +19,7 @@ export function Words({ words }: { words: Placed[] }) {
           Find a word
           <input type="search" autoComplete="off" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>
-        <p role="status">{wanted ? `${found.length} of ${words.length}` : `${words.length} words`}</p>
+        <p role="status">{query.trim() ? `${found.length} of ${words.length}` : `${words.length} words`}</p>
       </div>
       {found.length ? (
         <dl className="fm-glossary">

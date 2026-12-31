@@ -4,6 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { chapterOf, chapters, checked, firstPage, lastPage, soon, type Chapter as Data } from "@/data/manual";
 import { isFlipped, textOf } from "@/lib/manual";
 import { Hand } from "./Hand";
+import { Linked } from "./Linked";
 import { Spread } from "./Spread";
 import { Tabs } from "./Tabs";
 import { Try } from "./Try";
@@ -42,7 +43,9 @@ export function Chapter({ slug, opening, figures }: Props) {
                   {chapter.hurry.map(({ ask, answer }) => (
                     <div key={ask}>
                       <dt>{ask}</dt>
-                      <dd>{answer}</dd>
+                      <dd>
+                        <Linked>{answer}</Linked>
+                      </dd>
                     </div>
                   ))}
                 </dl>

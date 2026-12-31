@@ -12,13 +12,14 @@ const write = (date: Date, options: Intl.DateTimeFormatOptions) =>
 
 function meaningOf({ starts, lists, loader }: ReturnType<typeof stateOn>, { renewed }: Pc) {
   if (!starts)
-    return "Now Windows brings a loader with a new name on its card, and this BIOS only knows the old ones. The bouncer sends Windows home.";
-  if (renewed) return "New names in time. This PC slept through all three days, like most of them.";
+    return "Windows has a new loader by now, with a new name on its card, and this BIOS only knows the old ones. The bouncer sends Windows home.";
+  if (renewed)
+    return "The new names came in time, so none of the three days makes a difference here. Most PCs are like this one.";
   if (!lists)
     return loader
-      ? "It starts as if nothing had happened. But the second list doesn't grow any more."
-      : "It still starts. It just stays the way it was in October, holes included.";
-  return "Three names, all of them good. So far nobody has to do anything.";
+      ? "It starts as if nothing had happened, but the second list doesn’t get any longer."
+      : "It still starts. But its loader stays the way it was in October, with every hole that is found from now on.";
+  return "All three names are still good, so there is nothing to do yet.";
 }
 
 /** Fig. 2.4: the names on the first list, and the year in which they ran out. */
@@ -28,6 +29,8 @@ export function Names() {
   const date = dayOf(day);
   const today = iso(date);
   const now = stateOn(today, pc);
+  /** What hangs on the wall is what this BIOS knows. */
+  const fresh = pc.renewed && !pc.reset;
 
   const flip = (which: keyof Pc) => () => {
     setPc((last) => ({ ...last, [which]: !last[which] }));
@@ -42,11 +45,11 @@ export function Names() {
             {names.map(({ name, signs, until }) => {
               const out = today > until;
               return (
-                <li key={name} data-out={(out && !pc.renewed) || undefined} data-new={pc.renewed || undefined}>
+                <li key={name} data-out={(out && !fresh) || undefined} data-new={fresh || undefined}>
                   <span>{signs}</span>
                   <b>Microsoft</b>
                   <span>
-                    {pc.renewed ? "New since 2023" : `2011 to ${write(new Date(until), { month: "long", day: "numeric" })}, 2026`}
+                    {fresh ? "New since 2023" : `2011 to ${write(new Date(until), { month: "long", day: "numeric" })}, 2026`}
                   </span>
                 </li>
               );

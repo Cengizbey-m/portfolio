@@ -19,7 +19,7 @@ export type Chapter = {
   /** Double pages of text, without the first and the last one of the chapter. */
   spreads: number;
   /** What a reader in a hurry came for. */
-  hurry: { ask: string; answer: string }[];
+  hurry: { ask: string; /** May hold links: [page 14](#before) */ answer: string }[];
   sources: { title: string; by: string; url: string }[];
 };
 
@@ -42,21 +42,22 @@ export const chapters: Chapter[] = [
     hurry: [
       {
         ask: "What did I switch on?",
-        answer: "A small locked computer inside your computer. It keeps keys, uses them when asked and never hands one over.",
+        answer:
+          "A small locked computer inside your computer. It works with secret keys and never hands one over, not even to you.",
       },
       {
         ask: "Why does a game care?",
         answer:
-          "A cheat runs on your PC, so it can make your PC lie. This part is hard to lie with, and it stays the same when somebody opens a new account.",
+          "A cheat can make your PC lie about itself, and this is the one part that is very hard to lie with. It is also still the same one when somebody comes back from a ban with a new account.",
       },
       {
         ask: "Is it watching me?",
-        answer: "No. It can't see your screen, your files or your games. It only answers when it is asked.",
+        answer: "No. It has no idea what is on your screen or in your files. It waits until a program asks it for something.",
       },
       {
         ask: "Can I just switch it on?",
         answer:
-          "Most of the time, yes. Read page 14 first. There is one key you want to have on paper before you touch anything.",
+          "Most of the time, yes. But read [page 14](#before) first, because there is one key you want to have on paper before you touch anything.",
       },
     ],
     sources: [
@@ -146,16 +147,17 @@ export const chapters: Chapter[] = [
       {
         ask: "Why does a game care?",
         answer:
-          "A cheat that starts before Windows can hide from everything that comes later, the anti-cheat included. This shuts that door.",
+          "A cheat that starts before Windows can hide from everything that comes later, and that includes the anti-cheat. Secure Boot keeps it from starting there.",
       },
       {
-        ask: "Isn't that the same as TPM 2.0?",
-        answer: "No. The TPM remembers what started and stops nobody. Secure Boot stops things and remembers nothing.",
+        ask: "Isn’t that the same as TPM 2.0?",
+        answer:
+          "No, although games often ask for both. The TPM can tell somebody afterwards what has started on your PC. Secure Boot decides who may start in the first place.",
       },
       {
         ask: "Can I just switch it on?",
         answer:
-          "On a newer PC, most of the time. Read page 30 first. With one old setting, Windows doesn't start any more afterwards.",
+          "On a newer PC, most of the time. Read [page 30](#before) first, though. There is one old setting with which Windows doesn’t start any more afterwards.",
       },
     ],
     sources: [

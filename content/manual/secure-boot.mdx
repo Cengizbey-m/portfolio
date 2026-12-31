@@ -2,11 +2,11 @@
 
 ## The first one up
 
-Your PC starts like a morning in a house full of people. One gets up and wakes the next. The <Word is="firmware">firmware</Word> wakes a <Word is="bootloader">loader</Word>, the loader wakes Windows, Windows wakes the drivers. The guard that your game brings along comes late in that row.
+A PC starts like a house full of people in the morning, where everybody wakes the next one. The <Word is="firmware">firmware</Word> wakes a <Word is="bootloader">loader</Word>, the loader wakes Windows, and Windows wakes its drivers. The guard that your game brings along is one of the last to get up.
 
-Nobody in it can check who was up before. So a cheat that gets up first can tell all the others that the house is empty, and they will believe it.
+None of them can know what happened before they opened their eyes. So a cheat that gets up first can tell all the others that the house is empty, and they will believe it, because there is nobody else they could ask.
 
-A program that sneaks in at the front is called a <Word is="bootkit">bootkit</Word>. Asking Windows to look for one doesn't help much. Windows has a good look around and reports, in all honesty, that everything is fine.
+A program that sneaks in at the front like that is called a <Word is="bootkit">bootkit</Word>. Looking for one from inside Windows doesn’t help much. Windows has a good look around and reports, in all honesty, that everything is fine.
 
 <Try>Move the stranger along the row and read what the anti-cheat says.</Try>
 
@@ -16,13 +16,13 @@ A program that sneaks in at the front is called a <Word is="bootkit">bootkit</Wo
 
 ## A bouncer at the front door
 
-Secure Boot puts a bouncer in front of that row. It is part of the firmware, so nobody gets up earlier. Whoever wants to start has to show a card first.
+Secure Boot puts a bouncer in front of that row. The bouncer belongs to the firmware, which is awake before everybody else, and wants to see a card from whoever comes to the door.
 
-The card is a <Word is="signing">signature</Word>, the same trick as the clerk's stamp in chapter 1. Somebody signed for exactly this file. The bouncer has a list of names whose cards count, and Microsoft is on it in every PC made for Windows.
+The card is a <Word is="signing">signature</Word>, the same trick as the stamp in chapter 1: somebody has signed for exactly this file. The bouncer has a list with the names of those whose cards count, and in every PC made for Windows one of them is Microsoft.
 
-What a program is up to is not the question at this door. Linux gets in too: Ubuntu brings a small helper along that has a card from Microsoft.
+What a program is up to doesn’t matter at this door. Linux gets in as well, because Ubuntu sends a small helper ahead that has a card from Microsoft.
 
-And the clerk? The clerk lets everybody pass and remembers them. The bouncer stops people and remembers nobody. Games like to have both.
+If you come from chapter 1, you may wonder what the clerk is for, then. The clerk can tell a game later on who came by this morning, which a bouncer never writes down. Quite a few games want both.
 
 </Spread>
 
@@ -30,11 +30,11 @@ And the clerk? The clerk lets everybody pass and remembers them. The bouncer sto
 
 ## The guest in the long coat
 
-In 2022 a bootkit called BlackLotus was for sale on hacker forums, for $5,000. It could walk past Secure Boot, and it did so with a real card.
+In 2022 a bootkit called BlackLotus was for sale on hacker forums, for $5,000. It walked straight past Secure Boot, and it had a real card.
 
-It brought an old loader of Windows along, signed by Microsoft before anybody knew about the hole in it. Since January 2022 there has been a better version, but the old file kept its card. The bouncer looked at the card and opened the door.
+The trick was to bring an old loader of Windows along. Microsoft had signed that one before anybody knew about the hole in it. A repaired loader came out in January 2022, but nobody had taken the card away from the old one, so the bouncer looked at it and opened the door.
 
-That is why there is a second list, for files that stay out although their card is fine. It holds their <Word is="hash">fingerprints</Word>, and Windows updates make it longer. On June 9, 2026 eleven forgotten loaders went on it. Researchers at ESET had shown that each of them lets anybody in.
+That is what the second list is for. It has the <Word is="hash">fingerprints</Word> of files that have to stay out even though their card is fine, and Windows updates keep making it longer. On June 9, 2026 it got eleven more, old loaders that everybody had forgotten about until researchers at ESET showed what they let in.
 
 <Try>Let the coat in once. Then send the new list, and try to cheat it.</Try>
 
@@ -44,11 +44,11 @@ That is why there is a second list, for files that stay out although their card 
 
 ## The names of 2011
 
-Every name on the first list has a last day, like a bank card. The names in most PCs were from 2011, and in 2026 they ran out: on June 24, June 27 and October 19.
+Every name on the first list runs out some day, like a bank card. The ones in most PCs were from 2011, and this was the year: June 24, June 27 and October 19, 2026.
 
-You may have missed it, because nothing went dark. Whatever was signed in time still gets in. A PC with the old names starts like before and gets its normal Windows updates. But nobody can sign anything new with a name that has run out, so its loader and its second list stay as they are, while the holes get older.
+You probably didn’t notice. What was signed in time still gets in, so a PC that only has the old names starts as it always did and gets its normal Windows updates. It just doesn’t get new loaders any more, or additions to the second list, because nobody can sign those with a name that has run out.
 
-Most PCs received the new names, made in 2023, through Windows Update. You can look it up under Windows Security, Device security, Secure Boot. The words to hope for are "all required certificate updates have been applied". <Word is="certificate">Certificate</Word> is the real word for these names.
+Most PCs got new names, made in 2023, through Windows Update. To see whether yours did, open Windows Security and go to Device security, Secure Boot. You want to read “all required certificate updates have been applied”. <Word is="certificate">Certificate</Word> is the real word for what is called a name here.
 
 </Spread>
 
@@ -56,10 +56,10 @@ Most PCs received the new names, made in 2023, through Windows Update. You can l
 
 ## Before you flip this one
 
-1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. Two lines count: BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
-2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word>, and with the switch flipped Windows won't start. MBR2GPT, a tool from Microsoft, changes the layout. Copy your files somewhere else first, because there is no way back.
-3. **Have the long key ready.** It is the one from chapter 1, at aka.ms/myrecoverykey. Pause <Word is="bitlocker">BitLocker</Word> for the restart.
-4. **Don't load defaults.** An old BIOS has never heard of the new names. Set back to its defaults, it may turn away Windows itself.
+1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. You need two lines from it, BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
+2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, MBR2GPT. Copy your files somewhere else before you use it, because it can’t undo what it does.
+3. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
+4. **Don’t load defaults.** An old BIOS has never heard of the names from 2023. Set back to its defaults, it may turn away Windows itself.
 
 </Spread>
 
@@ -67,13 +67,13 @@ Most PCs received the new names, made in 2023, through Windows Update. You can l
 
 ## The grey switch
 
-You find Secure Boot in the menu, and it is grey. Good. You are in the right place, something else just has to go first.
+So you have found Secure Boot in the menu, and it is grey. That is normal, it waits for another switch.
 
-It is called <Word is="csm">CSM</Word>, an old way to start for systems from before Windows 8. Nobody showed a card in those days. A bouncer at the front makes no sense while the back door is open, so the switch waits until CSM is off.
+The other one is called <Word is="csm">CSM</Word>. It lets systems from before Windows 8 start the old way, and in those days nobody had a card. With that back door open there is no point in a bouncer at the front, so the board doesn’t offer you one until CSM is off.
 
-Two switches in that order, then save. Some boards want a restart in between.
+Change both, in that order, and save. Some boards want a restart in between.
 
-Still grey after that? Then the lists are missing. The line that brings them back is called "Restore factory keys" or something close to it. Update the BIOS first, so that it doesn't bring back the lists of 2011.
+If it is still grey after that, the lists are missing. Look for a line called “Restore factory keys” or something close to it. Update the BIOS before you use it, or you may get the lists of 2011 back.
 
 <Try>Pick your board, press the power button, and be quick.</Try>
 

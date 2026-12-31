@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { boards, boardOf, doors } from "../data/boards.ts";
-import { here, isDone, isGrey, nextGoal, press, setupFor, start, type Key, type Setup, type State } from "./bios.ts";
+import { here, isDone, isGrey, nextGoal, press, setupFor, start, tap, type Key, type Setup, type State } from "./bios.ts";
 
 const asus = setupFor(boardOf("ASUS", "Intel"), "tpm");
 
@@ -33,7 +33,8 @@ function choose(value: string, state: State, setup: Setup) {
   assert.ok(state.list, "no list of values opened");
   const { values } = here(state, setup).option!;
   while (values![state.list!.at] !== value) state = press(state, "down", setup);
-  return press(state, "enter", setup);
+  state = press(state, "enter", setup);
+  return state.ask === "note" ? press(state, "enter", setup) : state;
 }
 
 test("whoever is slow with the key ends up in Windows, and there is no TPM yet", () => {
@@ -161,4 +162,39 @@ test("in the second lesson the TPM is on already", () => {
   const board = boardOf("ASRock", "Intel");
   const setup = setupFor(board, "secure-boot");
   assert.equal(here(walk(setup, board.tpm.path), setup).option.values![0], board.tpm.set);
+});
+
+test("a finger goes straight to a tab, a row and a value", () => {
+  const gigabyte = setupFor(boardOf("Gigabyte", "AMD"), "tpm");
+  const at = (label: string, rows: readonly { label: string }[]) => rows.findIndex((row) => row.label === label);
+  let state = press(press(start, "power", gigabyte), "setup", gigabyte);
+
+  state = tap(state, { tab: at("Settings", gigabyte.tabs) }, gigabyte);
+  assert.deepEqual(here(state, gigabyte).title, ["Settings"]);
+  state = tap(state, { row: at("Miscellaneous", here(state, gigabyte).rows) }, gigabyte);
+  assert.deepEqual(here(state, gigabyte).title, ["Settings", "Miscellaneous"], "one tap opens a page");
+  state = tap(state, { row: at("AMD CPU fTPM", here(state, gigabyte).rows) }, gigabyte);
+  assert.ok(state.list, "one tap opens the list");
+  assert.equal(tap(state, { tab: 0 }, gigabyte), state, "an open list has to be answered first");
+  state = tap(state, { value: 1 }, gigabyte);
+  assert.equal(nextGoal(state, gigabyte), undefined);
+  state = press(press(state, "save", gigabyte), "yes", gigabyte);
+  assert.ok(isDone(state, gigabyte));
+});
+
+test("ASUS shows a notice after the change, and it only wants to be read", () => {
+  const board = boardOf("ASUS", "Intel");
+  const setup = setupFor(board, "tpm");
+  const [first, second, last] = board.tpm.path;
+  const tapOn = (state: State, label: string) =>
+    tap(state, { row: here(state, setup).rows.findIndex((row) => row.label === label) }, setup);
+
+  let state = press(press(start, "power", setup), "setup", setup);
+  state = tap(state, { tab: setup.tabs.findIndex(({ label }) => label === first) }, setup);
+  state = tap(tapOn(tapOn(state, second), last), { value: 1 }, setup);
+  assert.equal(state.ask, "note");
+  assert.equal(nextGoal(state, setup), undefined, "the change is made already");
+  state = press(state, "enter", setup);
+  assert.equal(state.ask, undefined);
+  assert.equal(state.where, "menu");
 });

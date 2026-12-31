@@ -323,26 +323,24 @@
 
 /* ---------------------------------------------------------- Fig. 1.3, the comic strip */
 
-.strip {
-  display: grid;
-  gap: 0.75rem;
+/* Everything in a panel is measured against the panel, so it looks the same on every page width. */
+.evening {
+  container: evening / inline-size;
   width: 100%;
   max-width: 34rem;
 }
+.strip {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.125rem;
+}
 .strip > li {
   position: relative;
-  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+  aspect-ratio: 1.8;
   overflow: hidden;
   border: 5px solid var(--ink);
   background: var(--tone);
-}
-@media (min-width: 480px) {
-  .strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .strip > li {
-    aspect-ratio: 1.12;
-  }
 }
 .strip-says {
   position: absolute;
@@ -361,24 +359,24 @@
 .strip-bubble {
   position: absolute;
   z-index: 1;
-  right: 0.5rem;
-  bottom: 30%;
-  width: 43%;
-  padding: 0.5rem 0.625rem 0.5625rem;
+  top: 14cqi;
+  right: 4cqi;
+  width: 50cqi;
+  padding: 0.5em 0.625em 0.5625em;
   border: 4px solid var(--ink);
-  border-radius: 0.875rem;
+  border-radius: 0.875em;
   background: #fffaf0;
   color: var(--ink);
-  font: 800 1rem/1.2 var(--font-display);
+  font: 800 1.0625rem/1.2 var(--font-display);
   font-stretch: 82%;
 }
 .strip-bubble::before {
   content: "";
   position: absolute;
-  bottom: 0.875rem;
+  bottom: 0.875em;
   right: 100%;
-  width: 1rem;
-  height: 1rem;
+  width: 1em;
+  height: 1em;
   background: var(--ink);
   clip-path: polygon(0 40%, 100% 0, 100% 100%);
 }
@@ -390,43 +388,42 @@
 }
 .strip-server {
   position: absolute;
-  bottom: -16%;
-  left: 2%;
-  width: 60%;
+  bottom: -12cqi;
+  left: 3cqi;
+  width: 38cqi;
 }
 .strip-paper {
   position: absolute;
-  top: 27%;
-  left: 7%;
+  top: 14cqi;
+  left: 9cqi;
   display: grid;
-  gap: 0.125rem;
-  width: 66%;
-  padding: 0.75rem 0.875rem 0.875rem;
+  width: 52cqi;
+  padding: 0.875em 1em;
   background: #fffaf0;
   box-shadow: 5px 5px 0 rgb(11 21 34 / 0.4);
   color: var(--ink);
-  font: 800 0.8125rem/1.5 var(--font-display);
+  font: 800 0.8125rem/1.45 var(--font-display);
   font-stretch: 86%;
-  rotate: -4deg;
+  rotate: -3deg;
 }
 .strip-paper span {
   display: flex;
   justify-content: space-between;
 }
 .strip-paper code {
-  font-size: 0.9375rem;
+  font-size: 1.15em;
 }
 .strip-paper i {
   width: 52%;
-  height: 2.75rem;
-  margin-top: 0.375rem;
+  height: 2.25em;
+  margin-top: 0.375em;
   background: var(--mix);
 }
 .strip-seal {
   position: absolute;
-  right: 0.25rem;
-  bottom: -0.625rem;
-  width: 5rem;
+  right: 0.25em;
+  bottom: -0.75em;
+  width: 5.5em;
 }
 .strip-seal path {
   fill: var(--tomato);
@@ -438,45 +435,98 @@
 }
 .strip-arm {
   position: absolute;
-  right: -1%;
-  bottom: -2%;
-  width: 37%;
+  right: 3cqi;
+  bottom: -2cqi;
+  width: 26cqi;
 }
 .strip-brush {
   position: absolute;
-  bottom: -4%;
-  left: -4%;
-  width: 42%;
+  bottom: -5cqi;
+  left: 0;
+  width: 28cqi;
 }
 .strip-checks {
   position: absolute;
-  inset: 22% 0.75rem 0;
+  inset: 1.875rem 0.75rem 0.25rem;
   display: grid;
   align-content: space-evenly;
   color: var(--ink);
-  font: 800 1rem/1.2 var(--font-display);
+  font: 800 1rem/1.15 var(--font-display);
   font-stretch: 82%;
 }
 .strip-checks li {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.625em;
 }
 .strip-checks svg {
   flex: none;
-  width: 2.5rem;
+  width: 2em;
 }
-.strip.moves > li > :not(.strip-says) {
-  animation: ink-in 240ms ease-out both;
+@container evening (min-width: 22rem) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strip > li {
+    aspect-ratio: 1.12;
+  }
+  .strip-says {
+    font-size: max(0.6875rem, 5cqi);
+  }
+  .strip-bubble {
+    top: 19cqi;
+    right: 3cqi;
+    width: 46cqi;
+    font-size: max(0.6875rem, 6.2cqi);
+  }
+  .strip-server {
+    bottom: -16cqi;
+    left: 1cqi;
+    width: 56cqi;
+  }
+  .strip-paper {
+    top: 23cqi;
+    left: 6cqi;
+    width: 70cqi;
+    padding: 0.875em;
+    font-size: max(0.6875rem, 5.2cqi);
+    line-height: 1.5;
+    rotate: -4deg;
+  }
+  .strip-paper i {
+    height: 3em;
+  }
+  .strip-arm {
+    right: -1cqi;
+    width: 37cqi;
+  }
+  .strip-brush {
+    bottom: -4cqi;
+    left: -4cqi;
+    width: 42cqi;
+  }
+  .strip-checks {
+    inset: 19cqi 4.5cqi 1cqi;
+    font-size: max(0.6875rem, 6.1cqi);
+  }
+  .strip-checks svg {
+    width: 2.4em;
+  }
 }
-.strip.moves > :nth-child(2) > * {
-  animation-delay: 380ms !important;
-}
-.strip.moves > :nth-child(3) > * {
-  animation-delay: 760ms !important;
-}
-.strip.moves > :nth-child(4) > * {
-  animation-delay: 1140ms !important;
+/* On two columns the story comes in one picture after the other. On a phone it is simply there. */
+@container evening (min-width: 22rem) {
+  .strip.moves > li > :not(.strip-says) {
+    animation: ink-in 220ms ease-out both;
+  }
+  .strip.moves > :nth-child(2) > :not(.strip-says) {
+    animation-delay: 90ms;
+  }
+  .strip.moves > :nth-child(3) > :not(.strip-says) {
+    animation-delay: 180ms;
+  }
+  .strip.moves > :nth-child(4) > :not(.strip-says) {
+    animation-delay: 270ms;
+  }
 }
 @keyframes ink-in {
   from {
@@ -568,6 +618,17 @@
 }
 
 /* ---------------------------------------------------------- Fig. 1.5, the signpost */
+
+.signs-ask {
+  margin-bottom: 0.875rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.signs-ask code {
+  color: var(--text);
+  font: 700 1em/1 var(--font-mono);
+}
 
 .signs {
   position: relative;

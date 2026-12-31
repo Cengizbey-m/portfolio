@@ -227,6 +227,11 @@ body {
   opacity: 0.55;
   pointer-events: none;
 }
+/* Can't be used right now, but keeps the focus. */
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
 
 .tag {
   display: inline-flex;

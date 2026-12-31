@@ -35,12 +35,26 @@ async function play(evening: Evening, clerk: Booth): Promise<Scene> {
 /** What the server says, and what it means. The first thing that is wrong decides. */
 function endOf({ stamp, known, number, colour }: Verdict) {
   if (!stamp)
-    return ["Nice painting. No.", "The cheat runs on your PC, so it can change the paper. It can't make a new stamp for it."];
-  if (known) return ["I know this stamp. Goodbye.", "A new account takes five minutes. A new clerk takes new hardware."];
-  if (!number) return ["I heard that one last night.", "An honest answer, but an old one. That is all the number is for."];
+    return [
+      "Nice painting. No.",
+      "The cheat runs on your PC, so it can write whatever it likes on the paper. What it can’t get is a stamp that fits the new colour.",
+    ];
+  if (known)
+    return [
+      "I know this stamp. Goodbye.",
+      "The new account doesn’t help, because the clerk is still the one who was thrown out in May.",
+    ];
+  if (!number)
+    return [
+      "I heard that one last night.",
+      "It is a real answer, and last night it was even true. That is why the server sends a new number every time.",
+    ];
   if (!colour)
-    return ["Something got up before Windows. Not tonight.", "The clerk takes nobody's side. What started is in the bucket."];
-  return ["Come in. Have fun.", "Real stamp, tonight's number, clean start. You press Play and never notice any of this."];
+    return [
+      "Something got up before Windows. Not tonight.",
+      "The cheat has left itself off the list. But its paint is in the bucket, so the colour of the list isn’t the one on the paper.",
+    ];
+  return ["Come in. Have fun.", "All of this takes a moment, and the only thing you see of it is that the game starts."];
 }
 
 export function Question() {
@@ -69,81 +83,83 @@ export function Question() {
   return (
     <figure className="fm-page fm-plate" data-ink="marigold">
       <div className="fm-stage">
-        <ol className={run ? "strip moves" : "strip"} key={run}>
-          <Panel says="You press Play." tone="#6fbde4">
-            <Server mood="asks" />
-            <p className="strip-bubble">
-              Prove it. Put <code>{scene?.number ?? "a number"}</code> on your paper.
-            </p>
-          </Panel>
-          <Panel says={scene?.evening.paper ?? EVENINGS[0].paper} tone="#0f6c74">
-            <div className="strip-paper">
-              <span>
-                Booth <code>{scene?.booth}</code>
-              </span>
-              <span>
-                Number <code>{scene?.answer.number}</code>
-              </span>
-              <span>
-                Colour <code>{scene?.answer.colour}</code>
-              </span>
-              <i style={{ "--mix": scene?.paint.after.at(-1) } as CSSProperties} />
-              {scene ? (
-                <svg className="strip-seal" viewBox="-50 -50 100 100" aria-hidden="true">
-                  <path d={sealPath(scene.answer.seal, 48)} />
-                  <circle r="25" />
-                </svg>
-              ) : null}
-            </div>
-            {scene?.evening.id === "paint" ? (
-              <Brush mix={scene.paint.after.at(-1)!} />
-            ) : scene?.evening.id === "old" ? null : (
-              <Stamping />
-            )}
-          </Panel>
-          <Panel says="The server looks at three things." tone="#f7ecd6">
-            <ul className="strip-checks">
-              <Check good={!verdict || (verdict.stamp && !verdict.known)}>
-                {!verdict || verdict.stamp
-                  ? verdict?.known
-                    ? "Real stamp, thrown out in May"
-                    : "The stamp is real"
-                  : "The stamp doesn't fit"}
-              </Check>
-              <Check good={!verdict || verdict.number}>
-                {!verdict || verdict.number ? "It is tonight's number" : "The number is an old one"}
-              </Check>
-              <Check good={!verdict || verdict.colour}>
-                {!verdict || verdict.colour ? "The colour is right" : "The colour is wrong"}
-              </Check>
-            </ul>
-          </Panel>
-          <Panel says="Then it decides." tone={good ? "#0e4f3f" : "#a92f1d"}>
-            <Server mood={good ? "glad" : "cross"} />
-            <p className="strip-bubble">{answer}</p>
-          </Panel>
-        </ol>
+        <div className="evening">
+          <div className="fm-tools" role="group" aria-label="Pick an evening">
+            {EVENINGS.map((evening) => (
+              <button
+                type="button"
+                key={evening.id}
+                className="btn btn-small btn-line"
+                aria-pressed={scene?.evening.id === evening.id}
+                onClick={() => pick(evening)}
+              >
+                {evening.name}
+              </button>
+            ))}
+          </div>
+          <ol className={run ? "strip moves" : "strip"} key={run}>
+            <Panel says="You press Play." tone="#6fbde4">
+              <Server mood="asks" />
+              <p className="strip-bubble">
+                Prove it. Put <code>{scene?.number ?? "a number"}</code> on your paper.
+              </p>
+            </Panel>
+            <Panel says={scene?.evening.paper ?? EVENINGS[0].paper} tone="#0f6c74">
+              <div className="strip-paper">
+                <span>
+                  Booth <code>{scene?.booth}</code>
+                </span>
+                <span>
+                  Number <code>{scene?.answer.number}</code>
+                </span>
+                <span>
+                  Colour <code>{scene?.answer.colour}</code>
+                </span>
+                <i style={{ "--mix": scene?.paint.after.at(-1) } as CSSProperties} />
+                {scene ? (
+                  <svg className="strip-seal" viewBox="-50 -50 100 100" aria-hidden="true">
+                    <path d={sealPath(scene.answer.seal, 48)} />
+                    <circle r="25" />
+                  </svg>
+                ) : null}
+              </div>
+              {scene?.evening.id === "paint" ? (
+                <Brush mix={scene.paint.after.at(-1)!} />
+              ) : scene?.evening.id === "old" ? null : (
+                <Stamping />
+              )}
+            </Panel>
+            <Panel says="The server looks at three things." tone="#f7ecd6">
+              <ul className="strip-checks">
+                <Check good={!verdict || (verdict.stamp && !verdict.known)}>
+                  {!verdict || verdict.stamp
+                    ? verdict?.known
+                      ? "Real stamp, thrown out in May"
+                      : "The stamp is real"
+                    : "The stamp doesn’t fit"}
+                </Check>
+                <Check good={!verdict || verdict.number}>
+                  {!verdict || verdict.number ? "It is tonight’s number" : "The number is an old one"}
+                </Check>
+                <Check good={!verdict || verdict.colour}>
+                  {!verdict || verdict.colour ? "The colour fits the list" : "The list gives another colour"}
+                </Check>
+              </ul>
+            </Panel>
+            <Panel says="Then it decides." tone={good ? "#0e4f3f" : "#a92f1d"}>
+              <Server mood={good ? "glad" : "cross"} />
+              <p className="strip-bubble">{answer}</p>
+            </Panel>
+          </ol>
+        </div>
       </div>
       <div className="fm-panel">
-        <div className="fm-tools" role="group" aria-label="Pick an evening">
-          {EVENINGS.map((evening) => (
-            <button
-              type="button"
-              key={evening.id}
-              className="btn btn-small btn-line"
-              aria-pressed={scene?.evening.id === evening.id}
-              onClick={() => pick(evening)}
-            >
-              {evening.name}
-            </button>
-          ))}
-        </div>
         <p className="fm-says" role="status">
           {meaning}
         </p>
         <figcaption>
-          <b /> Number, stamp and the three checks are real, made by your browser. A real server also wants to see a certificate
-          from the maker, so that nobody can build a clerk of their own.
+          <b /> Number, stamp and all three checks are real, made by your browser. A real server also wants a certificate from
+          whoever made the TPM, because otherwise anybody could build a clerk of their own.
         </figcaption>
       </div>
     </figure>

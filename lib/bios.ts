@@ -17,11 +17,13 @@ export type Option = {
   reads?: string;
   /** Asks a question first. */
   asks?: Question;
+  /** Shows a notice after the change. */
+  notice?: boolean;
   /** Grey until another switch is set, and what the right side says so long. */
   needs?: Switch & { help: string };
 };
 
-type Question = "save" | "leave" | "clear";
+export type Question = "save" | "leave" | "clear" | "note";
 
 export type Setup = {
   tabs: readonly { label: string; rows: readonly Option[] }[];
@@ -96,6 +98,17 @@ export function press(state: State, key: Key, setup: Setup): State {
   }
 }
 
+/** Where a finger or a mouse goes: straight to a tab, a row or a value in an open list. */
+export type Spot = { tab: number } | { row: number } | { value: number };
+
+export function tap(state: State, spot: Spot, setup: Setup): State {
+  if (state.where !== "menu" || state.ask) return state;
+  if ("value" in spot) return state.list ? press({ ...state, list: { at: spot.value } }, "enter", setup) : state;
+  if (state.list) return state;
+  if ("tab" in spot) return { ...state, tab: spot.tab, rows: [0] };
+  return press({ ...state, rows: [...state.rows.slice(0, -1), spot.row] }, "enter", setup);
+}
+
 const step = (at: number, key: Key, count: number) => (at + (key === "down" || key === "right" ? 1 : count - 1)) % count;
 
 function move(state: State, key: Key, setup: Setup): State {
@@ -130,8 +143,11 @@ function pick(state: State, key: Key, setup: Setup): State {
     case "up":
     case "down":
       return { ...state, list: { at: step(list!.at, key, values.length) } };
-    case "enter":
-      return { ...closed, changed: { ...state.changed, [nameOf([...title, option.label])]: values[list!.at] } };
+    case "enter": {
+      const value = values[list!.at];
+      const changed = { ...state.changed, [nameOf([...title, option.label])]: value };
+      return { ...closed, changed, ...(option.notice && value !== values[0] ? { ask: "note" } : {}) };
+    }
     case "esc":
       return closed;
     default:
@@ -143,6 +159,7 @@ function answer(state: State, key: Key): State {
   const { ask, ...closed } = state;
   if (key === "no" || key === "esc") return closed;
   if (key !== "yes" && key !== "enter") return state;
+  if (ask === "note") return closed;
   if (ask === "clear") return { ...closed, cleared: true };
   const saved = ask === "save" ? { ...state.saved, ...state.changed } : state.saved;
   return { ...closed, where: "windows", saved, changed: {} };
@@ -219,6 +236,7 @@ export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
 
   const { csm, secureBoot } = doors[maker];
   const old = csm.set === "UEFI" ? "CSM" : "Enabled";
+  const off = tpm.set === "Firmware TPM" ? "Discrete TPM" : "Disabled";
   const second = lesson === "secure-boot";
   const places: { path: readonly string[]; options: readonly Option[] }[] = [
     {
@@ -226,7 +244,8 @@ export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
       options: [
         {
           label: tpm.path.at(-1)!,
-          values: second ? [tpm.set, "Disabled"] : ["Disabled", tpm.set],
+          values: second ? [tpm.set, off] : [off, tpm.set],
+          notice: tpm.notice && !second,
           help: second
             ? "The clerk from chapter 1. Already at work."
             : "Opens the booth. The clerk has been in there the whole time.",
@@ -254,7 +273,7 @@ export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
               help: "Puts the bouncer in front of the door.",
               needs: { ...csm, help: `Grey as long as ${csm.path.at(-1)} says ${old}. The old way in has no bouncer.` },
             },
-            { label: "Key Management", reads: "Factory keys", help: "The lists of the bouncer. Look, don't touch." },
+            { label: "Key Management", reads: "Factory keys", help: "The lists of the bouncer. Look, don’t touch." },
           ]
         : [{ label: secureBoot.path.at(-1)!, reads: "Off", help: "Another switch that games ask for, and another chapter." }],
     },

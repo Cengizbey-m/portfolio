@@ -8,12 +8,14 @@
 /* ---------------------------------------------------------- Fig. 2.1, the row */
 
 .row {
+  container-type: inline-size;
   width: 100%;
   max-width: 38rem;
 }
 .row-people {
+  --tall: calc(min(100cqi / 6, 5.75rem) * 1.464);
   position: relative;
-  height: clamp(15rem, 33vw, 21rem);
+  height: calc(var(--tall) + clamp(7.5rem, 16vw, 11rem));
   border-bottom: 5px solid var(--ink);
 }
 .row-sun {
@@ -48,7 +50,7 @@
 .row-bubble {
   --mid: calc((var(--at) + 0.5) * 100% / 6);
   position: absolute;
-  top: 0;
+  bottom: calc(var(--tall) + 1.375rem);
   left: clamp(4.75rem, var(--mid), 100% - 4.75rem);
   width: 9.5rem;
   padding: 0.625rem 0.75rem 0.6875rem;
@@ -115,10 +117,10 @@
   line-height: 1.35;
 }
 .door-list {
-  top: 6%;
+  top: -1.5%;
   left: 0;
-  width: 27%;
-  min-width: 7rem;
+  min-width: 27%;
+  white-space: nowrap;
   rotate: -3deg;
 }
 :is(.door-list, .coat-list) b {

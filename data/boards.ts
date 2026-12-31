@@ -1,18 +1,37 @@
 /** A switch in the BIOS: the way through the menus, with the switch itself at the end, and what it has to say. */
-export type Switch = { path: readonly string[]; set: string };
+export type Switch = { path: readonly string[]; set: string; /** The board shows a notice after the change. */ notice?: boolean };
 
-export type Board = { maker: string; chip: "Intel" | "AMD"; tpm: Switch };
+export type Board = {
+  maker: string;
+  chip: "Intel" | "AMD";
+  tpm: Switch;
+  /** What the signpost says where nobody can know the exact way. */
+  signs?: readonly string[];
+};
+
+/** Laptops and PCs that come ready-made. Every one of them has its own menu. */
+export const another = "Another PC";
 
 /** The key that opens the BIOS while the logo shows. */
-export const keys: Readonly<Record<string, string>> = { ASUS: "Del", MSI: "Del", Gigabyte: "Del", ASRock: "F2 or Del" };
+export const keys: Readonly<Record<string, string>> = {
+  ASUS: "Del",
+  MSI: "Del",
+  Gigabyte: "Del",
+  ASRock: "F2 or Del",
+  [another]: "F2 or Del",
+};
 
 /**
- * Where the TPM sits on boards you can buy in a shop. Checked against Riot's TPM guide and the makers' manuals on
- * December 31, 2026. Menus differ from board to board.
+ * Where the TPM sits on boards you can buy in a shop. From Riot's TPM guide and, for ASUS, from their own page. The names
+ * for all other PCs are the ones Microsoft lists. Read on December 31, 2026. Menus differ from board to board.
  */
 export const boards: readonly Board[] = [
-  { maker: "ASUS", chip: "Intel", tpm: { path: ["Advanced", "PCH-FW Configuration", "PTT"], set: "Enabled" } },
-  { maker: "ASUS", chip: "AMD", tpm: { path: ["Advanced", "AMD fTPM Configuration", "AMD fTPM switch"], set: "Enabled" } },
+  { maker: "ASUS", chip: "Intel", tpm: { path: ["Advanced", "PCH-FW Configuration", "PTT"], set: "Enabled", notice: true } },
+  {
+    maker: "ASUS",
+    chip: "AMD",
+    tpm: { path: ["Advanced", "AMD fTPM Configuration", "TPM Device Selection"], set: "Firmware TPM" },
+  },
   {
     maker: "MSI",
     chip: "Intel",
@@ -31,6 +50,18 @@ export const boards: readonly Board[] = [
   { maker: "Gigabyte", chip: "AMD", tpm: { path: ["Settings", "Miscellaneous", "AMD CPU fTPM"], set: "Enabled" } },
   { maker: "ASRock", chip: "Intel", tpm: { path: ["Security", "Intel Platform Trust Technology"], set: "Enabled" } },
   { maker: "ASRock", chip: "AMD", tpm: { path: ["Advanced", "CPU Configuration", "AMD fTPM Switch"], set: "AMD CPU fTPM" } },
+  {
+    maker: another,
+    chip: "Intel",
+    tpm: { path: ["Security", "Intel PTT"], set: "Enabled" },
+    signs: ["Security, Advanced or Trusted Computing", "Intel PTT or Security Device", "Enabled"],
+  },
+  {
+    maker: another,
+    chip: "AMD",
+    tpm: { path: ["Security", "AMD fTPM switch"], set: "Enabled" },
+    signs: ["Security, Advanced or Trusted Computing", "AMD fTPM switch or Security Device", "Enabled"],
+  },
 ];
 
 /**
@@ -53,6 +84,10 @@ export const doors: Readonly<Record<string, { csm: Switch; secureBoot: Switch }>
   ASRock: {
     csm: { path: ["Boot", "CSM"], set: "Disabled" },
     secureBoot: { path: ["Security", "Secure Boot", "Secure Boot"], set: "Enabled" },
+  },
+  [another]: {
+    csm: { path: ["Boot", "Legacy Support"], set: "Disabled" },
+    secureBoot: { path: ["Security", "Secure Boot"], set: "Enabled" },
   },
 };
 

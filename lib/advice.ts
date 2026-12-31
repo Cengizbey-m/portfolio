@@ -11,8 +11,8 @@ export function adviceFor(mode: Mode, state: SecureBoot): { light: "red" | "ambe
       light: "red",
       says:
         state === "On"
-          ? "These two can't both be true. The bouncer only works with UEFI. Have another look."
-          : "Stop. The disk comes first, that is step 2. Flip the switch now, and Windows won't start.",
+          ? "These two can’t both be true. The bouncer only works with UEFI. Have another look."
+          : "Stop. The disk comes first, that is step 2. Flip the switch now, and Windows won’t start.",
     };
   if (state === "On") return { light: "green", says: "It is on already. Close the window and go play." };
   return {
@@ -20,6 +20,6 @@ export function adviceFor(mode: Mode, state: SecureBoot): { light: "red" | "ambe
     says:
       state === "Off"
         ? "Good news, only the switch is missing. Do steps 3 and 4, then turn the page."
-        : "The PC could, but the BIOS doesn't offer it. Look for a newer BIOS on the website of the board maker first.",
+        : "The PC could, but the BIOS doesn’t offer it. Look for a newer BIOS on the website of the board maker first.",
   };
 }

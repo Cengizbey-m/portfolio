@@ -20,16 +20,20 @@ export function Clerk() {
   const [check, setCheck] = useState<Check>();
   const [clerk, setClerk] = useState<"waits" | "stamps" | "refuses">("waits");
   const [inside, setInside] = useState(false);
-  const [refusal, setRefusal] = useState<{ name: string; message: string }>();
+  /** What stands on the paper right now. Somebody who types fast is ahead of the checks. */
+  const latest = useRef(text);
+  const [refused, setRefused] = useState(false);
 
   useEffect(() => {
     booth.current ??= openBooth();
   }, []);
 
-  const good = check?.text === text ? check.good : undefined;
+  // While a new check runs, the last word stands.
+  const good = check?.good;
 
   async function push() {
-    setRefusal(undefined);
+    if (inside || !text.trim()) return;
+    setRefused(false);
     setInside(true);
     await wait(420);
     const bytes = await stamp(await booth.current!, text);
@@ -43,19 +47,25 @@ export function Clerk() {
   }
 
   async function write(next: string) {
+    latest.current = next;
     setText(next);
-    setRefusal(undefined);
-    if (seal) setCheck({ text: next, good: await fits(await booth.current!, next, seal.bytes) });
+    setRefused(false);
+    if (!seal) return;
+    const good = await fits(await booth.current!, next, seal.bytes);
+    setCheck((last) => (next === latest.current ? { text: next, good } : last));
   }
 
   async function beg() {
+    if (inside) return;
     setClerk("refuses");
-    setRefusal(await askForKey(await booth.current!));
+    setRefused(await askForKey(await booth.current!).then(({ name }) => /^InvalidAccess/.test(name)));
     await wait(900);
     setClerk("waits");
   }
 
   const changeOneLetter = () =>
+    !inside &&
+    seal &&
     write(
       text.replace(/[a-z]/i, (letter) => (letter.toLowerCase() === "z" ? "a" : String.fromCharCode(letter.charCodeAt(0) + 1))),
     );
@@ -73,7 +83,7 @@ export function Clerk() {
                 rows={3}
                 maxLength={70}
                 value={text}
-                disabled={inside}
+                readOnly={inside}
                 onChange={(e) => write(e.target.value)}
               />
               {seal ? (
@@ -90,30 +100,30 @@ export function Clerk() {
       </div>
       <div className="fm-panel">
         <div className="fm-tools">
-          <button type="button" className="btn btn-small" disabled={inside || !text.trim()} onClick={push}>
+          <button type="button" className="btn btn-small" aria-disabled={inside || !text.trim()} onClick={push}>
             Push it through
           </button>
-          <button type="button" className="btn btn-small btn-line" disabled={inside || !seal} onClick={changeOneLetter}>
+          <button type="button" className="btn btn-small btn-line" aria-disabled={inside || !seal} onClick={changeOneLetter}>
             Change one letter
           </button>
-          <button type="button" className="btn btn-small btn-line" disabled={inside} onClick={beg}>
+          <button type="button" className="btn btn-small btn-line" aria-disabled={inside} onClick={beg}>
             Ask for the stamp itself
           </button>
         </div>
         <p className="fm-says" role="status">
-          {refusal
-            ? `“No.” Your browser means it: ${refusal.name}, ${refusal.message}`
+          {refused
+            ? "“No.” Your browser made this stamp in such a way that nobody can have it, not even the page that asked for it."
             : inside
               ? "Thunk."
               : good === undefined
                 ? "No stamp yet."
                 : good
                   ? "The stamp fits. This paper was in the booth, and nobody has changed it since."
-                  : "The stamp doesn't fit any more. It was made for other words, so this paper is worth nothing."}
+                  : "The stamp doesn’t fit any more. It was made for what it said before, so this paper is worth nothing."}
         </p>
         <figcaption>
-          <b /> The clerk is played by your browser, with a key it made a moment ago. A web page can&rsquo;t reach the TPM in your
-          PC, and that is how it should be.
+          <b /> The clerk is played by your browser, with a key it made a moment ago. The real one in your PC isn&rsquo;t asked
+          and doesn&rsquo;t notice any of this.
         </figcaption>
       </div>
     </figure>

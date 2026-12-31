@@ -2,11 +2,11 @@
 
 ## The clerk in the booth
 
-Somewhere in your PC sits a clerk in a locked booth. You can push a paper through the slot. The clerk stamps it and pushes it back. That is the whole job.
+Somewhere in your PC there is a clerk in a locked booth. You push a sheet of paper through the slot, the clerk stamps it and pushes it back out, and nothing else ever happens in there.
 
-Anybody can check the stamp. Nobody can borrow it. You can't, Windows can't, and a virus that has taken over Windows can't either. It never leaves the booth.
+The stamp itself stays inside. You can’t get it out and neither can Windows, so even a virus that runs your whole PC has to queue at the slot like everybody else. And because no two booths have the same stamp, anybody who gets the paper later can tell which one it came from.
 
-The booth is a tiny chip on the mainboard or, in newer PCs, usually a locked corner of the processor. Both are called TPM, for Trusted Platform Module. The stamp is a secret key, and stamping is called <Word is="signing">signing</Word>.
+In older PCs the booth is a small chip of its own. Newer ones usually keep it in a locked corner of a bigger chip. Either way it is called a TPM, short for Trusted Platform Module, and what the clerk does there is called <Word is="signing">signing</Word>.
 
 <Try>Write something, push it through the slot, then change one letter.</Try>
 
@@ -16,11 +16,11 @@ The booth is a tiny chip on the mainboard or, in newer PCs, usually a locked cor
 
 ## It remembers how you woke up
 
-When you press the power button, programs start one after another. First the <Word is="firmware">firmware</Word>, then a loader, then Windows, then the drivers. Each one shows the next one to the clerk before it lets it start.
+When you press the power button, programs start one after another: first the <Word is="firmware">firmware</Word>, then a loader, then Windows and its drivers. Before one of them starts the next, it holds it up to the window so that the clerk can have a look.
 
-The clerk doesn't write a list. There is a bucket of paint in the booth, and every program adds its colour. Paint can't be taken out again, so the colour at the end stands for everything that started.
+The clerk doesn’t keep a list. There is a bucket of paint in the booth, every program that comes by adds its own colour, and nobody can take paint back out of a bucket. So in the end there is one colour left, and it only comes out like that if exactly these programs started in exactly this order.
 
-Swap one tin and look at the row below. Everything after it comes out wrong, and no later tin can make it right again.
+Don’t look for logic in the mixing, by the way. Orange and pink may very well make blue here. That is on purpose, because if you could work it out, a cheat could too, and then it would know which tin puts everything right again.
 
 </Spread>
 
@@ -28,23 +28,23 @@ Swap one tin and look at the row below. Everything after it comes out wrong, and
 
 ## What the game asks
 
-You press Play. The server of the game has never seen your PC, and it knows that a cheat could answer for it. So it doesn't ask the game. It asks the clerk.
+You press Play. The server of the game has never seen your PC, and whatever your PC says could just as well be written by a cheat. So it asks for something with a stamp on it.
 
-It sends a random number. The clerk writes that number and the colour of the bucket on a paper, stamps it and sends it back. The stamp says who is answering. The colour says what started. The number says that the answer is from today.
+It sends a number that nobody has used before. The clerk writes the number and the colour of the bucket on one sheet, stamps it and sends it back, and your PC adds a list of everything it started. Then the server mixes the paint from that list for itself. If it gets another colour than the one under the stamp, somebody has tidied up the list.
 
-This is called <Word is="attestation">attestation</Word>. Call of Duty does all of it and lets a server of Microsoft check the paper. Riot, who make Valorant, wrote in 2024 what else the stamp is good for: "we could easily banish the chip from this realm forever."
+This is called <Word is="attestation">attestation</Word>. Call of Duty does it and has the papers checked by Microsoft. It also works as a ban, since no two stamps are the same: with it, Riot wrote about Valorant’s anti-cheat in 2024, “we could easily banish the chip from this realm forever.”
 
 </Spread>
 
 <Spread no="4" id="limits">
 
-## What it can't do
+## What it can’t do
 
-A switch that so many games ask for sounds like a cure. It is a lock on one door, the one that stands open while your PC starts.
+With so many games asking for it, you could think that this ends cheating. It doesn’t. The clerk has never stopped anybody, it only makes it hard to lie about who was there when your PC started.
 
-A cheat that comes in later uses another door. That is why these games still bring a guard of their own, and why there are still cheaters in games that ask for a TPM.
+A cheat that shows up later, when Windows has been running for an hour, never comes near the booth. Finding that one is still the job of the <Word is="anti-cheat">anti-cheat</Word>, and it is why you keep meeting cheaters in games that ask for a TPM.
 
-What the lock does well: it is hard to lie about how the PC started, and a new name is not enough to come back.
+Where the TPM really hurts them is afterwards. A new account costs nothing, but the clerk who was banned sits in a processor or on a mainboard, and somebody has to pay for the next one.
 
 </Spread>
 
@@ -52,10 +52,10 @@ What the lock does well: it is hard to lie about how the PC started, and a new n
 
 ## Before you flip the switch
 
-1. **Look first.** Press the Windows key and R, type `tpm.msc` and press Enter. If it says "ready for use" and version 2.0, somebody has done it for you. Go and play.
-2. **Find the long key.** Windows may have locked your disk with <Word is="bitlocker">BitLocker</Word>, and changes in the <Word is="bios">BIOS</Word> can make it ask for a key with 48 digits. Open aka.ms/myrecoverykey on your phone and write it down. Microsoft can't make you a new one.
-3. **Pause the lock.** If BitLocker is on, the Control Panel has a line called "Suspend protection". It comes back by itself after a restart.
-4. **Switch it on, never clear it.** "Enable" opens the booth. "Clear" throws the keys away.
+1. **Look first.** Press the Windows key and R, type `tpm.msc` and press Enter. If it says “ready for use” and version 2.0, this part is done. If your game still complains, it wants [Secure Boot](/manual/secure-boot) as well. That is the next chapter.
+2. **Find the long key.** Windows may have locked your disk with <Word is="bitlocker">BitLocker</Word>, and after a change in the <Word is="bios">BIOS</Word> it can ask for a key with 48 digits. Open [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) on your phone and write it down. Microsoft can’t make you a new one.
+3. **Pause the lock.** On Windows Pro, BitLocker in the Control Panel has a line called “Suspend protection”. It comes back by itself after a restart. Windows Home doesn’t have that line, so there the key from step 2 has to do.
+4. **Leave “Clear TPM” alone.** It throws away every key the clerk has.
 
 </Spread>
 
@@ -63,11 +63,11 @@ What the lock does well: it is hard to lie about how the PC started, and a new n
 
 ## Practice run
 
-You only get one first time in the BIOS. Have it here, where nothing can break.
+You only get one first time in the BIOS. Better have it here, where nothing can break.
 
-Press the power button. Right after that comes the only hard part: one key, pressed while the logo shows. Then follow the signs from the page before, change one word, and save.
+Press the power button. The hard part comes right after it, because you have to hit one key while the logo is still showing. From there on you follow the signs from the page before, change one word and save.
 
-Too slow every time? Windows 11 can take you there: Settings, System, Recovery, Advanced startup, Restart now. On the blue screen after it choose Troubleshoot, Advanced options, UEFI Firmware Settings.
+If you keep missing the logo, Windows 11 can take you there itself: Settings, System, Recovery, Advanced startup, Restart now. On the blue screen that follows, choose Troubleshoot, Advanced options, UEFI Firmware Settings.
 
 <Try>Pick your board on the page before, and this one becomes the same.</Try>
 

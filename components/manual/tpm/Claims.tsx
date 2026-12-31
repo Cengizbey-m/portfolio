@@ -41,7 +41,7 @@ export function Claims() {
             ? "Six things people say. Tap one, and the clerk stamps it."
             : left
               ? `${left} to go.`
-              : "All stamped. You now know more about it than most comment sections."}
+              : "All stamped. That is more than most comment sections know."}
         </p>
         <figcaption>
           <b /> Every stamp has a source. They are listed at the end of this chapter.

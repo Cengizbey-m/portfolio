@@ -57,12 +57,14 @@ export function Paint({ yesterday }: { yesterday: Mixed }) {
           {same
             ? "The same five programs in the same order give the same colour, today and in ten years."
             : first === 0 && others === 1
-              ? "Wrong from the first tin on, and nobody cheated. You updated your BIOS. BitLocker keeps its key behind this colour, so it may now ask you for the long one."
-              : `Wrong from tin ${first + 1} on. ${first < 4 ? "The tins after it may be the real ones, the bucket stays wrong." : "The last one is enough."}`}
+              ? "Wrong from the first tin on, and it wasn’t even a cheat, you only updated your BIOS. BitLocker keeps its key behind this colour, so it may ask you for the long one now."
+              : first < 4
+                ? `Tin ${first + 1} is another one, so from there on every colour is wrong, no matter how honest the next tins are.`
+                : "Only the last tin is another one, and that is enough."}
         </p>
         <figcaption>
-          <b /> Tap a tin to swap it. The bucket is a number with 256 bits, called a PCR, and the mixing is SHA-256. This page
-          really works it out, and paints the results.
+          <b /> Tap a tin to swap it. In a real TPM the bucket is called a PCR and holds a number, and the mixing is done by
+          SHA-256. This page does the same sums and paints the results.
         </figcaption>
       </div>
     </figure>

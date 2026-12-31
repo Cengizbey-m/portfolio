@@ -77,8 +77,8 @@ export default function ManualPage() {
             <div className="fm-page fm-words">
               <h2>How to use it</h2>
               <p>
-                Every figure works. The clerk signs with a real key and the paint is mixed by a real hash function, right here in
-                your browser. Nothing you press is sent anywhere.
+                Every figure works, right here in your browser, and nothing you press is sent anywhere. The clerk signs with a
+                real key, the paint is mixed by a real hash function, and the BIOS has the menus of the real boards.
               </p>
               <p>
                 A dotted line under a word means that a slip of paper is stuck behind it. All the slips together are at the back.
@@ -87,7 +87,14 @@ export default function ManualPage() {
                 Every chapter ends with its sources, last checked on {checked}. If something is wrong, or you know a switch that
                 belongs in here, <Link href="/contact">tell me</Link>.
               </p>
-              <p>The idea is mine. The words, the drawings and the code were made with Claude Code.</p>
+              <h3>Who made it</h3>
+              <p>
+                The idea is mine: take what people switch on because a game told them to, and explain it to somebody who has never
+                written a line of code, with pictures and things to try. The words, the drawings and the code were made with
+                Claude Code. All of it is{" "}
+                <a href="https://github.com/Cengizbey-m/portfolio/tree/main/components/manual">on GitHub</a>, together with the
+                tests.
+              </p>
               <p className="fm-foot">
                 <b>
                   <span className="sr-only">Page </span>3

@@ -7,8 +7,7 @@ export function Mainboard() {
   return (
     <figure className="fm-page fm-plate fm-art" data-ink="marigold">
       <svg
-        viewBox="0 0 600 760"
-        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 10 600 740"
         role="img"
         aria-label="A mainboard from above. A hand points at the processor, where a tiny booth with a light in its window stands in one corner."
         stroke="#0f1b2d"
@@ -17,7 +16,7 @@ export function Mainboard() {
         strokeLinecap="round"
       >
         {Array.from({ length: 18 }, (_, i) => (
-          <path key={i} d="m300 285-90-1100h180z" transform={`rotate(${i * 20} 300 285)`} fill="#ffc64f" stroke="none" />
+          <path key={i} d="m300 285-130-1500h260z" transform={`rotate(${i * 20} 300 285)`} fill="#ffc64f" stroke="none" />
         ))}
         <g transform="rotate(-10 300 380) translate(80 78)">
           <rect x="16" y="20" width="440" height="620" rx="12" fill="#0f1b2d" stroke="none" opacity=".32" />
@@ -105,8 +104,8 @@ export function Mainboard() {
           <path d="M392 524h60v24h-60zM392 556h60v24h-60z" fill="#16293f" strokeWidth="4" />
         </g>
         <g transform="translate(352 322) rotate(44) scale(-2 2) translate(-177 -47)">
-          <path d="M-190 32 2 24l6 62-198 12z" fill="#e5482d" />
-          <path d="M-190 78 6 66l2 20-198 12z" fill="#a92f1d" stroke="none" />
+          <path d="M-590 49 2 24l6 62-598 36z" fill="#e5482d" />
+          <path d="M-590 102 6 66l2 20-598 36z" fill="#a92f1d" stroke="none" />
           <HandLines />
         </g>
       </svg>

@@ -34,9 +34,9 @@ function verdictOf({ who, look }: Scene, onDuty: boolean) {
       ? "Nobody at the door. This one had a card, but nobody wanted to see it."
       : "Nobody at the door, so in it goes. This is what “Secure Boot: Off” means.";
   if (who.id === "windows") return "A card from Microsoft, for exactly this file. Come in.";
-  if (who.id === "linux") return "Also a card from Microsoft. The bouncer has no favourites.";
-  if (who.id === "bare") return "No card, no entry. The bouncer doesn't even ask what it wants in there.";
-  return "The card is real, but it was signed for the loader of Windows. It doesn't fit this file.";
+  if (who.id === "linux") return "This card is from Microsoft as well, so Linux gets in like everybody else.";
+  if (who.id === "bare") return "No card, no entry. The bouncer doesn’t even ask what it wants in there.";
+  return "The card is real, but it was signed for the loader of Windows. It doesn’t fit this file.";
 }
 
 /** Fig. 2.2: the door, the bouncer and four guests. The cards are checked for real. */

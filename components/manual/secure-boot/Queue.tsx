@@ -17,10 +17,10 @@ const GUARD = ROW.findIndex(({ is }) => is === "guard");
 const PLACES = [
   [
     "Before the loader",
-    "Up before Windows. Everybody after it sees only what the stranger wants them to see. That is a bootkit.",
+    "This is a bootkit. It is up before Windows, and everybody after it only gets to see what it wants them to see.",
   ],
-  ["Before Windows", "The loader was honest, and it didn't help. Windows still wakes up with a stranger next to the bed."],
-  ["Before the drivers", "Windows was first this time, but the guard of the game is fast asleep and won't hear a thing."],
+  ["Before Windows", "The loader was an honest one, but Windows still wakes up with a stranger next to the bed."],
+  ["Before the drivers", "Windows was first this time, but the guard of the game is fast asleep and won’t hear a thing."],
   [
     "Before the anti-cheat",
     "One place ahead of the guard is enough. That is why the one from Valorant gets up together with Windows.",

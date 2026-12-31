@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { keys, type Board } from "@/data/boards";
 import { unlock } from "@/lib/achievements";
-import { here, isDone, isGrey, nextGoal, press, setupFor, start, valueOf } from "@/lib/bios";
-import type { Key, Lesson, Setup, State } from "@/lib/bios";
+import { here, isDone, isGrey, nextGoal, press, setupFor, start, tap, valueOf } from "@/lib/bios";
+import type { Key, Lesson, Question, Setup, Spot, State } from "@/lib/bios";
 import { sfx } from "@/lib/sound";
 import "./practice.css";
 
@@ -41,13 +41,13 @@ export function Practice({ board, lesson, tools, children }: Props) {
   const screen = useRef<HTMLDivElement>(null);
   const ready = state.where === "windows" && isDone(state, setup);
 
-  const hit = (key: Key) => {
-    const next = press(state, key, setup);
+  const go = (next: State) => {
     if (next === state) return;
     setState(next);
     sfx.move();
     if (next.where === "windows" && isDone(next, setup)) unlock("manual-bios");
   };
+  const hit = (key: Key) => go(press(state, key, setup));
 
   useEffect(() => {
     if (state.where !== "logo") return;
@@ -56,7 +56,7 @@ export function Practice({ board, lesson, tools, children }: Props) {
   }, [state.where, setup]);
 
   function onKeyDown(event: KeyboardEvent) {
-    const key = KEYS[event.key];
+    const key = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
     // A focused button keeps its own Enter.
     if (!key || (key === "enter" && event.target !== screen.current)) return;
     if (state.where !== "menu" && key !== "setup") return;
@@ -93,7 +93,7 @@ export function Practice({ board, lesson, tools, children }: Props) {
             {state.where === "off" ? <p className="pc-off">Off</p> : null}
             {state.where === "logo" ? <Logo board={board} /> : null}
             {state.where === "menu" ? (
-              <Menu state={state} setup={setup} onRow={(at) => setState(rowAt(state, at))} hit={hit} />
+              <Menu state={state} setup={setup} onTap={(spot) => go(tap(state, spot, setup))} hit={hit} />
             ) : null}
             {state.where === "windows" ? lesson === "tpm" ? <TpmWindow ready={ready} /> : <SystemWindow ready={ready} /> : null}
           </div>
@@ -117,7 +117,9 @@ export function Practice({ board, lesson, tools, children }: Props) {
               {button("save", "F10")}
             </>
           ) : null}
-          {state.ask ? (
+          {state.ask === "note" ? (
+            button("enter", "OK")
+          ) : state.ask ? (
             <>
               {button("yes", "Yes")}
               {button("no", "No")}
@@ -135,15 +137,21 @@ export function Practice({ board, lesson, tools, children }: Props) {
   );
 }
 
-const rowAt = (state: State, at: number): State => ({ ...state, rows: [...state.rows.slice(0, -1), at] });
+/** What the boxes in the middle of the screen ask. */
+const ASKS: Record<Question, string> = {
+  save: "Save the changes and restart?",
+  leave: "Leave without saving?",
+  clear: "This deletes every key in the TPM. Go on?",
+  note: "Notice: BitLocker may ask for its recovery key after this change.",
+};
 
 /** What the line below the monitor says, where the two lessons differ. */
 const SAYS: Record<Lesson, { way: (path: string, set: string) => string; chosen: string; notYet: string; done: string }> = {
   tpm: {
     way: (path, set) => `The signs said: ${path}. It has to say “${set}”.`,
-    chosen: "That's the one. Save with F10, or it never happened.",
+    chosen: "That’s the one. Save with F10, or it never happened.",
     notYet: "Windows still finds no TPM. Either the switch is off, or nobody saved. Restart and have another look.",
-    done: "Done. That is the whole adventure. On your own PC it is the same walk with other wallpaper.",
+    done: "Done. On your own PC it is the same walk with other wallpaper.",
   },
   "secure-boot": {
     way: (path, set) => `Go to ${path}. It has to say “${set}”.`,
@@ -155,7 +163,7 @@ const SAYS: Record<Lesson, { way: (path: string, set: string) => string; chosen:
 
 function hint(state: State, setup: Setup, ready: boolean, says: (typeof SAYS)[Lesson]) {
   const next = nextGoal(state, setup);
-  if (state.where === "off") return "Nothing on this screen can break. Your own PC doesn't notice any of it.";
+  if (state.where === "off") return "Nothing on this screen can break. Your own PC doesn’t notice any of it.";
   if (state.where === "logo") return "Now! This is the moment everybody misses the first time.";
   if (state.cleared) return "You pressed Clear and said yes. On a real PC the keys would be gone now, and your PIN with them.";
   if (ready) return says.done;
@@ -167,6 +175,7 @@ function hint(state: State, setup: Setup, ready: boolean, says: (typeof SAYS)[Le
   if (state.ask === "leave")
     return next ? "This way out saves nothing." : "Careful, that way your change is lost. Say no and press F10.";
   if (state.ask === "clear") return "Read it twice. This is the button people are warned about.";
+  if (state.ask === "note") return "A real ASUS board shows a notice at this point, too. Read it, then press OK.";
   return next ? says.way(next.path.join(" > "), next.set) : says.chosen;
 }
 
@@ -183,12 +192,12 @@ function Logo({ board }: { board: Board }) {
 function Menu({
   state,
   setup,
-  onRow,
+  onTap,
   hit,
 }: {
   state: State;
   setup: Setup;
-  onRow: (at: number) => void;
+  onTap: (spot: Spot) => void;
   hit: (key: Key) => void;
 }) {
   const { title, rows, row, option } = here(state, setup);
@@ -200,7 +209,7 @@ function Menu({
       </p>
       <ul className="bios-tabs">
         {setup.tabs.map(({ label }, at) => (
-          <li key={label} data-on={at === state.tab || undefined}>
+          <li key={label} data-on={at === state.tab || undefined} onClick={() => onTap({ tab: at })}>
             {label}
           </li>
         ))}
@@ -214,7 +223,7 @@ function Menu({
                 key={entry.label}
                 data-on={at === row || undefined}
                 data-grey={isGrey(entry, state) || undefined}
-                onClick={() => (state.list || state.ask ? undefined : at === row ? hit("enter") : onRow(at))}
+                onClick={() => onTap({ row: at })}
               >
                 <span>
                   {entry.rows ? "▸ " : ""}
@@ -235,7 +244,7 @@ function Menu({
           <p>{option.label}</p>
           <ul>
             {option.values!.map((value, at) => (
-              <li key={value} data-on={at === state.list!.at || undefined}>
+              <li key={value} data-on={at === state.list!.at || undefined} onClick={() => onTap({ value: at })}>
                 {value}
               </li>
             ))}
@@ -244,20 +253,24 @@ function Menu({
       ) : null}
       {state.ask ? (
         <div className="bios-box">
+          <p>{ASKS[state.ask]}</p>
           <p>
-            {state.ask === "save"
-              ? "Save the changes and restart?"
-              : state.ask === "leave"
-                ? "Leave without saving?"
-                : "This deletes every key in the TPM. Go on?"}
+            {state.ask === "note" ? (
+              <span onClick={() => hit("enter")}>OK (Enter)</span>
+            ) : (
+              <>
+                <span onClick={() => hit("yes")}>Yes (Y)</span> <span onClick={() => hit("no")}>No (N)</span>
+              </>
+            )}
           </p>
-          <p>Yes (Y) / No (N)</p>
         </div>
       ) : null}
       <p className="sr-only" aria-live="polite">
-        {state.list
-          ? option.values![state.list.at]
-          : `${title.join(", ")}. ${option.label}${option.values ? `, ${valueOf(option, title, state)}` : ""}. ${help}`}
+        {state.ask
+          ? ASKS[state.ask]
+          : state.list
+            ? option.values![state.list.at]
+            : `${title.join(", ")}. ${option.label}${option.values ? `, ${valueOf(option, title, state)}` : ""}. ${help}`}
       </p>
     </div>
   );

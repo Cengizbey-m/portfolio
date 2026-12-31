@@ -1,16 +1,19 @@
 /** The words at the back of the manual. One to three plain sentences each, no word explained with a harder one. */
-export type Entry = { id: string; name: string; means: string };
+export type Entry = { id: string; name: string; /** What else people call it. */ also?: string[]; means: string };
 
 export const words: Entry[] = [
   {
     id: "2fa",
     name: "2FA",
+    also: ["Two-factor authentication", "MFA", "Two-step login"],
     means: "Two-factor authentication: a second proof after the password, so that a stolen password alone is not enough.",
   },
   {
-    id: "attention",
-    name: "Attention",
-    means: "How a language model looks back at the words before and decides which of them matter right now.",
+    id: "anti-cheat",
+    name: "Anti-cheat",
+    also: ["Anticheat", "Vanguard", "RICOCHET"],
+    means:
+      "The guard that comes with a game and looks for cheats while you play. Some of them work deep inside Windows, in the kernel.",
   },
   {
     id: "attestation",
@@ -20,6 +23,7 @@ export const words: Entry[] = [
   {
     id: "bios",
     name: "BIOS",
+    also: ["Setup", "UEFI BIOS"],
     means:
       "The menu before Windows, where the switches in this booklet are. On newer PCs its real name is UEFI, but everybody still says BIOS.",
   },
@@ -48,7 +52,7 @@ export const words: Entry[] = [
   {
     id: "cache",
     name: "Cache",
-    means: "A copy kept close by, so that it doesn't have to be fetched again. Emptying it helps when the copy has gone stale.",
+    means: "A copy kept close by, so that it doesn’t have to be fetched again. Emptying it helps when the copy has gone stale.",
   },
   {
     id: "certificate",
@@ -64,6 +68,7 @@ export const words: Entry[] = [
   {
     id: "csm",
     name: "CSM",
+    also: ["Compatibility Support Module", "Legacy boot", "Legacy mode"],
     means:
       "The part of a newer board that plays an old BIOS, so that very old systems can start. Secure Boot needs it to be off.",
   },
@@ -81,7 +86,7 @@ export const words: Entry[] = [
   {
     id: "encryption",
     name: "Encryption",
-    means: "Making something unreadable for everybody who doesn't have the key.",
+    means: "Making something unreadable for everybody who doesn’t have the key.",
   },
   {
     id: "firmware",
@@ -91,18 +96,20 @@ export const words: Entry[] = [
   {
     id: "ftpm",
     name: "fTPM",
-    means: "AMD's name for a TPM that lives inside the processor instead of in a chip of its own.",
+    means: "AMD’s name for a TPM that lives inside the processor instead of in a chip of its own. The f stands for firmware.",
   },
   {
     id: "gpt",
     name: "GPT and MBR",
+    also: ["MBR2GPT", "Partition table"],
     means: "Two ways to note on a disk where its parts begin. MBR is the old one. Secure Boot wants the new one.",
   },
   {
     id: "hash",
     name: "Hash",
+    also: ["Fingerprint", "Checksum", "SHA-256"],
     means:
-      "The fingerprint of a file or a text. Change one letter, and it is another fingerprint. The text can't be read out of it.",
+      "The fingerprint of a file or a text. Change one letter, and it is another fingerprint. The text can’t be read out of it.",
   },
   {
     id: "ip",
@@ -115,9 +122,10 @@ export const words: Entry[] = [
     means: "The innermost part of Windows. What runs in there may do everything, and when it falls over, everything stops.",
   },
   {
-    id: "model",
-    name: "Language model",
-    means: "A program that has learned from a mountain of text which piece of a word usually comes next.",
+    id: "mainboard",
+    name: "Mainboard",
+    also: ["Motherboard", "Baseboard"],
+    means: "The big board that everything in a PC is plugged into. Its maker also writes the BIOS, and picks the names in it.",
   },
   {
     id: "packet",
@@ -143,7 +151,7 @@ export const words: Entry[] = [
   {
     id: "ptt",
     name: "PTT",
-    means: "Intel's name for a TPM that is built into its processors: Platform Trust Technology.",
+    means: "Intel’s name for a TPM that doesn’t need a chip of its own. It is short for Platform Trust Technology.",
   },
   {
     id: "ram",
@@ -153,26 +161,19 @@ export const words: Entry[] = [
   {
     id: "secure-boot",
     name: "Secure Boot",
-    means: "A guest list for the first seconds of your PC. Only programs with a stamp that is on the list may start.",
+    also: ["SecureBoot"],
+    means: "A bouncer for the first seconds of your PC. Only programs signed by a name on its list may start.",
   },
   {
     id: "signing",
     name: "Signing",
+    also: ["Signature", "Digital signature"],
     means: "Putting a stamp on something with a secret key. Anybody can check the stamp, only the owner of the key can make it.",
-  },
-  {
-    id: "temperature",
-    name: "Temperature",
-    means: "A dial on a language model. Turned down, it always takes the most likely piece. Turned up, it starts to gamble.",
-  },
-  {
-    id: "token",
-    name: "Token",
-    means: "The pieces a language model reads and writes. Often a whole word, sometimes only a few letters.",
   },
   {
     id: "tpm",
     name: "TPM",
+    also: ["TPM 2.0", "Security processor", "Security chip", "Trusted Platform Module"],
     means: "Trusted Platform Module. A small locked computer inside your PC that keeps keys and never tells.",
   },
   {

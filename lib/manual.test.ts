@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chapters, firstPage, lastPage } from "../data/manual.ts";
 import { words } from "../data/words.ts";
+import { find } from "./find.ts";
 import { placeOf, textOf } from "./manual.ts";
 
 test("chapters follow each other without a gap", () => {
@@ -49,4 +50,50 @@ test("a word knows the page it is explained on", () => {
 test("the words are in order, and none is there twice", () => {
   const names = words.map(({ name }) => name.toLowerCase());
   assert.deepEqual(names, [...new Set(names)].toSorted());
+});
+
+test("a page number in an answer is the page its link leads to", () => {
+  for (const chapter of chapters)
+    for (const { answer } of chapter.hurry)
+      for (const [, page, id] of answer.matchAll(/\[page (\d+)\]\(#(.+?)\)/g)) {
+        const no = Number(textOf(chapter.slug).match(new RegExp(`<Spread no="(\\d+)" id="${id}"`))?.[1]);
+        assert.equal(Number(page), firstPage(chapter) + 2 * no + (no % 2 ? 0 : 1), `${chapter.slug}, ${id}`);
+      }
+});
+
+test("links from one chapter to another lead to a page that exists", () => {
+  for (const { slug } of chapters)
+    for (const [, to, , id] of textOf(slug).matchAll(/\]\(\/manual\/([\w-]+)(#([\w-]+))?\)/g)) {
+      assert.ok(
+        chapters.some((chapter) => chapter.slug === to),
+        to,
+      );
+      if (id) assert.ok(textOf(to).includes(`id="${id}"`), `${to}#${id}`);
+    }
+});
+
+test("everything in print has printer's quotes", () => {
+  const print = [
+    ...chapters.map(({ slug }) => textOf(slug).replace(/<[^>]+>|`[^`]+`/g, "")),
+    ...chapters.flatMap(({ line, about, hurry, sources }) => [
+      line,
+      about,
+      ...hurry.flatMap(({ ask, answer }) => [ask, answer]),
+      ...sources.map(({ title }) => title),
+    ]),
+    ...words.map(({ means }) => means),
+  ];
+  for (const text of print) assert.doesNotMatch(text, /["'\u2013\u2014]/);
+});
+
+test("people find a word under the name they know it by", () => {
+  const first = (query: string) => find(words, query)[0]?.id;
+  assert.equal(first("TPM 2.0"), "tpm");
+  assert.equal(first("motherboard"), "mainboard");
+  assert.equal(first("anticheat"), "anti-cheat");
+  assert.equal(first("Trusted Platform Module"), "tpm");
+  assert.equal(first("dns"), "dns");
+  assert.equal(first(" "), words[0].id, "nothing typed, nothing hidden");
+  assert.equal(find(words, " ").length, words.length);
+  assert.equal(first("flux capacitor"), undefined);
 });

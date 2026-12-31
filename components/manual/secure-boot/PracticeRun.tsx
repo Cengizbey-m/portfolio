@@ -1,6 +1,6 @@
 "use client";
 
-import { boardOf, makers } from "@/data/boards";
+import { another, boardOf, makers } from "@/data/boards";
 import { sfx } from "@/lib/sound";
 import { Practice } from "../Practice";
 import { pickBoard, useBoard } from "../board";
@@ -32,8 +32,9 @@ export function PracticeRun() {
         </div>
       }
     >
-      The menu is made up, the way to the two switches is the one on {board.maker}. On some boards the second switch isn&rsquo;t
-      grey but missing until CSM is off.
+      {board.maker === another
+        ? "The menu is made up, and this time the names in it are, too. On some PCs the second switch isn’t grey but missing until the first one is set."
+        : `The menu is made up, the way to the two switches is the one on ${board.maker}. On some boards the second one isn’t grey but missing until CSM is off.`}
     </Practice>
   );
 }

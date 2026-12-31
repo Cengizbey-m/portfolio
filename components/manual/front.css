@@ -11,9 +11,9 @@
 .fm-front .fm-tools {
   margin-top: 1.75rem;
 }
-@media (min-width: 860px) {
+@media (min-width: 640px) {
   .fm-front {
-    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1.25fr);
   }
 }
 

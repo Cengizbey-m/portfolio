@@ -23,12 +23,12 @@ async function open(): Promise<Office> {
 type Night = { office: Office; look: Look; listed: boolean; forged: boolean; tried: boolean };
 
 function endOf({ look, listed, forged, tried }: Night) {
-  if (!tried) return "The card is from Microsoft, and it is real. The coat is a bit long, though.";
-  if (look.enters) return "Real card, so in it went. The one under the coat never had to show anything.";
+  if (!tried) return "The card is from Microsoft, and it is real. The coat looks a bit long, though.";
+  if (look.enters) return "It had a real card, so in it went, and nobody asked who else was under the coat.";
   if (listed && !forged) return "The card is as real as before, but this fingerprint is on the second list. Out.";
   return listed
-    ? "A new letter makes a new fingerprint, and the list doesn't know it. But now the card doesn't fit any more. Out."
-    : "Not on any list, but the card was signed for another file. Out.";
+    ? "With another letter it has another fingerprint, which isn’t on the list. But now the card doesn’t fit any more, so it stays out all the same."
+    : "It isn’t on any list, but the card was signed for another file. Out.";
 }
 
 /** Fig. 2.3: an old loader with a real card, and what it brings in under its coat. */
@@ -47,8 +47,9 @@ export function Coat() {
     };
   }, []);
 
-  async function again(change: Partial<Pick<Night, "listed" | "forged">>) {
-    if (!night) return;
+  async function again(change?: Partial<Pick<Night, "listed" | "forged">>) {
+    // First the coat goes in as it is, then the rest can be tried.
+    if (!night || night.tried === !change) return;
     const next = await knock(night.office, { listed: night.listed, forged: night.forged, tried: true, ...change });
     setNight(next);
     if (next.look.enters) sfx.good();
@@ -132,14 +133,14 @@ export function Coat() {
       </div>
       <div className="fm-panel">
         <div className="fm-tools">
-          <button type="button" className="btn btn-small" disabled={tried} onClick={() => again({})}>
+          <button type="button" className="btn btn-small" aria-disabled={tried} onClick={() => again()}>
             Let it in
           </button>
           <button
             type="button"
             className="btn btn-small btn-line"
             aria-pressed={listed}
-            disabled={!tried}
+            aria-disabled={!tried}
             onClick={() => again({ listed: !listed })}
           >
             Send the new list
@@ -148,7 +149,7 @@ export function Coat() {
             type="button"
             className="btn btn-small btn-line"
             aria-pressed={forged}
-            disabled={!tried}
+            aria-disabled={!tried}
             onClick={() => again({ forged: !forged })}
           >
             Change one letter
