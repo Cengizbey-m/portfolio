@@ -16,7 +16,7 @@ export function Signpost() {
     <figure className="fm-page fm-plate" data-ink="green">
       <div className="fm-stage">
         <ol className="signs" key={board.maker + board.chip}>
-          {[...board.tpm, board.set].map((sign) => (
+          {[...board.tpm.path, board.tpm.set].map((sign) => (
             <li key={sign}>
               <span>{sign}</span>
             </li>

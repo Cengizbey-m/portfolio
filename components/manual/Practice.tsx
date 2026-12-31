@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { keys, type Board } from "@/data/boards";
 import { unlock } from "@/lib/achievements";
-import { here, press, setupFor, start, tpmReady, valueOf, type Key, type Setup, type State } from "@/lib/bios";
+import { here, isDone, isGrey, nextGoal, press, setupFor, start, valueOf } from "@/lib/bios";
+import type { Key, Lesson, Setup, State } from "@/lib/bios";
 import { sfx } from "@/lib/sound";
 import "./practice.css";
 
@@ -24,19 +25,28 @@ const KEYS: Record<string, Key> = {
   n: "no",
 };
 
+type Props = {
+  board: Board;
+  lesson: Lesson;
+  /** More buttons, shown while the monitor is off. */
+  tools?: ReactNode;
+  /** The caption. */
+  children: ReactNode;
+};
+
 /** A monitor with a BIOS on it that can't break anything. */
-export function Practice({ board, children }: { board: Board; children: ReactNode }) {
-  const setup = useMemo(() => setupFor(board), [board]);
+export function Practice({ board, lesson, tools, children }: Props) {
+  const setup = useMemo(() => setupFor(board, lesson), [board, lesson]);
   const [state, setState] = useState(start);
   const screen = useRef<HTMLDivElement>(null);
-  const ready = state.where === "windows" && tpmReady(state, setup);
+  const ready = state.where === "windows" && isDone(state, setup);
 
   const hit = (key: Key) => {
     const next = press(state, key, setup);
     if (next === state) return;
     setState(next);
     sfx.move();
-    if (next.where === "windows" && tpmReady(next, setup)) unlock("manual-bios");
+    if (next.where === "windows" && isDone(next, setup)) unlock("manual-bios");
   };
 
   useEffect(() => {
@@ -85,12 +95,13 @@ export function Practice({ board, children }: { board: Board; children: ReactNod
             {state.where === "menu" ? (
               <Menu state={state} setup={setup} onRow={(at) => setState(rowAt(state, at))} hit={hit} />
             ) : null}
-            {state.where === "windows" ? <Windows ready={ready} /> : null}
+            {state.where === "windows" ? lesson === "tpm" ? <TpmWindow ready={ready} /> : <SystemWindow ready={ready} /> : null}
           </div>
           <i className="pc-light" data-on={state.where !== "off" || undefined} />
         </div>
       </div>
       <div className="fm-panel">
+        {state.where === "off" ? tools : null}
         <div className="fm-tools pc-keys">
           {state.where === "off" ? button("power", "Press the power button") : null}
           {state.where === "windows" ? button("power", "Restart") : null}
@@ -114,7 +125,7 @@ export function Practice({ board, children }: { board: Board; children: ReactNod
           ) : null}
         </div>
         <p className="fm-says" role="status">
-          {hint(state, setup, ready)}
+          {hint(state, setup, ready, SAYS[lesson])}
         </p>
         <figcaption>
           <b /> {children}
@@ -126,22 +137,37 @@ export function Practice({ board, children }: { board: Board; children: ReactNod
 
 const rowAt = (state: State, at: number): State => ({ ...state, rows: [...state.rows.slice(0, -1), at] });
 
-function hint(state: State, { goal }: Setup, ready: boolean) {
-  const chosen = state.changed[goal.path.join(" > ")] === goal.value;
+/** What the line below the monitor says, where the two lessons differ. */
+const SAYS: Record<Lesson, { way: (path: string, set: string) => string; chosen: string; notYet: string; done: string }> = {
+  tpm: {
+    way: (path, set) => `The signs said: ${path}. It has to say “${set}”.`,
+    chosen: "That's the one. Save with F10, or it never happened.",
+    notYet: "Windows still finds no TPM. Either the switch is off, or nobody saved. Restart and have another look.",
+    done: "Done. That is the whole adventure. On your own PC it is the same walk with other wallpaper.",
+  },
+  "secure-boot": {
+    way: (path, set) => `Go to ${path}. It has to say “${set}”.`,
+    chosen: "The back door is shut and the bouncer stands at the front. Save with F10, or it never happened.",
+    notYet: "It still says Off. Two switches, and then F10. Restart and have another look.",
+    done: "On. From now on nobody gets up before the bouncer.",
+  },
+};
+
+function hint(state: State, setup: Setup, ready: boolean, says: (typeof SAYS)[Lesson]) {
+  const next = nextGoal(state, setup);
   if (state.where === "off") return "Nothing on this screen can break. Your own PC doesn't notice any of it.";
   if (state.where === "logo") return "Now! This is the moment everybody misses the first time.";
   if (state.cleared) return "You pressed Clear and said yes. On a real PC the keys would be gone now, and your PIN with them.";
-  if (ready) return "Done. That is the whole adventure. On your own PC it is the same walk with other wallpaper.";
+  if (ready) return says.done;
   if (state.where === "windows")
     return state.missed > 0 && !Object.keys(state.saved).length
       ? "Windows was faster. It always is. Restart and press the key as soon as the logo shows."
-      : "Windows still finds no TPM. Either the switch is off, or nobody saved. Restart and have another look.";
+      : says.notYet;
   if (state.ask === "save") return "It really wants to know. Say yes.";
   if (state.ask === "leave")
-    return chosen ? "Careful, that way your change is lost. Say no and press F10." : "This way out saves nothing.";
+    return next ? "This way out saves nothing." : "Careful, that way your change is lost. Say no and press F10.";
   if (state.ask === "clear") return "Read it twice. This is the button people are warned about.";
-  if (chosen) return "That's the one. Save with F10, or it never happened.";
-  return `The signs said: ${goal.path.join(" > ")}. It has to say “${goal.value}”.`;
+  return next ? says.way(next.path.join(" > "), next.set) : says.chosen;
 }
 
 function Logo({ board }: { board: Board }) {
@@ -166,6 +192,7 @@ function Menu({
   hit: (key: Key) => void;
 }) {
   const { title, rows, row, option } = here(state, setup);
+  const help = isGrey(option, state) ? option.needs!.help : option.help;
   return (
     <div className="bios">
       <p className="bios-top">
@@ -186,6 +213,7 @@ function Menu({
               <li
                 key={entry.label}
                 data-on={at === row || undefined}
+                data-grey={isGrey(entry, state) || undefined}
                 onClick={() => (state.list || state.ask ? undefined : at === row ? hit("enter") : onRow(at))}
               >
                 <span>
@@ -197,7 +225,7 @@ function Menu({
             ))}
           </ul>
         </div>
-        <p className="bios-help">{option.help}</p>
+        <p className="bios-help">{help}</p>
       </div>
       <p className="bios-keys">
         <span>←→ Page</span> <span>↑↓ Row</span> <span>Enter Open</span> <span>Esc Back</span> <span>F10 Save</span>
@@ -229,14 +257,14 @@ function Menu({
       <p className="sr-only" aria-live="polite">
         {state.list
           ? option.values![state.list.at]
-          : `${title.join(", ")}. ${option.label}${option.values ? `, ${valueOf(option, title, state)}` : ""}. ${option.help}`}
+          : `${title.join(", ")}. ${option.label}${option.values ? `, ${valueOf(option, title, state)}` : ""}. ${help}`}
       </p>
     </div>
   );
 }
 
 /** What tpm.msc says before and after, word for word. */
-function Windows({ ready }: { ready: boolean }) {
+function TpmWindow({ ready }: { ready: boolean }) {
   return (
     <div className="win">
       <div className="win-box">
@@ -251,6 +279,23 @@ function Windows({ ready }: { ready: boolean }) {
             {ready ? <span>Specification Version: 2.0</span> : null}
           </p>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** The two lines of msinfo32 that matter. */
+function SystemWindow({ ready }: { ready: boolean }) {
+  return (
+    <div className="win">
+      <div className="win-box">
+        <p>msinfo32</p>
+        <dl>
+          <dt>BIOS Mode</dt>
+          <dd>UEFI</dd>
+          <dt>Secure Boot State</dt>
+          <dd data-on={ready || undefined}>{ready ? "On" : "Off"}</dd>
+        </dl>
       </div>
     </div>
   );

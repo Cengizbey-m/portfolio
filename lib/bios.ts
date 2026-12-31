@@ -3,7 +3,7 @@
  * says what a key does. The switch lies exactly where the makers put it (data/boards.ts), the rest are real settings
  * that every board has under some name.
  */
-import type { Board } from "../data/boards.ts";
+import { doors, type Board, type Switch } from "../data/boards.ts";
 
 export type Option = {
   label: string;
@@ -17,14 +17,20 @@ export type Option = {
   reads?: string;
   /** Asks a question first. */
   asks?: Question;
+  /** Grey until another switch is set, and what the right side says so long. */
+  needs?: Switch & { help: string };
 };
 
 type Question = "save" | "leave" | "clear";
 
 export type Setup = {
   tabs: readonly { label: string; rows: readonly Option[] }[];
-  goal: { path: readonly string[]; value: string };
+  /** What has to be switched, in this order. */
+  goals: readonly Switch[];
 };
+
+/** Switching the TPM on, or Secure Boot. */
+export type Lesson = "tpm" | "secure-boot";
 
 export type Key = "power" | "setup" | "tick" | "up" | "down" | "left" | "right" | "enter" | "esc" | "save" | "yes" | "no";
 
@@ -67,7 +73,15 @@ export function valueOf(option: Option, title: readonly string[], { changed, sav
   return changed[name] ?? saved[name] ?? option.values?.[0];
 }
 
-export const tpmReady = ({ saved }: State, { goal }: Setup) => saved[nameOf(goal.path)] === goal.value;
+const isSet = ({ path, set }: Switch, values: Readonly<Record<string, string>>) => values[nameOf(path)] === set;
+
+export const isDone = ({ saved }: State, { goals }: Setup) => goals.every((goal) => isSet(goal, saved));
+
+/** The next switch to look for, or nothing when only the saving is left. */
+export const nextGoal = ({ changed, saved }: State, { goals }: Setup) =>
+  goals.find((goal) => !isSet(goal, { ...saved, ...changed }));
+
+export const isGrey = ({ needs }: Option, { changed, saved }: State) => !!needs && !isSet(needs, { ...saved, ...changed });
 
 export function press(state: State, key: Key, setup: Setup): State {
   switch (state.where) {
@@ -95,6 +109,7 @@ function move(state: State, key: Key, setup: Setup): State {
     case "right":
       return outside.length ? state : { ...state, tab: step(state.tab, key, setup.tabs.length), rows: [0] };
     case "enter":
+      if (isGrey(option, state)) return state;
       if (option.rows) return { ...state, rows: [...state.rows, 0] };
       if (option.values) return { ...state, list: { at: option.values.indexOf(valueOf(option, title, state)!) } };
       return option.asks ? { ...state, ask: option.asks } : state;
@@ -135,7 +150,7 @@ function answer(state: State, key: Key): State {
 
 /* ------------------------------------------------------------------------------------------- the pages */
 
-export function setupFor({ chip, tpm, set }: Board): Setup {
+export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
   const intel = chip === "Intel";
   const main: Option[] = [
     {
@@ -186,15 +201,9 @@ export function setupFor({ chip, tpm, set }: Board): Setup {
       values: ["Enabled", "Disabled"],
       help: "Skips a few checks. It also leaves you less time to press the key.",
     },
-    {
-      label: "CSM",
-      values: ["Disabled", "Enabled"],
-      help: "An old way to start, for systems older than Windows 8. Best left off.",
-    },
   ];
   const security: Option[] = [
     { label: "Administrator Password", reads: "Not set", help: "A password for this menu. Write it down if you set one." },
-    { label: "Secure Boot", reads: "Off", help: "Another switch that games ask for, and another chapter." },
   ];
   const exit: Option[] = [
     { label: "Save Changes and Reset", asks: "save", help: "The same as F10." },
@@ -204,26 +213,68 @@ export function setupFor({ chip, tpm, set }: Board): Setup {
   const page = (label: string, rows: readonly Option[]) => ({ label, rows });
   const folder = (label: string, rows: readonly Option[]): Option => ({ label, rows, help: `Opens a page: ${label}.` });
   const tabs =
-    tpm[0] === "Settings"
+    tpm.path[0] === "Settings"
       ? [page("Main", main), page("Settings", [...parts, folder("Security", security)]), page("Boot", boot), page("Exit", exit)]
       : [page("Main", main), page("Advanced", parts), page("Boot", boot), page("Security", security), page("Exit", exit)];
 
-  const switches: Option[] = [
-    { label: tpm.at(-1)!, values: ["Disabled", set], help: "Opens the booth. The clerk has been in there the whole time." },
-    { label: "Clear TPM", asks: "clear", help: "Throws all keys away. This is not the one you are looking for." },
+  const { csm, secureBoot } = doors[maker];
+  const old = csm.set === "UEFI" ? "CSM" : "Enabled";
+  const second = lesson === "secure-boot";
+  const places: { path: readonly string[]; options: readonly Option[] }[] = [
+    {
+      path: tpm.path,
+      options: [
+        {
+          label: tpm.path.at(-1)!,
+          values: second ? [tpm.set, "Disabled"] : ["Disabled", tpm.set],
+          help: second
+            ? "The clerk from chapter 1. Already at work."
+            : "Opens the booth. The clerk has been in there the whole time.",
+        },
+        { label: "Clear TPM", asks: "clear", help: "Throws all keys away. This is not the one you are looking for." },
+      ],
+    },
+    {
+      path: csm.path,
+      options: [
+        {
+          label: csm.path.at(-1)!,
+          values: second ? [old, csm.set] : [csm.set, old],
+          help: "An old way to start, for systems older than Windows 8. Nobody showed a card in those days.",
+        },
+      ],
+    },
+    {
+      path: secureBoot.path,
+      options: second
+        ? [
+            {
+              label: secureBoot.path.at(-1)!,
+              values: [secureBoot.set === "Enabled" ? "Disabled" : "Other OS", secureBoot.set],
+              help: "Puts the doorman in front of the door.",
+              needs: { ...csm, help: `Grey as long as ${csm.path.at(-1)} says ${old}. The old way in has no doorman.` },
+            },
+            { label: "Key Management", reads: "Factory keys", help: "The lists of the doorman. Look, don't touch." },
+          ]
+        : [{ label: secureBoot.path.at(-1)!, reads: "Off", help: "Another switch that games ask for, and another chapter." }],
+    },
   ];
 
-  /** Puts the switch at the end of its path and makes the pages that are missing on the way. */
-  const place = (rows: readonly Option[], way: readonly string[]): Option[] => {
-    if (!way.length) return [...rows, ...switches];
+  /** Puts options at the end of a path and makes the pages that are missing on the way. */
+  const place = (rows: readonly Option[], way: readonly string[], options: readonly Option[]): Option[] => {
+    if (!way.length) return [...rows, ...options];
     const [next, ...rest] = way;
     const at = rows.findIndex(({ label }) => label === next);
-    if (at < 0) return [...rows.slice(0, 1), folder(next, place([], rest)), ...rows.slice(1)];
-    return rows.map((row, i) => (i === at ? { ...row, rows: place(row.rows!, rest) } : row));
+    if (at < 0) return [...rows.slice(0, 1), folder(next, place([], rest, options)), ...rows.slice(1)];
+    return rows.map((row, i) => (i === at ? { ...row, rows: place(row.rows!, rest, options) } : row));
   };
 
   return {
-    tabs: tabs.map(({ label, rows }) => (label === tpm[0] ? page(label, place(rows, tpm.slice(1, -1))) : page(label, rows))),
-    goal: { path: tpm, value: set },
+    tabs: places.reduce(
+      (pages, { path: [first, ...way], options }) =>
+        pages.map(({ label, rows }) => page(label, label === first ? place(rows, way.slice(0, -1), options) : rows)),
+      tabs,
+    ),
+    goals: second ? [csm, secureBoot] : [tpm],
   };
 }

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { boards, boardOf } from "../data/boards.ts";
-import { here, press, setupFor, start, tpmReady, type Key, type Setup, type State } from "./bios.ts";
+import { boards, boardOf, doors } from "../data/boards.ts";
+import { here, isDone, isGrey, nextGoal, press, setupFor, start, type Key, type Setup, type State } from "./bios.ts";
 
-const asus = setupFor(boardOf("ASUS", "Intel"));
+const asus = setupFor(boardOf("ASUS", "Intel"), "tpm");
 
 const run = (setup: Setup, state: State, ...keys: Key[]) => keys.reduce((now, key) => press(now, key, setup), state);
 const inside = (setup: Setup) => run(setup, start, "power", "setup");
@@ -39,7 +39,7 @@ function choose(value: string, state: State, setup: Setup) {
 test("whoever is slow with the key ends up in Windows, and there is no TPM yet", () => {
   const state = run(asus, start, "power", "tick");
   assert.equal(state.where, "windows");
-  assert.equal(tpmReady(state, asus), false);
+  assert.equal(isDone(state, asus), false);
   assert.equal(state.missed, 1);
 });
 
@@ -70,7 +70,7 @@ test("left and right do nothing inside a page", () => {
 });
 
 test("a list opens on the value that is set, and Esc leaves it alone", () => {
-  const state = press(walk(asus, asus.goal.path), "enter", asus);
+  const state = press(walk(asus, asus.goals[0].path), "enter", asus);
   assert.equal(here(state, asus).option!.values![state.list!.at], "Disabled");
   const kept = run(asus, state, "down", "esc");
   assert.equal(kept.list, undefined);
@@ -78,38 +78,38 @@ test("a list opens on the value that is set, and Esc leaves it alone", () => {
 });
 
 test("a change counts only after it was saved", () => {
-  const changed = choose("Enabled", walk(asus, asus.goal.path), asus);
-  assert.equal(tpmReady(changed, asus), false);
+  const changed = choose("Enabled", walk(asus, asus.goals[0].path), asus);
+  assert.equal(isDone(changed, asus), false);
   const left = run(asus, changed, "esc", "esc", "yes");
   assert.equal(left.where, "windows");
-  assert.equal(tpmReady(left, asus), false);
+  assert.equal(isDone(left, asus), false);
   const saved = run(asus, changed, "save", "yes");
   assert.equal(saved.where, "windows");
-  assert.equal(tpmReady(saved, asus), true);
+  assert.equal(isDone(saved, asus), true);
 });
 
 test("saying no to the question goes back to the same place", () => {
-  const changed = choose("Enabled", walk(asus, asus.goal.path), asus);
+  const changed = choose("Enabled", walk(asus, asus.goals[0].path), asus);
   assert.deepEqual(run(asus, changed, "save", "no"), changed);
   assert.deepEqual(run(asus, changed, "save", "esc"), changed);
 });
 
 test("what was saved is still there the next time", () => {
-  const saved = run(asus, choose("Enabled", walk(asus, asus.goal.path), asus), "save", "yes");
+  const saved = run(asus, choose("Enabled", walk(asus, asus.goals[0].path), asus), "save", "yes");
   const again = run(asus, saved, "power", "setup");
-  assert.equal(tpmReady(run(asus, again, "esc", "yes"), asus), true);
+  assert.equal(isDone(run(asus, again, "esc", "yes"), asus), true);
 });
 
 for (const board of boards)
   test(`the way in the manual leads to the switch on ${board.maker} with ${board.chip}`, () => {
-    const setup = setupFor(board);
-    const saved = run(setup, choose(board.set, walk(setup, board.tpm), setup), "save", "yes");
-    assert.equal(tpmReady(saved, setup), true);
+    const setup = setupFor(board, "tpm");
+    const saved = run(setup, choose(board.tpm.set, walk(setup, board.tpm.path), setup), "save", "yes");
+    assert.equal(isDone(saved, setup), true);
   });
 
 test("clearing asks first, and Windows remembers it", () => {
-  const setup = setupFor(boardOf("MSI", "AMD"));
-  const at = walk(setup, [...setup.goal.path.slice(0, -1), "Clear TPM"]);
+  const setup = setupFor(boardOf("MSI", "AMD"), "tpm");
+  const at = walk(setup, [...setup.goals[0].path.slice(0, -1), "Clear TPM"]);
   const asked = press(at, "enter", setup);
   assert.equal(asked.ask, "clear");
   assert.equal(press(asked, "no", setup).cleared, false);
@@ -118,11 +118,47 @@ test("clearing asks first, and Windows remembers it", () => {
 
 test("no page is a dead end", () => {
   for (const board of boards) {
-    const setup = setupFor(board);
+    const setup = setupFor(board, "tpm");
     let state = inside(setup);
     setup.tabs.forEach(() => {
       assert.ok(here(state, setup).rows.length > 0, setup.tabs[state.tab].label);
       state = press(state, "right", setup);
     });
   }
+});
+
+for (const board of boards) {
+  const { csm, secureBoot } = doors[board.maker];
+  const setup = setupFor(board, "secure-boot");
+
+  test(`${board.maker} with ${board.chip}: Secure Boot is grey until CSM is off, then both are switched and saved`, () => {
+    const grey = walk(setup, secureBoot.path);
+    assert.equal(isGrey(here(grey, setup).option, grey), true);
+    assert.equal(press(grey, "enter", setup), grey, "a grey switch does nothing");
+    assert.deepEqual(nextGoal(grey, setup)?.path, csm.path);
+
+    let state = choose(csm.set, walk(setup, csm.path), setup);
+    assert.deepEqual(nextGoal(state, setup)?.path, secureBoot.path);
+    // Back out to the row of tabs, and from there to the other switch.
+    while (state.rows.length > 1) state = press(state, "esc", setup);
+    state = walk(setup, secureBoot.path, state);
+    assert.equal(isGrey(here(state, setup).option, state), false);
+    state = choose(secureBoot.set, state, setup);
+    assert.equal(nextGoal(state, setup), undefined);
+    assert.equal(isDone(state, setup), false, "nothing counts before it was saved");
+    assert.equal(isDone(run(setup, state, "save", "yes"), setup), true);
+  });
+}
+
+test("a doorman without the second switch is no doorman", () => {
+  const setup = setupFor(boardOf("Gigabyte", "AMD"), "secure-boot");
+  const half = run(setup, choose("Disabled", walk(setup, doors.Gigabyte.csm.path), setup), "save", "yes");
+  assert.equal(half.where, "windows");
+  assert.equal(isDone(half, setup), false);
+});
+
+test("in the second lesson the TPM is on already", () => {
+  const board = boardOf("ASRock", "Intel");
+  const setup = setupFor(board, "secure-boot");
+  assert.equal(here(walk(setup, board.tpm.path), setup).option.values![0], board.tpm.set);
 });

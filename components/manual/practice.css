@@ -140,6 +140,13 @@
   color: #0b2560;
   font-weight: 700;
 }
+.bios-rows [data-grey] {
+  color: #8fa9dc;
+}
+.bios-rows [data-grey][data-on] {
+  background: #5f7fc4;
+  color: #0b2560;
+}
 .bios-help {
   padding: 0.75rem 0.75rem;
   border-left: 2px solid #5f82c9;
@@ -201,6 +208,24 @@
   gap: 1rem;
   padding: 1rem;
   font-family: var(--font-sans);
+}
+.win-box dl {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+.win-box :is(dt, dd) {
+  padding: 0.625rem 0.75rem;
+}
+.win-box dd {
+  border-left: 2px solid var(--ink);
+  font-weight: 700;
+}
+.win-box dt ~ dt,
+.win-box dd ~ dd {
+  border-top: 2px solid var(--ink);
+}
+.win-box dd[data-on] {
+  background: #7ee0a8;
 }
 .win-box svg {
   flex: none;
