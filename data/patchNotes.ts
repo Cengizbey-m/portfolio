@@ -12,6 +12,20 @@ export type SiteUpdate = {
 
 export const siteUpdates: SiteUpdate[] = [
   {
+    date: "2026-12-31",
+    kind: "Major update",
+    version: "v5.1",
+    title: "There is a manual in the box",
+    notes: [
+      "The Fine Manual is new: a booklet about the switches people flip because a game told them to. The first chapter is TPM 2.0.",
+      "Its figures run the real thing. A clerk signs with a real key, a bucket of paint is mixed by SHA-256, and a server checks both.",
+      "There is a BIOS to practise in. Pick your board, press the key in time and find the switch. A test finds it on eight kinds of boards.",
+      "35 words are explained at the back, and every chapter ends with its sources.",
+      "One more trophy, for the first BIOS without a scratch.",
+    ],
+    commits: ["f568a38", "ab27eb2", "b088235"],
+  },
+  {
     date: "2026-12-27",
     kind: "Major update",
     version: "v5",
