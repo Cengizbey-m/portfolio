@@ -115,7 +115,7 @@ test("too slow for the logo: Windows starts, and nothing is broken", async ({ pa
 test("a dotted word opens its slip, and Escape puts it back", async ({ page }) => {
   await page.goto("/manual/tpm");
   const word = page.locator("#paint").getByRole("button", { name: "firmware", exact: true });
-  await word.click();
+  await word.press("Enter"); // Safari gives a clicked button no focus
   const slip = page.locator("#word-firmware");
   await expect(slip).toBeVisible();
   await page.keyboard.press("Escape");
