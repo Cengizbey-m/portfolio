@@ -32,7 +32,7 @@ for (const { path, file, art, name, line, by = "By Muhammed Cengiz, developer in
       .card{position:fixed;inset:0;z-index:999;display:grid;grid-template-columns:500px 1fr;background:radial-gradient(circle,rgb(255 255 255 / .22) 26%,transparent calc(26% + 1px)) 0 0/13px 13px,${ink};color:#0f1b2d}
       .card>div{position:relative;display:grid;place-items:center;overflow:hidden}
       .card .fm-cover{width:372px}
-      .card>div>svg{position:absolute;inset:0;width:100%;height:100%}
+      .card>div>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
       .card section{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 60px 0 44px}
       .card section h1{font:900 92px/.92 var(--font-display);font-stretch:78%;text-wrap:balance}
       .card section p{font:700 35px/1.25 var(--font-sans);text-wrap:balance}
