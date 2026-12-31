@@ -9,6 +9,7 @@ import { Question } from "@/components/manual/tpm/Question";
 import { Signpost } from "@/components/manual/tpm/Signpost";
 import { mix, TINS } from "@/components/manual/tpm/tins";
 import { chapterOf } from "@/data/manual";
+import { cardOf } from "@/lib/card";
 import "@/components/manual/tpm/tpm.css";
 
 const chapter = chapterOf("tpm");
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: `${chapter.name}: ${chapter.line}`,
   description: chapter.about,
   alternates: { canonical: "/manual/tpm" },
+  ...cardOf("manual-tpm", "A mainboard from above. A hand points at the processor, where a tiny booth stands in one corner."),
 };
 
 export default async function TpmPage() {

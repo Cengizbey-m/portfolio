@@ -15,7 +15,7 @@ export function PauseMenu() {
   React.useEffect(() => close(), [path]);
 
   return (
-    <div className="md:hidden">
+    <div className="min-[56rem]:hidden">
       <button type="button" onClick={() => dialog.current?.showModal()} className="btn btn-small" aria-haspopup="dialog">
         Menu
       </button>

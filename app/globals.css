@@ -157,6 +157,17 @@ body {
   color: var(--ink);
 }
 
+/* The strip with the manual, between the shelf and the experience. */
+.booklet {
+  --text: var(--paper);
+  --ground: #0f6c74;
+  background:
+    radial-gradient(circle, #0a4a52 24%, transparent calc(24% + 0.7px)) 0 0 / 13px 13px,
+    var(--ground);
+  color: var(--text);
+  overflow: clip;
+}
+
 .link {
   color: var(--accent);
   text-decoration: underline;

@@ -17,16 +17,20 @@ const EVENINGS = [
 
 type Evening = (typeof EVENINGS)[number];
 
-type Scene = {
-  evening: Evening;
-  number: string;
-  booth: string;
-  answer: Answer;
-  paint: Mixed;
-  verdict: Verdict;
-  run: number;
-  moves: boolean;
-};
+type Scene = { evening: Evening; number: string; booth: string; answer: Answer; paint: Mixed; verdict: Verdict };
+
+/** One evening from the button to the verdict. Only the script is written down, the outcome is worked out. */
+async function play(evening: Evening, clerk: Booth): Promise<Scene> {
+  const { id } = evening;
+  const number = newNumber();
+  const clean = await mix(TINS.map(() => false));
+  const today = id === "cheat" || id === "paint" ? await mix(TINS.map((_, i) => i === 1)) : clean;
+  const honest = await reply(clerk, id === "old" ? newNumber() : number, today.name);
+  const answer = id === "paint" ? { ...honest, colour: clean.name } : honest;
+  const booth = await nameOf(clerk);
+  const verdict = await judge(clerk, answer, { number, colour: clean.name, thrownOut: id === "banned" ? [booth] : [] });
+  return { evening, number, booth, answer, paint: id === "paint" ? clean : today, verdict };
+}
 
 /** What the server says, and what it means. The first thing that is wrong decides. */
 function endOf({ stamp, known, number, colour }: Verdict) {
@@ -41,25 +45,22 @@ function endOf({ stamp, known, number, colour }: Verdict) {
 
 export function Question() {
   const booth = useRef<Promise<Booth>>(undefined);
-  const [scene, setScene] = useState<Scene>();
-
-  async function play(evening: Evening, moves = false) {
-    const { id } = evening;
-    const clerk = await (booth.current ??= openBooth());
-    const number = newNumber();
-    const clean = await mix(TINS.map(() => false));
-    const today = id === "cheat" || id === "paint" ? await mix(TINS.map((_, i) => i === 1)) : clean;
-    const honest = await reply(clerk, id === "old" ? newNumber() : number, today.name);
-    const answer = id === "paint" ? { ...honest, colour: clean.name } : honest;
-    const name = await nameOf(clerk);
-    const verdict = await judge(clerk, answer, { number, colour: clean.name, thrownOut: id === "banned" ? [name] : [] });
-    const paint = id === "paint" ? clean : today;
-    setScene((last) => ({ evening, number, booth: name, answer, paint, verdict, run: (last?.run ?? 0) + 1, moves }));
-  }
+  const [{ scene, run }, setStrip] = useState<{ scene?: Scene; run: number }>({ run: 0 });
 
   useEffect(() => {
-    void play(EVENINGS[0]);
+    let gone = false;
+    booth.current ??= openBooth();
+    void booth.current.then((clerk) => play(EVENINGS[0], clerk)).then((scene) => gone || setStrip({ scene, run: 0 }));
+    return () => {
+      gone = true;
+    };
   }, []);
+
+  async function pick(evening: Evening) {
+    sfx.move();
+    const scene = await play(evening, await booth.current!);
+    setStrip((last) => ({ scene, run: last.run + 1 }));
+  }
 
   const verdict = scene?.verdict;
   const [answer, meaning] = verdict ? endOf(verdict) : ["", ""];
@@ -68,7 +69,7 @@ export function Question() {
   return (
     <figure className="fm-page fm-plate" data-ink="marigold">
       <div className="fm-stage">
-        <ol className={scene?.moves ? "strip moves" : "strip"} key={scene?.run}>
+        <ol className={run ? "strip moves" : "strip"} key={run}>
           <Panel says="You press Play." tone="#6fbde4">
             <Server mood="asks" />
             <p className="strip-bubble">
@@ -131,10 +132,7 @@ export function Question() {
               key={evening.id}
               className="btn btn-small btn-line"
               aria-pressed={scene?.evening.id === evening.id}
-              onClick={() => {
-                sfx.move();
-                void play(evening, true);
-              }}
+              onClick={() => pick(evening)}
             >
               {evening.name}
             </button>

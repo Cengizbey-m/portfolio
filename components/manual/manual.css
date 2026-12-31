@@ -409,3 +409,121 @@
 .fm-hurry dd {
   margin-top: 0.25rem;
 }
+
+/* ---------------------------------------------------- how a chapter ends */
+
+.fm-words p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.fm-words .fm-sources {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.fm-sources li {
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.fm-sources a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.fm-sources a:hover {
+  text-decoration-thickness: 3px;
+}
+.fm-sources span,
+.fm-words .fm-checked {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.fm-onward {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(circle, var(--shade) 30%, transparent calc(30% + 0.7px)) 0 0 / 13px 13px,
+    var(--ground);
+}
+.fm-onward > * {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+}
+.fm-onward b {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+.fm-onward ul {
+  margin-top: 0.25rem;
+  font: 800 1.125rem/1.5 var(--font-display);
+}
+.fm-onward p,
+.fm-onward span {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.fm-onward .fm-tools {
+  margin-top: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- the tabs */
+
+.fm-tabs {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .fm-tabs {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 1;
+    width: 0;
+  }
+  .fm-tabs ul {
+    position: sticky;
+    top: 7rem;
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 5rem;
+  }
+  .fm-tabs li {
+    display: flex;
+    justify-content: flex-end;
+    width: 0;
+    margin-left: auto;
+  }
+  .fm-tabs a {
+    flex: none;
+    padding: 1rem 0.5rem 1rem 0.625rem;
+    border-radius: 6px 0 0 6px;
+    background: var(--tab, var(--paper));
+    color: var(--tab-type, var(--ink));
+    font: 800 0.9375rem/1.1 var(--font-display);
+    writing-mode: vertical-rl;
+    transition: padding-right 140ms ease-out;
+  }
+  .fm-tabs a:is(:hover, [aria-current]) {
+    padding-right: 1.125rem;
+  }
+  .fm-tabs [data-ink="marigold"] {
+    --tab: #f2b134;
+  }
+  .fm-tabs [data-ink="sky"] {
+    --tab: #6fbde4;
+  }
+  .fm-tabs [data-ink="tomato"] {
+    --tab: #a92f1d;
+    --tab-type: #f7ecd6;
+  }
+  .fm-tabs [data-ink="green"] {
+    --tab: #0e4f3f;
+    --tab-type: #f7ecd6;
+  }
+  .fm-tabs [data-ink="ink"] {
+    --tab: #0b1522;
+    --tab-type: #f7ecd6;
+  }
+}

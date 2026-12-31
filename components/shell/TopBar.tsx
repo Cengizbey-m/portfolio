@@ -11,7 +11,7 @@ export function TopBar() {
           Muhammed Cengiz
         </Link>
         <div className="flex items-center gap-2">
-          <nav aria-label="Main" className="hidden md:block">
+          <nav aria-label="Main" className="hidden min-[56rem]:block">
             <NavLinks />
           </nav>
           <SkyButton />

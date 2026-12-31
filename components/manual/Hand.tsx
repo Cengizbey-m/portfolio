@@ -8,11 +8,11 @@ export function Hand({ className }: { className?: string }) {
 }
 
 /** Only the lines, for bigger drawings. The finger tip is at 177, 47. */
-export function HandLines() {
+export function HandLines({ sleeve = "#e5482d", fold = "#a92f1d" }: { sleeve?: string; fold?: string }) {
   return (
     <g stroke="#0f1b2d" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M-6 26 54 20l6 66-66 4z" fill="#e5482d" />
-      <path d="M-6 68c22-6 40-6 64 0l2 18-66 4z" fill="#a92f1d" stroke="none" />
+      <path d="M-6 26 54 20l6 66-66 4z" fill={sleeve} />
+      <path d="M-6 68c22-6 40-6 64 0l2 18-66 4z" fill={fold} stroke="none" />
       <path d="M-6 26 54 20l6 66-66 4" fill="none" />
       <path d="M52 15h15c4 0 6 2 6 6l3 64c0 4-2 6-6 6H58c-4 0-6-2-6-6l-3-64c0-4 1-6 3-6z" fill="#fffaf0" />
       <path d="M58 30h12M59 44h12M60 58h12M61 72h12" strokeWidth="3" />

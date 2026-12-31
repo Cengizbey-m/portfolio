@@ -1,0 +1,96 @@
+/* The booklet, closed. Everything on it grows with its width. */
+
+.fm-cover {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 5 / 7;
+  color: #0f1b2d;
+  rotate: -2.5deg;
+  /* The pages below it, and the table. */
+  box-shadow:
+    2px 2px 0 #fdf6e8,
+    3px 3px 0 #c9b991,
+    5px 5px 0 #fdf6e8,
+    6px 6px 0 #c9b991,
+    8px 8px 0 #fdf6e8,
+    18px 18px 0 rgb(11 21 34 / 0.45);
+}
+.fm-cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fm-title {
+  position: absolute;
+  top: 6.5cqi;
+  left: 8cqi;
+  color: #fffaf0;
+  font-size: 24cqi;
+  font-stretch: 78%;
+  line-height: 0.84;
+  text-shadow: 0.05em 0.05em 0 #0f1b2d;
+}
+.fm-title span {
+  display: block;
+  margin-bottom: 0.1em;
+  color: #0f1b2d;
+  font-size: 0.4em;
+  text-shadow: none;
+}
+.fm-keep {
+  position: absolute;
+  bottom: 4.25cqi;
+  left: 8cqi;
+  font: 800 4.4cqi/1.15 var(--font-display);
+}
+.fm-badge {
+  position: absolute;
+  top: 3%;
+  right: -5cqi;
+  display: grid;
+  place-content: center;
+  width: 27cqi;
+  aspect-ratio: 1;
+  background: #f2b134;
+  clip-path: polygon(
+    50% 0,
+    59% 13%,
+    72% 4%,
+    76% 19%,
+    91% 15%,
+    88% 31%,
+    100% 36%,
+    91% 50%,
+    100% 64%,
+    88% 69%,
+    91% 85%,
+    76% 81%,
+    72% 96%,
+    59% 87%,
+    50% 100%,
+    41% 87%,
+    28% 96%,
+    24% 81%,
+    9% 85%,
+    12% 69%,
+    0 64%,
+    9% 50%,
+    0 36%,
+    12% 31%,
+    9% 15%,
+    24% 19%,
+    28% 4%,
+    41% 13%
+  );
+  font: 900 3.6cqi/1.05 var(--font-display);
+  font-stretch: 84%;
+  text-align: center;
+  rotate: 11deg;
+}
+.fm-badge span {
+  display: block;
+  font-size: 5cqi;
+}

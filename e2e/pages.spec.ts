@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { games } from "../data/games";
+import { chapters } from "../data/manual";
 import { projects } from "../data/projects";
 
 const pages = [
@@ -12,6 +13,8 @@ const pages = [
   "/resume",
   "/arcade",
   ...games.map(({ slug }) => `/arcade/${slug}`),
+  "/manual",
+  ...chapters.map(({ slug }) => `/manual/${slug}`),
   "/patch-notes",
   "/replay",
 ];

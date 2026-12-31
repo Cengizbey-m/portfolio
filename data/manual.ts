@@ -14,12 +14,26 @@ export type Chapter = {
   line: string;
   /** For search results and shared links. */
   about: string;
+  /** The colour of its first picture and of its tab. */
+  ink: "marigold" | "teal" | "tomato" | "sky" | "green" | "violet";
   /** Double pages of text, without the first and the last one of the chapter. */
   spreads: number;
   /** What a reader in a hurry came for. */
   hurry: { ask: string; answer: string }[];
   sources: { title: string; by: string; url: string }[];
 };
+
+/** The day all sources were opened and compared with the text. */
+export const checked = "December 31, 2026";
+
+/** What the next chapters are about. */
+export const soon = [
+  "Secure Boot",
+  "AI, one word at a time",
+  "What an anti-cheat does in the kernel",
+  "Ping",
+  "The six digits on your phone",
+];
 
 export const chapters: Chapter[] = [
   {
@@ -29,6 +43,7 @@ export const chapters: Chapter[] = [
     line: "The part of your PC that can keep a secret",
     about:
       "What TPM 2.0 is and why games ask for it, explained with a clerk in a booth, five tins of paint and a BIOS you can practise on.",
+    ink: "marigold",
     spreads: 6,
     hurry: [
       {

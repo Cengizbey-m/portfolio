@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chapters, firstPage, lastPage } from "../data/manual.ts";
 import { words } from "../data/words.ts";
-
-const textOf = (slug: string) => readFileSync(new URL(`../content/manual/${slug}.mdx`, import.meta.url), "utf8");
+import { placeOf, textOf } from "./manual.ts";
 
 test("chapters follow each other without a gap", () => {
   assert.deepEqual(
@@ -29,7 +27,11 @@ for (const { slug, spreads, sources } of chapters) {
   test(`${slug}: every marked word is explained at the back, and marked once`, () => {
     const marked = [...textOf(slug).matchAll(/<Word is="([^"]+)"/g)].map(([, id]) => id);
     assert.equal(new Set(marked).size, marked.length);
-    for (const id of marked) assert.ok(words.some((word) => word.id === id), id);
+    for (const id of marked)
+      assert.ok(
+        words.some((word) => word.id === id),
+        id,
+      );
   });
 
   test(`${slug}: every claim can be looked up`, () => {
@@ -37,6 +39,12 @@ for (const { slug, spreads, sources } of chapters) {
     for (const { url } of sources) assert.equal(new URL(url).protocol, "https:");
   });
 }
+
+test("a word knows the page it is explained on", () => {
+  assert.deepEqual(placeOf("firmware"), { href: "/manual/tpm#paint", page: 9 });
+  assert.deepEqual(placeOf("attestation"), { href: "/manual/tpm#question", page: 10 });
+  assert.equal(placeOf("vpn"), undefined);
+});
 
 test("the words are in order, and none is there twice", () => {
   const names = words.map(({ name }) => name.toLowerCase());

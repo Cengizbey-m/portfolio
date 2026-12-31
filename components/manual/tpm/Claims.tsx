@@ -6,7 +6,7 @@ import { CLAIMS } from "./said";
 
 /** Six slips with things people say. A tap, and the clerk's stamp comes down on them. */
 export function Claims() {
-  const [stamped, setStamped] = useState<ReadonlySet<string>>(new Set());
+  const [stamped, setStamped] = useState<ReadonlySet<string>>(new Set([CLAIMS[0].says])); // one is done, to show how it goes
 
   function press(claim: string) {
     if (stamped.has(claim)) return;
@@ -37,7 +37,7 @@ export function Claims() {
       </div>
       <div className="fm-panel">
         <p className="fm-says" role="status">
-          {left === CLAIMS.length
+          {left === CLAIMS.length - 1
             ? "Six things people say. Tap one, and the clerk stamps it."
             : left
               ? `${left} to go.`

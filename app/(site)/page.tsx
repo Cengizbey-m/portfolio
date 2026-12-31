@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Booklet } from "@/components/home/Booklet";
 import { Contact } from "@/components/home/Contact";
 import { Experience } from "@/components/home/Experience";
 import { Quote } from "@/components/home/Quote";
@@ -28,6 +29,7 @@ export default function Home() {
           ))}
         />
       </section>
+      <Booklet />
       <Experience />
       <Skills />
       <Quote />
