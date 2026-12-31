@@ -1,0 +1,344 @@
+/* The Fine Manual: a booklet laid open on the table, two pages at a time. On a phone the pages lie below each other. */
+
+.fm {
+  --page: #ebe0c9;
+  --page-edge: #c9b991;
+  --table: #16293f;
+  --dot: #1c3650;
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 9vw, 7.5rem);
+  background:
+    radial-gradient(circle, var(--dot) 26%, transparent calc(26% + 0.7px)) 0 0 / 13px 13px,
+    var(--table);
+}
+.light .fm {
+  --page: #fdf6e8;
+  --page-edge: #d8c9a3;
+  --table: #79c3e8;
+  --dot: #8ccdec;
+}
+
+.fm-spread {
+  position: relative;
+  display: grid;
+  margin-block: clamp(1.75rem, 5vw, 4.5rem);
+}
+.fm-spread:first-child {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------- the pages */
+
+.fm-page {
+  --ground: var(--page);
+  --sheet: rgb(15 27 45 / 0.07);
+  --text: var(--ink);
+  --soft: #46515f;
+  --line: rgb(15 27 45 / 0.25);
+  --accent: var(--brick);
+  --misprint: var(--marigold);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 4.2vw, 3.75rem);
+  background: var(--page);
+  color: var(--text);
+}
+.fm-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.fm-foot b {
+  color: var(--text);
+  font: 900 1.375rem/1 var(--font-display);
+}
+
+.fm-words > :is(p, ul, ol) {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.fm-words > * + :is(p, ul, ol) {
+  margin-top: 1.05em;
+}
+/* At the foot of the page, pointing at the figure. */
+.fm-try {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+.fm-try svg {
+  flex: none;
+  order: 2;
+  width: clamp(7rem, 11vw, 9.5rem);
+}
+.fm-try > div {
+  font: 800 1.125rem/1.35 var(--font-display);
+  text-wrap: balance;
+}
+.fm-words h2 {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.1vw, 3.375rem);
+  font-weight: 900;
+  font-stretch: 88%;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.fm-words h2 + p {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 960px) {
+  .fm-spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(46rem, 88vh);
+  }
+  .fm-spread.flip > .fm-page:first-child {
+    order: 2;
+  }
+  .fm-spread.flip .fm-try svg {
+    order: 0;
+    scale: -1 1;
+  }
+  /* Room for the fold. */
+  .fm-spread:not(.flip) > .fm-words {
+    padding-right: 5.5rem;
+  }
+  .fm-spread.flip > .fm-words {
+    padding-left: 5.5rem;
+  }
+  /* What is read and what is left: the pages below the open one, thicker on one side as the booklet goes on. */
+  .fm-spread::before,
+  .fm-spread::after {
+    content: "";
+    position: absolute;
+    inset-block: 4px -4px;
+    right: 100%;
+    width: calc(3px + 15px * var(--read));
+    background: repeating-linear-gradient(90deg, var(--page-edge) 0 1px, var(--page) 1px 3px);
+    border-bottom: 4px solid rgb(11 21 34 / 0.35);
+  }
+  .fm-spread::after {
+    right: auto;
+    left: 100%;
+    width: calc(3px + 15px * (1 - var(--read)));
+  }
+  /* The fold, printed as a halftone like every other shadow here. */
+  .fm-page::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: 77px;
+    background: var(--ink);
+    mask: url(/manual/fold.svg) repeat-y;
+    opacity: 0.34;
+    pointer-events: none;
+  }
+  .fm-spread:not(.flip) > .fm-page:last-child::after,
+  .fm-spread.flip > .fm-page:first-child::after {
+    right: auto;
+    left: 0;
+    scale: -1 1;
+  }
+  .fm-spread:not(.flip) > .fm-page:last-child .fm-foot,
+  .fm-spread.flip > .fm-page:first-child .fm-foot {
+    flex-direction: row-reverse;
+  }
+}
+
+/* -------------------------------------------------------------- the plates */
+
+/* A stage for the figure, and below it a solid strip for the buttons and the caption. */
+.fm-plate {
+  --shade: var(--ink);
+  padding: 0;
+  background: var(--shade);
+}
+.fm-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+  background: var(--ground);
+}
+.fm-stage::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(416px, 70%);
+  background: var(--shade);
+  mask: url(/manual/rise.svg) repeat-x bottom;
+  pointer-events: none;
+}
+.fm-stage > * {
+  position: relative;
+}
+.fm-panel {
+  padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+}
+.fm-plate[data-ink="teal"] {
+  --ground: #0f6c74;
+  --shade: #0a4a52;
+  --text: #f7ecd6;
+  --soft: #dcebe6;
+  --line: rgb(247 236 214 / 0.35);
+  --accent: #f2b134;
+}
+.fm-plate[data-ink="tomato"] {
+  --ground: #a92f1d;
+  --shade: #7d1f11;
+  --text: #f7ecd6;
+  --soft: #f7dfc9;
+  --line: rgb(247 236 214 / 0.4);
+  --accent: #f2b134;
+}
+.fm-plate[data-ink="marigold"] {
+  --ground: #f2b134;
+  --shade: #dd9420;
+  --text: #0f1b2d;
+  --soft: #2b3340;
+  --line: rgb(15 27 45 / 0.35);
+  --accent: #8c2413;
+}
+.fm-plate[data-ink="navy"] {
+  --ground: #16293f;
+  --shade: #0b1522;
+  --text: #f7ecd6;
+  --soft: #c6d5e0;
+  --line: rgb(247 236 214 / 0.3);
+  --accent: #f2b134;
+}
+.fm-plate[data-ink="green"] {
+  --ground: #0e4f3f;
+  --shade: #08342a;
+  --text: #f7ecd6;
+  --soft: #cfe3d6;
+  --line: rgb(247 236 214 / 0.3);
+  --accent: #f2b134;
+}
+.fm-plate[data-ink="violet"] {
+  --ground: #4a2b5e;
+  --shade: #2f1a3f;
+  --text: #f7ecd6;
+  --soft: #e2d3e6;
+  --line: rgb(247 236 214 / 0.3);
+  --accent: #f2b134;
+}
+.fm-plate figcaption {
+  counter-increment: figure;
+  margin-top: 1rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.fm-plate figcaption b::before {
+  content: "Fig. " counter(chapter) "." counter(figure) "  ";
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+.fm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.fm-says {
+  min-height: 3em;
+  margin-top: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------- a word explained */
+
+.fm-word {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted 2px var(--accent);
+  text-underline-offset: 0.22em;
+  cursor: help;
+}
+.fm-word:is(:hover, [aria-expanded="true"]) {
+  background: var(--marigold);
+}
+.fm-slip {
+  position: fixed;
+  inset: auto 0 1.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--marigold);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.fm-slip b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 900 1.25rem/1.1 var(--font-display);
+}
+@supports (position-area: bottom) {
+  @media (min-width: 640px) {
+    .fm-slip {
+      inset: auto;
+      margin: 10px 0;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+}
+
+/* --------------------------------------------------- how a chapter opens */
+
+.fm-name {
+  font-size: clamp(3.25rem, 7.4vw, 6.25rem);
+  font-stretch: 80%;
+  text-shadow: 0.045em 0.045em 0 var(--misprint);
+}
+.fm-line {
+  margin-top: 1rem;
+  max-width: 24rem;
+  font: 800 clamp(1.25rem, 1.9vw, 1.5rem)/1.2 var(--font-display);
+}
+.fm-hurry {
+  margin-top: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+.fm-hurry h2 {
+  display: inline-block;
+  padding: 0.25rem 0.75rem 0.3rem;
+  background: var(--ink);
+  color: var(--page);
+  font: 800 1.0625rem/1.3 var(--font-display);
+}
+.fm-hurry dl > div {
+  padding-block: 0.875rem;
+  border-bottom: 2px solid var(--text);
+}
+.fm-hurry dl {
+  border-top: 2px solid var(--text);
+}
+.fm-hurry dt {
+  font: 800 1.125rem/1.3 var(--font-display);
+}
+.fm-hurry dd {
+  margin-top: 0.25rem;
+}
