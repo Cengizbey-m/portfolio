@@ -1,0 +1,80 @@
+<Spread no="1" id="first">
+
+## The first one up
+
+Your PC starts like a morning in a house full of people. One gets up and wakes the next. The <Word is="firmware">firmware</Word> wakes a <Word is="bootloader">loader</Word>, the loader wakes Windows, Windows wakes the drivers. The guard that your game brings along comes late in that row.
+
+Nobody in it can check who was up before. So a cheat that gets up first can tell all the others that the house is empty, and they will believe it.
+
+A program that sneaks in at the front is called a <Word is="bootkit">bootkit</Word>. Asking Windows to look for one doesn't help much. Windows has a good look around and reports, in all honesty, that everything is fine.
+
+<Try>Move the stranger along the row and read what the anti-cheat says.</Try>
+
+</Spread>
+
+<Spread no="2" id="bouncer">
+
+## A bouncer at the front door
+
+Secure Boot puts a bouncer in front of that row. It is part of the firmware, so nobody gets up earlier. Whoever wants to start has to show a card first.
+
+The card is a <Word is="signing">signature</Word>, the same trick as the clerk's stamp in chapter 1. Somebody signed for exactly this file. The bouncer has a list of names whose cards count, and Microsoft is on it in every PC made for Windows.
+
+What a program is up to is not the question at this door. Linux gets in too: Ubuntu brings a small helper along that has a card from Microsoft.
+
+And the clerk? The clerk lets everybody pass and remembers them. The bouncer stops people and remembers nobody. Games like to have both.
+
+</Spread>
+
+<Spread no="3" id="coat">
+
+## The guest in the long coat
+
+In 2022 a bootkit called BlackLotus was for sale on hacker forums, for $5,000. It could walk past Secure Boot, and it did so with a real card.
+
+It brought an old loader of Windows along, signed by Microsoft before anybody knew about the hole in it. Since January 2022 there has been a better version, but the old file kept its card. The bouncer looked at the card and opened the door.
+
+That is why there is a second list, for files that stay out although their card is fine. It holds their <Word is="hash">fingerprints</Word>, and Windows updates make it longer. On June 9, 2026 eleven forgotten loaders went on it. Researchers at ESET had shown that each of them lets anybody in.
+
+<Try>Let the coat in once. Then send the new list, and try to cheat it.</Try>
+
+</Spread>
+
+<Spread no="4" id="names">
+
+## The names of 2011
+
+Every name on the first list has a last day, like a bank card. The names in most PCs were from 2011, and in 2026 they ran out: on June 24, June 27 and October 19.
+
+You may have missed it, because nothing went dark. Whatever was signed in time still gets in. A PC with the old names starts like before and gets its normal Windows updates. But nobody can sign anything new with a name that has run out, so its loader and its second list stay as they are, while the holes get older.
+
+Most PCs received the new names, made in 2023, through Windows Update. You can look it up under Windows Security, Device security, Secure Boot. The words to hope for are "all required certificate updates have been applied". <Word is="certificate">Certificate</Word> is the real word for these names.
+
+</Spread>
+
+<Spread no="5" id="before">
+
+## Before you flip this one
+
+1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. Two lines count: BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
+2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word>, and with the switch flipped Windows won't start. MBR2GPT, a tool from Microsoft, changes the layout. Copy your files somewhere else first, because there is no way back.
+3. **Have the long key ready.** It is the one from chapter 1, at aka.ms/myrecoverykey. Pause <Word is="bitlocker">BitLocker</Word> for the restart.
+4. **Don't load defaults.** An old BIOS has never heard of the new names. Set back to its defaults, it may turn away Windows itself.
+
+</Spread>
+
+<Spread no="6" id="practice">
+
+## The grey switch
+
+You find Secure Boot in the menu, and it is grey. Good. You are in the right place, something else just has to go first.
+
+It is called <Word is="csm">CSM</Word>, an old way to start for systems from before Windows 8. Nobody showed a card in those days. A bouncer at the front makes no sense while the back door is open, so the switch waits until CSM is off.
+
+Two switches in that order, then save. Some boards want a restart in between.
+
+Still grey after that? Then the lists are missing. The line that brings them back is called "Restore factory keys" or something close to it. Update the BIOS first, so that it doesn't bring back the lists of 2011.
+
+<Try>Pick your board, press the power button, and be quick.</Try>
+
+</Spread>

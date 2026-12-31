@@ -1,0 +1,350 @@
+.art-voice {
+  fill: var(--ink);
+  stroke: none;
+  font: 900 40px var(--font-display);
+  font-stretch: 88%;
+}
+
+/* ---------------------------------------------------------- Fig. 2.1, the row */
+
+.row {
+  width: 100%;
+  max-width: 38rem;
+}
+.row-people {
+  position: relative;
+  height: clamp(15rem, 33vw, 21rem);
+  border-bottom: 5px solid var(--ink);
+}
+.row-sun {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 30rem);
+  translate: -50%;
+}
+.row-guest {
+  position: absolute;
+  bottom: -0.25rem;
+  left: calc(var(--at) * 100% / 6);
+  display: grid;
+  width: calc(100% / 6);
+  transition: left 260ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.row-guest svg {
+  width: min(100%, 5.75rem);
+  margin-inline: auto;
+}
+.row-guest span {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  padding-top: 0.625rem;
+  color: var(--ink);
+  font: 800 clamp(0.75rem, 0.6rem + 0.5vw, 0.9375rem)/1.1 var(--font-display);
+  font-stretch: 78%;
+  text-align: center;
+}
+.row-bubble {
+  --mid: calc((var(--at) + 0.5) * 100% / 6);
+  position: absolute;
+  top: 0;
+  left: clamp(4.75rem, var(--mid), 100% - 4.75rem);
+  width: 9.5rem;
+  padding: 0.625rem 0.75rem 0.6875rem;
+  border: 5px solid var(--ink);
+  border-radius: 1rem;
+  background: #fffaf0;
+  color: var(--ink);
+  font: 800 1.125rem/1.15 var(--font-display);
+  font-stretch: 84%;
+  text-align: center;
+  translate: -50%;
+  transition: left 260ms cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.row-bubble::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  width: 1.25rem;
+  height: 1rem;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  translate: -50%;
+}
+/* The knob stands under the middle of a column. */
+.row .fm-slide {
+  margin: 2.25rem calc(100% / 12 - 1.125rem) 0;
+}
+
+/* ---------------------------------------------------------- Fig. 2.2, the door */
+
+.door {
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+}
+.door > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.door-guest {
+  transform: translate(16px, 238px);
+}
+.door-guest[data-in] {
+  transform: translate(414px, 238px);
+  animation: come-in 900ms cubic-bezier(0.5, 0, 0.3, 1);
+}
+@keyframes come-in {
+  0%,
+  25% {
+    transform: translate(16px, 238px);
+  }
+}
+.door-list,
+.coat-list {
+  position: absolute;
+  padding: 0.625rem 0.75rem 0.75rem;
+  background: #fffaf0;
+  box-shadow: 5px 5px 0 rgb(11 21 34 / 0.45);
+  color: var(--ink);
+  font-size: clamp(0.8125rem, 0.65rem + 0.6vw, 1rem);
+  line-height: 1.35;
+}
+.door-list {
+  top: 6%;
+  left: 0;
+  width: 27%;
+  min-width: 7rem;
+  rotate: -3deg;
+}
+:is(.door-list, .coat-list) b {
+  display: block;
+  margin-bottom: 0.375rem;
+  font: 900 1.0625em/1.05 var(--font-display);
+  font-stretch: 84%;
+}
+:is(.door-list, .coat-list) li {
+  padding: 0.125rem 0.25rem;
+  margin-inline: -0.25rem;
+}
+:is(.door-list, .coat-list) [data-on] {
+  background: var(--marigold);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------- Fig. 2.3, the coat */
+
+.coat {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+}
+.coat > svg {
+  display: block;
+  width: 66%;
+  height: auto;
+  overflow: visible;
+}
+.coat-list {
+  top: 6%;
+  right: 0;
+  width: 36%;
+  min-height: 9rem;
+  rotate: 3deg;
+}
+.coat-list li,
+.coat-print code {
+  font: 600 0.8125rem/1.5 var(--font-mono);
+}
+.coat-print {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  width: 36%;
+  padding: 0.625rem 0.75rem 0.75rem;
+  border: 4px solid var(--ink);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #c6d5e0;
+  color: var(--ink);
+}
+.coat-print span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 800 0.9375rem/1.15 var(--font-display);
+  font-stretch: 84%;
+}
+
+/* ---------------------------------------------------------- Fig. 2.4, the names */
+
+.names {
+  display: grid;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 34rem;
+}
+.names-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.names-wall li {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  min-height: 9.5rem;
+  padding: 1.25rem 0.625rem 0.75rem;
+  border: 5px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--marigold);
+  color: var(--ink);
+  font-size: clamp(0.8125rem, 0.65rem + 0.6vw, 0.9375rem);
+  line-height: 1.25;
+  text-align: center;
+}
+/* Two screws. */
+.names-wall li::before {
+  content: "";
+  position: absolute;
+  inset: 0.4375rem 0.4375rem auto;
+  height: 0.5rem;
+  background:
+    radial-gradient(circle at 0.25rem 50%, var(--ink) 0.25rem, transparent 0) 0 0 / 100% no-repeat,
+    radial-gradient(circle at calc(100% - 0.25rem) 50%, var(--ink) 0.25rem, transparent 0) 0 0 / 100% no-repeat;
+}
+.names-wall b {
+  font: 900 clamp(1rem, 0.7rem + 1vw, 1.375rem)/1 var(--font-display);
+  font-stretch: 78%;
+}
+.names-wall [data-out] {
+  background: #8fa3b5;
+}
+.names-wall [data-out] b {
+  text-decoration: line-through 0.2em var(--brick);
+}
+.names-wall [data-new] {
+  background: #8fd6b0;
+}
+.names-day {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: center;
+  gap: 1.75rem;
+}
+.names-page {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 0.625rem;
+  background: #fffaf0;
+  box-shadow: 5px 5px 0 rgb(11 21 34 / 0.45);
+  color: var(--ink);
+  font: 800 1rem/1.2 var(--font-display);
+}
+.names-page span:first-child {
+  width: 100%;
+  padding: 0.375rem;
+  background: var(--tomato);
+  color: #fffaf0;
+  text-align: center;
+}
+.names-page b {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.names-day li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.3125rem;
+  color: var(--ink);
+  font: 800 clamp(1rem, 0.8rem + 0.7vw, 1.25rem)/1.2 var(--font-display);
+  font-stretch: 86%;
+}
+.names-day svg {
+  flex: none;
+  width: 1.75rem;
+  padding: 0.25rem;
+  border: 3px solid var(--ink);
+  background: #fffaf0;
+  stroke: var(--tomato);
+}
+.names-day [data-good] svg {
+  stroke: #0e6b4f;
+}
+
+/* ---------------------------------------------------------- Fig. 2.5, the traffic light */
+
+.lights {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  max-width: 34rem;
+}
+.lights svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lamp {
+  fill: #0b1522;
+}
+.lamp.red[data-on] {
+  fill: #ff6a4d;
+}
+.lamp.amber[data-on] {
+  fill: #ffd76a;
+}
+.lamp.green[data-on] {
+  fill: #7ee0a8;
+}
+.lamp-glow {
+  fill: none;
+}
+.info {
+  border: 5px solid var(--ink);
+  background: #fffaf0;
+  box-shadow: 7px 7px 0 rgb(11 21 34 / 0.45);
+  color: var(--ink);
+}
+.info > p {
+  padding: 0.375rem 0.875rem;
+  border-bottom: 5px solid var(--ink);
+  background: #c6d5e0;
+  font-weight: 600;
+}
+.info-line {
+  padding: 0.875rem;
+}
+.info-line + .info-line {
+  border-top: 2px solid var(--ink);
+}
+.info-line b {
+  display: block;
+  font: 800 1.0625rem/1.2 var(--font-display);
+}
+.info-line span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+.info-line button {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 3px solid var(--ink);
+  font-weight: 600;
+}
+.info-line button:hover {
+  background: #dfe9f0;
+}
+.info-line button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fffaf0;
+}

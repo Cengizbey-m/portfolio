@@ -27,13 +27,7 @@ export type Chapter = {
 export const checked = "December 31, 2026";
 
 /** What the next chapters are about. */
-export const soon = [
-  "Secure Boot",
-  "AI, one word at a time",
-  "What an anti-cheat does in the kernel",
-  "Ping",
-  "The six digits on your phone",
-];
+export const soon = ["AI, one word at a time", "What an anti-cheat does in the kernel", "Ping", "The six digits on your phone"];
 
 export const chapters: Chapter[] = [
   {
@@ -131,6 +125,119 @@ export const chapters: Chapter[] = [
         title: "The Ryzen TPM stuttering bug is finally fixed on Windows 11",
         by: "Digital Trends, 2022",
         url: "https://www.digitaltrends.com/computing/ryzen-tpm-stuttering-bug-windows-11-patch/",
+      },
+    ],
+  },
+  {
+    slug: "secure-boot",
+    no: 2,
+    name: "Secure Boot",
+    line: "The bouncer who is up before Windows",
+    about:
+      "What Secure Boot is and why games ask for it, explained with a bouncer in rubber boots, a guest in a long coat and a BIOS you can practise on.",
+    ink: "teal",
+    spreads: 6,
+    hurry: [
+      {
+        ask: "What does it do?",
+        answer:
+          "Your PC only starts programs that somebody it knows has signed for. That happens before Windows, every time you turn it on.",
+      },
+      {
+        ask: "Why does a game care?",
+        answer:
+          "A cheat that starts before Windows can hide from everything that comes later, the anti-cheat included. This shuts that door.",
+      },
+      {
+        ask: "Isn't that the same as TPM 2.0?",
+        answer: "No. The TPM remembers what started and stops nobody. Secure Boot stops things and remembers nothing.",
+      },
+      {
+        ask: "Can I just switch it on?",
+        answer:
+          "On a newer PC, most of the time. Read page 30 first. With one old setting, Windows doesn't start any more afterwards.",
+      },
+    ],
+    sources: [
+      {
+        title: "Secure the Windows boot process",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process",
+      },
+      {
+        title: "Secure boot, for the makers of PCs",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot",
+      },
+      {
+        title: "A Message About Vanguard From Our Security & Privacy Teams",
+        by: "Riot Games, 2020",
+        url: "https://www.riotgames.com/en/news/a-message-about-vanguard-from-our-security-privacy-teams",
+      },
+      {
+        title: "Secure Boot information",
+        by: "EA, 2025",
+        url: "https://www.ea.com/games/battlefield/battlefield-6/news/secure-boot-information",
+      },
+      {
+        title: "UEFI Secure Boot",
+        by: "Ubuntu",
+        url: "https://documentation.ubuntu.com/security/security-features/platform-protections/secure-boot/",
+      },
+      {
+        title: "BlackLotus UEFI bootkit: Myth confirmed",
+        by: "ESET, 2023",
+        url: "https://www.eset.com/blog/en/research/blacklotus-uefi-bootkit-myth-confirmed/",
+      },
+      {
+        title: "Forgotten UEFI shims undermining Secure Boot",
+        by: "ESET, 2026",
+        url: "https://www.eset.com/blog/en/research/forgotten-uefi-shims-undermining-secure-boot/",
+      },
+      {
+        title: "Windows Secure Boot certificate expiration and CA updates",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates",
+      },
+      {
+        title: "When Secure Boot certificates expire on Windows devices",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/02/when-secure-boot-certificates-expire-on-windows-devices",
+      },
+      {
+        title: "Certificate update status in the Windows Security app",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app",
+      },
+      {
+        title: "Questions about the update process, number 7 is the trap",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process",
+      },
+      {
+        title: "Secure Boot, step by step",
+        by: "Riot Games",
+        url: "https://support.riotgames.com/en-us/riot/client/secure-boot-guide",
+      },
+      {
+        title: "MBR2GPT",
+        by: "Microsoft",
+        url: "https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt",
+      },
+      {
+        title: "How to enable or disable Secure Boot",
+        by: "ASUS",
+        url: "https://www.asus.com/support/faq/1049829/",
+      },
+      {
+        title: "How to enable Secure Boot, on MSI",
+        by: "NZXT",
+        url: "https://support.nzxt.com/hc/en-us/articles/40024218163483-How-to-enable-Secure-Boot-on-your-Gaming-PC-MSI",
+      },
+      {
+        title: "How to enable Secure Boot, on ASRock",
+        by: "NZXT",
+        url: "https://support.nzxt.com/hc/en-us/articles/40025694477851-How-to-enable-Secure-Boot-on-your-Gaming-PC-ASRock",
       },
     ],
   },

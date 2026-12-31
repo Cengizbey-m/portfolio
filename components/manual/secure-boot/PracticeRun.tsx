@@ -1,0 +1,39 @@
+"use client";
+
+import { boardOf, makers } from "@/data/boards";
+import { sfx } from "@/lib/sound";
+import { Practice } from "../Practice";
+import { pickBoard, useBoard } from "../board";
+
+/** The second mission: shut the back door, then put the bouncer at the front. */
+export function PracticeRun() {
+  const board = useBoard();
+  return (
+    <Practice
+      board={board}
+      lesson="secure-boot"
+      key={board.maker}
+      tools={
+        <div className="fm-tools" role="group" aria-label="Who made your board?">
+          {makers.map((maker) => (
+            <button
+              type="button"
+              key={maker}
+              className="btn btn-small btn-line"
+              aria-pressed={maker === board.maker}
+              onClick={() => {
+                pickBoard(boardOf(maker, board.chip));
+                sfx.move();
+              }}
+            >
+              {maker}
+            </button>
+          ))}
+        </div>
+      }
+    >
+      The menu is made up, the way to the two switches is the one on {board.maker}. On some boards the second switch isn&rsquo;t
+      grey but missing until CSM is off.
+    </Practice>
+  );
+}

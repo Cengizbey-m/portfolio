@@ -1,0 +1,25 @@
+/** The two lines of msinfo32, and what they mean for somebody who wants to switch Secure Boot on. */
+export const modes = ["UEFI", "Legacy"] as const;
+export const states = ["On", "Off", "Unsupported"] as const;
+
+export type Mode = (typeof modes)[number];
+export type SecureBoot = (typeof states)[number];
+
+export function adviceFor(mode: Mode, state: SecureBoot): { light: "red" | "amber" | "green"; says: string } {
+  if (mode === "Legacy")
+    return {
+      light: "red",
+      says:
+        state === "On"
+          ? "These two can't both be true. The bouncer only works with UEFI. Have another look."
+          : "Stop. The disk comes first, that is step 2. Flip the switch now, and Windows won't start.",
+    };
+  if (state === "On") return { light: "green", says: "It is on already. Close the window and go play." };
+  return {
+    light: "amber",
+    says:
+      state === "Off"
+        ? "Good news, only the switch is missing. Do steps 3 and 4, then turn the page."
+        : "The PC could, but the BIOS doesn't offer it. Look for a newer BIOS on the website of the board maker first.",
+  };
+}
