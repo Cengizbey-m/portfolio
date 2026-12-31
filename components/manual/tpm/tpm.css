@@ -471,7 +471,7 @@
     aspect-ratio: 1.12;
   }
   .strip-says {
-    font-size: max(0.6875rem, 5cqi);
+    font-size: max(0.75rem, 5.8cqi);
   }
   .strip-bubble {
     top: 19cqi;

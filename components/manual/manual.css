@@ -96,6 +96,15 @@
     rotate: 90deg;
   }
 }
+/* On a tablet everything on the page has the same width. */
+@media (min-width: 640px) and (max-width: 959px) {
+  .fm-words {
+    padding-inline: max(clamp(1.5rem, 4.2vw, 3.75rem), calc(50% - 19rem));
+  }
+  .fm-words > :is(p, ul, ol) {
+    max-width: none;
+  }
+}
 .fm-try > div {
   font: 800 1.125rem/1.35 var(--font-display);
   text-wrap: balance;

@@ -43,8 +43,8 @@
   width: 100%;
   padding-top: 0.625rem;
   color: var(--ink);
-  font: 800 clamp(0.75rem, 0.6rem + 0.5vw, 0.9375rem)/1.1 var(--font-display);
-  font-stretch: 78%;
+  font: 800 clamp(0.8125rem, 0.65rem + 0.5vw, 0.9375rem)/1.1 var(--font-display);
+  font-stretch: 72%;
   text-align: center;
 }
 .row-bubble {

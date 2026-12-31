@@ -22,7 +22,7 @@ The card is a <Word is="signing">signature</Word>, the same trick as the stamp i
 
 What a program is up to doesn’t matter at this door. Linux gets in as well, because Ubuntu sends a small helper ahead that has a card from Microsoft.
 
-If you come from chapter 1, you may wonder what the clerk is for, then. The clerk can tell a game later on who came by this morning, which a bouncer never writes down. Quite a few games want both.
+If you come from chapter 1, you may wonder what the clerk is for, then. A game can ask the clerk hours later what has started on your PC, and the bouncer can’t tell it that. So quite a few games want both.
 
 </Spread>
 
@@ -34,7 +34,7 @@ In 2022 a bootkit called BlackLotus was for sale on hacker forums, for $5,000. I
 
 The trick was to bring an old loader of Windows along. Microsoft had signed that one before anybody knew about the hole in it. A repaired loader came out in January 2022, but nobody had taken the card away from the old one, so the bouncer looked at it and opened the door.
 
-That is what the second list is for. It has the <Word is="hash">fingerprints</Word> of files that have to stay out even though their card is fine, and Windows updates keep making it longer. On June 9, 2026 it got eleven more, old loaders that everybody had forgotten about until researchers at ESET showed what they let in.
+That is what the second list is for. It has the <Word is="hash">fingerprints</Word> of files that have to stay out even though their card is fine, and Windows updates keep making it longer. On June 9, 2026 it got eleven more, old loaders that everybody had forgotten about until researchers at ESET showed what they let in. The old loaders of Windows itself are still missing there on most PCs. Microsoft wants to ban all of them at once, but hasn’t set a date yet.
 
 <Try>Let the coat in once. Then send the new list, and try to cheat it.</Try>
 
@@ -57,9 +57,10 @@ Most PCs got new names, made in 2023, through Windows Update. To see whether you
 ## Before you flip this one
 
 1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. You need two lines from it, BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
-2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, MBR2GPT. Copy your files somewhere else before you use it, because it can’t undo what it does.
+2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). Copy your files somewhere else before you use it, because it can’t undo what it does.
 3. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
 4. **Don’t load defaults.** An old BIOS has never heard of the names from 2023. Set back to its defaults, it may turn away Windows itself.
+5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. Your files are still there.
 
 </Spread>
 
@@ -73,7 +74,7 @@ The other one is called <Word is="csm">CSM</Word>. It lets systems from before W
 
 Change both, in that order, and save. Some boards want a restart in between.
 
-If it is still grey after that, the lists are missing. Look for a line called “Restore factory keys” or something close to it. Update the BIOS before you use it, or you may get the lists of 2011 back.
+Still grey after that? On ASUS the line “Secure Boot state” always is, and the one to change is called OS Type. On other boards the lists may be missing. Look for a line called “Restore factory keys” or something close to it, but update the BIOS before you use it, or you may get the lists of 2011 back.
 
 <Try>Pick your board, press the power button, and be quick.</Try>
 

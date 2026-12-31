@@ -166,8 +166,7 @@ export const chapters: Chapter[] = [
     hurry: [
       {
         ask: "What does it do?",
-        answer:
-          "Your PC only starts programs that somebody it knows has signed for. That happens before Windows, every time you turn it on.",
+        answer: "Before Windows starts, your PC only runs programs that are signed by somebody it knows.",
       },
       {
         ask: "Why does a game care?",
@@ -182,7 +181,7 @@ export const chapters: Chapter[] = [
       {
         ask: "Can I just switch it on?",
         answer:
-          "On a newer PC, most of the time. Read [page 30](#before) first, though. There is one old setting with which Windows doesn’t start any more afterwards.",
+          "On a newer PC, most of the time. Read [page 30](#before) first, though. On some older PCs, Windows won’t start after you flip it.",
       },
     ],
     sources: [
@@ -232,6 +231,11 @@ export const chapters: Chapter[] = [
         url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/02/when-secure-boot-certificates-expire-on-windows-devices",
       },
       {
+        title: "How to manage the Windows Boot Manager revocations",
+        by: "Microsoft",
+        url: "https://support.microsoft.com/help/5025885",
+      },
+      {
         title: "Certificate update status in the Windows Security app",
         by: "Microsoft",
         url: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app",
@@ -262,9 +266,14 @@ export const chapters: Chapter[] = [
         url: "https://support.nzxt.com/hc/en-us/articles/40024218163483-How-to-enable-Secure-Boot-on-your-Gaming-PC-MSI",
       },
       {
-        title: "How to enable Secure Boot, on ASRock",
-        by: "NZXT",
-        url: "https://support.nzxt.com/hc/en-us/articles/40025694477851-How-to-enable-Secure-Boot-on-your-Gaming-PC-ASRock",
+        title: "How to enable Secure Boot and TPM 2.0 on Gigabyte",
+        by: "Gigabyte",
+        url: "https://www.gigabyte.com/Support/Consumer/FAQ/4395",
+      },
+      {
+        title: "How to enable Secure Boot",
+        by: "ASRock",
+        url: "https://www.asrock.com/support/faq.asp?id=531",
       },
     ],
   },

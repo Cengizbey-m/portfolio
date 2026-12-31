@@ -18,8 +18,11 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
   const row = React.useRef<HTMLDivElement>(null);
   const tabs = () => [...row.current!.querySelectorAll<HTMLElement>("[role=tab]")];
 
+  /** True while the shelf moves by itself, to a box somebody has picked. */
+  const moves = React.useRef(false);
   const choose = (i: number) => {
     setChosen(i);
+    moves.current = true;
     const strip = row.current!;
     if (strip.scrollWidth > strip.clientWidth) {
       const box = tabs()[i];
@@ -29,7 +32,12 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const last = boxes.length - 1;
-    const next = { ArrowRight: chosen === last ? 0 : chosen + 1, ArrowLeft: chosen === 0 ? last : chosen - 1, Home: 0, End: last }[e.key];
+    const next = {
+      ArrowRight: chosen === last ? 0 : chosen + 1,
+      ArrowLeft: chosen === 0 ? last : chosen - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     choose(next);
@@ -42,17 +50,27 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
     clearTimeout(settle.current);
     settle.current = window.setTimeout(() => {
       const strip = row.current;
-      if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+      if (!strip || moves.current || strip.scrollWidth <= strip.clientWidth) return;
       const middle = strip.scrollLeft + strip.clientWidth / 2;
       const away = tabs().map((box) => Math.abs(box.offsetLeft + box.offsetWidth / 2 - middle));
       setChosen(away.indexOf(Math.min(...away)));
     }, 90);
   };
+  const swipe = () => void (moves.current = false);
   React.useEffect(() => () => clearTimeout(settle.current), []);
 
   return (
     <>
-      <div className="shelf" ref={row} role="tablist" aria-label="Projects" onKeyDown={onKeyDown} onScroll={onScroll}>
+      <div
+        className="shelf"
+        ref={row}
+        role="tablist"
+        aria-label="Projects"
+        onKeyDown={onKeyDown}
+        onScroll={onScroll}
+        onPointerDown={swipe}
+        onWheel={swipe}
+      >
         {boxes.map((box, i) => (
           <button
             key={box.slug}
@@ -79,7 +97,13 @@ export function Shelf({ boxes, backs }: { boxes: Box[]; backs: React.ReactNode[]
         ))}
       </div>
       {backs.map((back, i) => (
-        <div key={boxes[i].slug} role="tabpanel" id={`back-${boxes[i].slug}`} aria-labelledby={`box-${boxes[i].slug}`} hidden={i !== chosen}>
+        <div
+          key={boxes[i].slug}
+          role="tabpanel"
+          id={`back-${boxes[i].slug}`}
+          aria-labelledby={`box-${boxes[i].slug}`}
+          hidden={i !== chosen}
+        >
           {back}
         </div>
       ))}

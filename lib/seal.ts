@@ -47,3 +47,11 @@ export function sealPath(seal: Uint8Array, radius: number) {
   };
   return `M${between(0)}${Array.from({ length: petals }, (_, i) => petal(i + 1)).join("")}Z`;
 }
+
+/** The same paper with its first letter changed. A paper without letters gets one. */
+export function nudge(text: string) {
+  const round: Record<string, string> = { z: "a", Z: "A", 9: "0" };
+  const next = (first: string) =>
+    /[a-z0-9]/i.test(first) ? (round[first] ?? String.fromCharCode(first.charCodeAt(0) + 1)) : "a";
+  return text.trim() ? text.replace(/\S/u, next) : "a";
+}

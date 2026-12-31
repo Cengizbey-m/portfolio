@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { hex } from "@/lib/question";
-import { askForKey, fits, openBooth, sealPath, stamp, type Booth } from "@/lib/seal";
+import { askForKey, fits, openBooth, sealPath, stamp, type Booth, nudge } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
 import { StampingArm } from "./StampingArm";
 
@@ -63,12 +63,7 @@ export function Clerk() {
     setClerk("waits");
   }
 
-  const changeOneLetter = () =>
-    !inside &&
-    seal &&
-    write(
-      text.replace(/[a-z]/i, (letter) => (letter.toLowerCase() === "z" ? "a" : String.fromCharCode(letter.charCodeAt(0) + 1))),
-    );
+  const changeOneLetter = () => !inside && seal && write(nudge(text));
 
   return (
     <figure className="fm-page fm-plate" data-ink="teal">

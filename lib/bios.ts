@@ -175,7 +175,11 @@ export function setupFor({ maker, chip, tpm }: Board, lesson: Lesson): Setup {
       reads: "2.0",
       help: "The program you are looking at. The board maker sends out new versions for years.",
     },
-    { label: "Processor", reads: intel ? "Intel Core" : "AMD Ryzen", help: "The one with the clerk inside." },
+    {
+      label: "Processor",
+      reads: intel ? "Intel Core" : "AMD Ryzen",
+      help: intel ? "The clerk sits in a chip next to it." : "The one with the clerk inside.",
+    },
     { label: "Memory", reads: "32 GB", help: "What the board has found in its slots." },
     {
       label: "System Date",

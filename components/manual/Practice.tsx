@@ -30,12 +30,14 @@ type Props = {
   lesson: Lesson;
   /** More buttons, shown while the monitor is off. */
   tools?: ReactNode;
+  /** The way to the switches, for people with the real menu in front of them. */
+  ways?: ReactNode;
   /** The caption. */
   children: ReactNode;
 };
 
 /** A monitor with a BIOS on it that can't break anything. */
-export function Practice({ board, lesson, tools, children }: Props) {
+export function Practice({ board, lesson, tools, ways, children }: Props) {
   const setup = useMemo(() => setupFor(board, lesson), [board, lesson]);
   const [state, setState] = useState(start);
   const screen = useRef<HTMLDivElement>(null);
@@ -64,15 +66,17 @@ export function Practice({ board, lesson, tools, children }: Props) {
     hit(key);
   }
 
+  const push = (key: Key) => {
+    hit(key);
+    screen.current?.focus({ preventScroll: true });
+  };
+
   const button = (key: Key, label: ReactNode, name?: string) => (
     <button
       type="button"
       className={key === "power" ? "btn btn-small" : "btn btn-small btn-line"}
       aria-label={name}
-      onClick={() => {
-        hit(key);
-        screen.current?.focus({ preventScroll: true });
-      }}
+      onClick={() => push(key)}
     >
       {label}
     </button>
@@ -90,7 +94,15 @@ export function Practice({ board, lesson, tools, children }: Props) {
             role="application"
             aria-label="Practice BIOS. The arrow keys, Enter, Escape and F10 work in here."
           >
-            {state.where === "off" ? <p className="pc-off">Off</p> : null}
+            {state.where === "off" ? (
+              <button type="button" className="pc-power" onClick={() => push("power")}>
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" strokeWidth="9" strokeLinecap="round">
+                  <circle cx="50" cy="50" r="44" fill="#0f6e72" stroke="#0b1522" strokeWidth="8" />
+                  <path d="M50 25v23M35 34a23 23 0 1 0 30 0" stroke="#fffaf0" />
+                </svg>
+                Press the power button
+              </button>
+            ) : null}
             {state.where === "logo" ? <Logo board={board} /> : null}
             {state.where === "menu" ? (
               <Menu state={state} setup={setup} onTap={(spot) => go(tap(state, spot, setup))} hit={hit} />
@@ -102,8 +114,8 @@ export function Practice({ board, lesson, tools, children }: Props) {
       </div>
       <div className="fm-panel">
         {state.where === "off" ? tools : null}
+        {ways}
         <div className="fm-tools pc-keys">
-          {state.where === "off" ? button("power", "Press the power button") : null}
           {state.where === "windows" ? button("power", "Restart") : null}
           {state.where === "logo" ? button("setup", keys[board.maker].split(" or ").at(-1)) : null}
           {state.where === "menu" && !state.ask ? (

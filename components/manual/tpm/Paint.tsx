@@ -59,8 +59,8 @@ export function Paint({ yesterday }: { yesterday: Mixed }) {
             : first === 0 && others === 1
               ? "Wrong from the first tin on, and it wasn’t even a cheat, you only updated your BIOS. BitLocker keeps its key behind this colour, so it may ask you for the long one now."
               : first < 4
-                ? `Tin ${first + 1} is another one, so from there on every colour is wrong, no matter how honest the next tins are.`
-                : "Only the last tin is another one, and that is enough."}
+                ? `Tin ${first + 1} is different, so from there on every colour is wrong, no matter how honest the next tins are.`
+                : "Only the last tin is different, and that is enough."}
         </p>
         <figcaption>
           <b /> Tap a tin to swap it. In a real TPM the bucket is called a PCR and holds a number, and the mixing is done by

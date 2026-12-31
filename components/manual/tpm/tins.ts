@@ -3,7 +3,7 @@ import { colourOf, startUp } from "@/lib/mix";
 /** What starts, and what could stand in its place. */
 export const TINS = [
   { real: "Firmware", other: "New firmware" },
-  { real: "Loader", other: "A cheat's loader" },
+  { real: "Loader", other: "A cheat’s loader" },
   { real: "Windows", other: "Old Windows" },
   { real: "Drivers", other: "Odd driver" },
   { real: "Anti-cheat", other: "No anti-cheat" },

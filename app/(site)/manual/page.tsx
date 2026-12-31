@@ -96,6 +96,11 @@ export default function ManualPage() {
                 <a href="https://github.com/Cengizbey-m/portfolio/tree/main/components/manual">on GitHub</a>, together with the
                 tests.
               </p>
+              <p>
+                The rule it had to pass is mine as well: nothing goes online before critics who have never seen it give it 9 out
+                of 10, as a gamer, a designer, a developer and a recruiter. The critics are Claude, too, each with a fresh memory.
+                The first version got between 6.5 and 8, and stayed in the drawer.
+              </p>
               <p className="fm-foot">
                 <b>
                   <span className="sr-only">Page </span>3

@@ -223,3 +223,32 @@ test("Secure Boot stays grey until the back door is shut", async ({ page, isMobi
   await touch("Yes (Y)");
   await expect(screen.locator("dd[data-on]")).toHaveText("On", { timeout: 10_000 });
 });
+
+test("the way to both switches is on the page before the practice BIOS is on", async ({ page }) => {
+  await page.goto("/manual/secure-boot");
+  const practice = figure(page, "practice");
+  await practice.getByRole("button", { name: "ASUS" }).click();
+  await expect(practice.locator(".pc-ways li")).toHaveText([/Launch CSM: Disabled$/, /OS Type: Windows UEFI mode$/]);
+});
+
+test("nothing keeps people waiting who asked for less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/manual/tpm");
+  // Every rule of the page that asks for a delay, tried on an element of its own.
+  const late = await page.evaluate(() => {
+    const rules = (list: CSSRuleList): CSSRule[] =>
+      [...list].flatMap((rule) => ("cssRules" in rule ? [rule, ...rules(rule.cssRules as CSSRuleList)] : [rule]));
+    const probe = document.body.appendChild(document.createElement("i"));
+    const found = [...document.styleSheets]
+      .flatMap((sheet) => rules(sheet.cssRules))
+      .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule && parseFloat(rule.style.animationDelay) > 0)
+      .map((rule) => {
+        probe.style.animationDelay = rule.style.animationDelay;
+        return parseFloat(getComputedStyle(probe).animationDelay);
+      });
+    probe.remove();
+    return found;
+  });
+  expect(late.length).toBeGreaterThan(0);
+  expect(Math.max(...late)).toBe(0);
+});

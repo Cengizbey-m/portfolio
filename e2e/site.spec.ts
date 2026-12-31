@@ -67,6 +67,20 @@ test("shelf: a swipe on the phone chooses the box in the middle", async ({ page,
   await expect(page.getByRole("tabpanel")).toContainText("Every cover is a program");
 });
 
+test("shelf: a box chosen with a key stays chosen while the shelf is still moving", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "on a wide screen the shelf does not scroll");
+  await page.goto("/");
+  const shelf = page.getByRole("tablist", { name: "Projects" });
+  // A slow phone: the shelf gets stuck on the way, at the third box.
+  await shelf.evaluate(
+    (row) => (row.scrollTo = () => row.querySelectorAll("[role=tab]")[2].scrollIntoView({ inline: "center" })),
+  );
+  await page.getByRole("tab").first().focus();
+  await page.keyboard.press("End");
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("tab", { name: /^This site/ })).toHaveAttribute("aria-selected", "true");
+});
+
 test("pictures: they open in full size, turn with the arrow keys and close with Escape", async ({ page }) => {
   await page.goto("/projects/bloom");
   const pictures = page.locator(".shots button");

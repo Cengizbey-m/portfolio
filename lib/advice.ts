@@ -14,12 +14,16 @@ export function adviceFor(mode: Mode, state: SecureBoot): { light: "red" | "ambe
           ? "These two can’t both be true. The bouncer only works with UEFI. Have another look."
           : "Stop. The disk comes first, that is step 2. Flip the switch now, and Windows won’t start.",
     };
-  if (state === "On") return { light: "green", says: "It is on already. Close the window and go play." };
+  if (state === "On")
+    return {
+      light: "green",
+      says: "It is on already. If the game still complains, it probably wants the other switch, the one from chapter 1.",
+    };
   return {
     light: "amber",
     says:
       state === "Off"
         ? "Good news, only the switch is missing. Do steps 3 and 4, then turn the page."
-        : "The PC could, but the BIOS doesn’t offer it. Look for a newer BIOS on the website of the board maker first.",
+        : "Windows can’t see Secure Boot yet. Often CSM is in the way, so try the next page first. If that doesn’t help, look for a newer BIOS on the website of the board maker.",
   };
 }

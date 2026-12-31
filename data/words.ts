@@ -11,7 +11,7 @@ export const words: Entry[] = [
   {
     id: "anti-cheat",
     name: "Anti-cheat",
-    also: ["Anticheat", "Vanguard", "RICOCHET"],
+    also: ["Anti cheat", "Anticheat", "Vanguard", "RICOCHET"],
     means:
       "The guard that comes with a game and looks for cheats while you play. Some of them work deep inside Windows, in the kernel.",
   },
@@ -30,8 +30,9 @@ export const words: Entry[] = [
   {
     id: "bitlocker",
     name: "BitLocker",
+    also: ["Recovery key", "Device encryption"],
     means:
-      "Locks the whole disk, so that a stolen PC is only a stolen PC. Newer versions of Windows often switch it on by themselves.",
+      "Locks the whole disk, so that nobody who steals the PC can read your files. Newer versions of Windows often switch it on by themselves.",
   },
   {
     id: "boot",
@@ -146,7 +147,7 @@ export const words: Entry[] = [
   {
     id: "ping",
     name: "Ping",
-    means: "How long a message needs to the server and back, counted in thousandths of a second.",
+    means: "How long a message takes to reach the server and come back, counted in thousandths of a second.",
   },
   {
     id: "ptt",
@@ -161,7 +162,7 @@ export const words: Entry[] = [
   {
     id: "secure-boot",
     name: "Secure Boot",
-    also: ["SecureBoot"],
+    also: ["SecureBoot", "db", "dbx"],
     means: "A bouncer for the first seconds of your PC. Only programs signed by a name on its list may start.",
   },
   {
@@ -173,7 +174,7 @@ export const words: Entry[] = [
   {
     id: "tpm",
     name: "TPM",
-    also: ["TPM 2.0", "Security processor", "Security chip", "Trusted Platform Module"],
+    also: ["TPM 2.0", "PCR", "Security processor", "Security chip", "Trusted Platform Module"],
     means: "Trusted Platform Module. A small locked computer inside your PC that keeps keys and never tells.",
   },
   {

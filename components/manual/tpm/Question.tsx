@@ -8,7 +8,7 @@ import { StampingArm } from "./StampingArm";
 import { mix, TINS, type Mixed } from "./tins";
 
 const EVENINGS = [
-  { id: "normal", name: "Normal evening", paper: "The clerk fills it in and stamps it." },
+  { id: "normal", name: "Normal evening", paper: "The clerk stamps it." },
   { id: "cheat", name: "Cheat starts first", paper: "The clerk writes what is in the bucket." },
   { id: "old", name: "Old answer", paper: "The cheat has a paper from last night." },
   { id: "paint", name: "Cheat paints over it", paper: "The cheat puts the right colour on top." },
@@ -129,7 +129,7 @@ export function Question() {
                 <Stamping />
               )}
             </Panel>
-            <Panel says="The server looks at three things." tone="#f7ecd6">
+            <Panel says="The server checks it." tone="#f7ecd6">
               <ul className="strip-checks">
                 <Check good={!verdict || (verdict.stamp && !verdict.known)}>
                   {!verdict || verdict.stamp

@@ -23,7 +23,7 @@ export const CLAIMS = [
   {
     says: "I have to buy one.",
     stamp: "Rarely",
-    why: "Every Ryzen brings one along, and so do PCs with an Intel processor since the 8th generation. It may just be off.",
+    why: "Most PCs of the last five years have one already, and every PC that came with Windows 11 does. It may just be off.",
   },
   {
     says: "Clearing it is fine.",
