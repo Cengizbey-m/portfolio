@@ -58,7 +58,9 @@ Most PCs got new names, made in 2023, through Windows Update. To see whether you
 
 1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. You need two lines from it, BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
 2. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
-3. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). It can’t undo what it does, so copy your files somewhere else first. If BitLocker is on, switch it off before the tool and on again at the very end. As soon as the tool is done, go straight into the BIOS and switch CSM off, because the disk only starts the new way now. The next page shows where.
+3. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt).
+
+   It can’t undo what it does, so copy your files somewhere else first. If BitLocker is on, switch it off before the tool and on again at the very end. As soon as the tool is done, go straight into the BIOS and switch CSM off, because the disk only starts the new way now. The next page shows where.
 4. **Don’t load defaults.** An old BIOS has never heard of the names from 2023. Set back to its defaults, it may turn away Windows itself.
 5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. After MBR2GPT, only set Secure Boot back and leave CSM off. Your files are still there.
 
