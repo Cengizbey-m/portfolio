@@ -117,6 +117,16 @@ test("clearing asks first, and Windows remembers it", () => {
   assert.equal(press(asked, "yes", setup).cleared, true);
 });
 
+test("what it says about the cleared keys makes way for the next step", () => {
+  const setup = setupFor(boardOf("MSI", "AMD"), "tpm");
+  const at = walk(setup, [...setup.goals[0].path.slice(0, -1), "Clear TPM"]);
+  const gone = run(setup, at, "enter", "yes");
+  assert.equal(gone.cleared, true);
+  for (const key of ["up", "left", "esc", "save"] as const) assert.equal(press(gone, key, setup).cleared, false, key);
+  assert.equal(tap(gone, { tab: 0 }, setup).cleared, false);
+  assert.equal(run(setup, gone, "enter", "yes").cleared, true, "asked and answered a second time");
+});
+
 test("no page is a dead end", () => {
   for (const board of boards) {
     const setup = setupFor(board, "tpm");

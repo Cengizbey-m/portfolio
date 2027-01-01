@@ -127,6 +127,7 @@ test("too slow for the logo: Windows starts, and nothing is broken", async ({ pa
   const practice = figure(page, "practice");
   await practice.getByRole("button", { name: "Press the power button" }).click();
   await expect(practice.getByRole("application")).toContainText("to enter the BIOS");
+  await expect(says(page, "practice")).toContainText("Press Del now.");
   await page.clock.runFor(7000);
   await expect(practice.getByRole("application")).toContainText("Compatible TPM cannot be found.");
   await expect(says(page, "practice")).toContainText("Windows was faster");
@@ -207,7 +208,7 @@ test("the names run out during 2026, and most PCs don't care", async ({ page }) 
   await wall.getByRole("button", { name: "New names arrived" }).click();
   await expect(says(page, "names")).toContainText("none of the three days makes a difference");
   await wall.getByRole("button", { name: "Old BIOS, set to defaults" }).click();
-  await expect(says(page, "names")).toContainText("sends Windows home");
+  await expect(says(page, "names")).toContainText("Windows doesn’t start");
 });
 
 test("Legacy means stop", async ({ page }) => {
@@ -271,6 +272,57 @@ test("nothing keeps people waiting who asked for less motion", async ({ page }) 
   });
   expect(late.length).toBeGreaterThan(0);
   expect(Math.max(...late)).toBe(0);
+});
+
+test("the time under the logo runs out in steps for somebody who asked for less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/manual/tpm");
+  const practice = figure(page, "practice");
+  await practice.getByRole("button", { name: "Press the power button" }).click();
+  const left = () =>
+    practice.locator(".pc-logo i").evaluate((bar: HTMLElement) => bar.getBoundingClientRect().width / bar.offsetWidth);
+  await expect.poll(left).toBeLessThan(0.95);
+  expect(await left()).toBeGreaterThan(0.3);
+});
+
+test("the monitor is no stop for the Tab key until it is on", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a phone has no keys");
+  await open(page, "/manual/tpm");
+  const practice = figure(page, "practice");
+  const power = practice.getByRole("button", { name: "Press the power button" });
+  await power.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(practice.getByRole("application")).not.toBeFocused();
+});
+
+test("a small phone shows every name and every fingerprint in one piece", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "/manual/secure-boot");
+  // How far a text reaches over the inner edge of the plate that it stands on, and how many lines it needs.
+  const over = await figure(page, "names")
+    .locator(".names-wall li")
+    .evaluateAll((plates) =>
+      plates.map((plate) => {
+        const range = document.createRange();
+        range.selectNodeContents(plate);
+        return range.getBoundingClientRect().right - (plate.getBoundingClientRect().right - 5);
+      }),
+    );
+  expect(Math.max(...over)).toBeLessThanOrEqual(0);
+  const lines = await figure(page, "coat")
+    .locator(".coat-print code, .coat-list li")
+    .evaluateAll((prints) =>
+      prints.map((print) => {
+        const range = document.createRange();
+        range.selectNodeContents(print);
+        return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+      }),
+    );
+  expect(lines.length).toBeGreaterThan(1);
+  expect(Math.max(...lines)).toBe(1);
+  // The tabs along the top edge are all there, too.
+  const tabs = page.locator(".fm-tabs a");
+  await expect(tabs.last()).toBeInViewport({ ratio: 1 });
 });
 
 test("both switches of Secure Boot, by keyboard alone", async ({ page, isMobile }) => {

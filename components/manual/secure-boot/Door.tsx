@@ -32,11 +32,11 @@ async function arrive(who: Who, lists: Lists): Promise<Scene> {
 function verdictOf({ who, look }: Scene, onDuty: boolean) {
   if (!onDuty)
     return look.enters
-      ? "Nobody at the door. This one had a card, but nobody wanted to see it."
-      : "Nobody at the door, so in it goes. This is what “Secure Boot: Off” means.";
-  if (who.id === "windows") return "A card from Microsoft, for exactly this file. Come in.";
+      ? "Nobody is at the door, so nobody looks at the card."
+      : "Nobody is at the door, so it just walks in. This is what “Secure Boot: Off” means.";
+  if (who.id === "windows") return "This card is from Microsoft, and it was signed for exactly this file.";
   if (who.id === "linux") return "This card is from Microsoft as well, so Linux gets in like everybody else.";
-  if (who.id === "bare") return "No card, no entry. The bouncer doesn’t even ask what it wants in there.";
+  if (who.id === "bare") return "It has no card, so it stays outside. What it wants to do in there doesn’t matter.";
   return "The card is real, but it was signed for the loader of Windows. It doesn’t fit this file.";
 }
 
@@ -83,7 +83,7 @@ export function Door() {
             strokeLinejoin="round"
             strokeLinecap="round"
           >
-            <path d="M-40 420h640" strokeWidth="8" />
+            <path d="M-2000 420h4000" strokeWidth="8" />
             <g fill="none" stroke="#7d1f11" strokeWidth="4">
               <path d="M8 246h54v24H8zM66 246h54v24H66zM36 274h54v24H36zM196 22h54v24h-54zM254 22h54v24h-54zM226 50h54v24h-54zM330 330h54v24h-54z" />
             </g>

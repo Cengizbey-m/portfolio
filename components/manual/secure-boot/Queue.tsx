@@ -19,14 +19,17 @@ const PLACES = [
     "Before the loader",
     "This is a bootkit. It is up before Windows, and everybody after it only gets to see what it wants them to see.",
   ],
-  ["Before Windows", "The loader was an honest one, but Windows still wakes up with a stranger next to the bed."],
-  ["Before the drivers", "Windows was first this time, but the guard of the game is fast asleep and won’t hear a thing."],
+  [
+    "Before Windows",
+    "Now the loader came first. But the stranger still starts before Windows, so Windows can’t rely on what it sees.",
+  ],
+  ["Before the drivers", "Windows was first this time, but the anti-cheat isn’t running yet, so nobody notices."],
   [
     "Before the anti-cheat",
-    "One place ahead of the guard is enough. That is why the one from Valorant gets up together with Windows.",
+    "One place ahead of the anti-cheat is enough. That is why the one from Valorant starts together with Windows.",
   ],
-  ["Before the game", "Too late. The guard was up first and saw the stranger come in."],
-  ["Last", "Too late by far. Everybody is awake already."],
+  ["Before the game", "Too late. The anti-cheat was up first and saw the stranger come in."],
+  ["Last", "Everybody else is running already, so it is seen at once."],
 ];
 
 /** Fig. 2.1: a row of programs in the order they start, and one that doesn't belong there. */

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cover } from "@/components/manual/Cover";
+import { Drawer } from "@/components/manual/Drawer";
 import { Spread } from "@/components/manual/Spread";
 import { Tabs } from "@/components/manual/Tabs";
 import { Words } from "@/components/manual/Words";
@@ -30,7 +31,7 @@ export default function ManualPage() {
             <p className="display h2">You turned it on because a game told you to. This is what it does.</p>
             <p className="lead">
               People open menus now that used to belong to the IT department, because somebody in a video did. This booklet says
-              what the switches are for, in plain words and with things to try. Nothing in it can break your PC.
+              what the switches are for, in plain words and with things to try. Nothing you press in here touches your PC.
             </p>
             <p className="fm-tools">
               <Link href={`/manual/${chapters[0].slug}`} className="btn">
@@ -71,11 +72,7 @@ export default function ManualPage() {
                   <li key={name}>{name}</li>
                 ))}
               </ul>
-            </>
-          }
-          plate={
-            <div className="fm-page fm-words">
-              <h2>How to use it</h2>
+              <h3>How to use it</h3>
               <p>
                 Every figure works, right here in your browser, and nothing you press is sent anywhere. The clerk signs with a
                 real key, the paint is mixed by a real hash function, and the practice BIOS has its switches where the board
@@ -88,7 +85,11 @@ export default function ManualPage() {
                 Every chapter ends with its sources, last checked on {checked}. If something is wrong, or you know a switch that
                 belongs in here, <Link href="/contact">tell me</Link>.
               </p>
-              <h3>Who made it</h3>
+            </>
+          }
+          plate={
+            <div className="fm-page fm-words">
+              <h2>Who made it</h2>
               <p>
                 The idea is mine: take what people switch on because a game told them to, and explain it to somebody who has never
                 written a line of code, with pictures and things to try. The words, the drawings and the code were made with
@@ -97,15 +98,16 @@ export default function ManualPage() {
                 tests.
               </p>
               <p>
-                The rule is mine as well: nothing goes online below 9 out of 10. The critics are Claude, too, each with a fresh
-                memory, and they look at it as a gamer, a designer, a developer and a recruiter. The first version got between 6.5
-                and 8, the second between 7 and 8.5, and both stayed in the drawer.
+                The rule is mine as well: it stays in the drawer until a gamer, a designer, a developer and a recruiter all give
+                it at least 9 out of 10. Claude plays all four and has sent it back three times, the last time because of a wrong
+                piece of advice in chapter 2.
               </p>
+              <Drawer />
               <p className="fm-foot">
                 <b>
                   <span className="sr-only">Page </span>3
                 </b>
-                How to use it
+                Who made it
               </p>
             </div>
           }

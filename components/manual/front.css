@@ -45,6 +45,16 @@
   color: var(--soft);
 }
 
+.fm-words .fm-drawer {
+  width: 100%;
+  max-width: 32rem;
+  margin-block: auto;
+  padding-top: 2.5rem;
+}
+.fm-drawer text {
+  font: 900 30px/1 var(--font-display);
+}
+
 .fm-back {
   padding-block: clamp(2rem, 5vw, 4rem);
   scroll-margin-top: 5rem;

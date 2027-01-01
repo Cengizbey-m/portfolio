@@ -93,8 +93,11 @@ export function press(state: State, key: Key, setup: Setup): State {
     case "logo":
       if (key === "setup") return { ...state, where: "menu", tab: 0, rows: [0], changed: {} };
       return key === "tick" ? { ...state, where: "windows", missed: state.missed + 1 } : state;
-    case "menu":
-      return state.ask ? answer(state, key) : state.list ? pick(state, key, setup) : move(state, key, setup);
+    case "menu": {
+      // That the keys are gone is news until the next step.
+      const now = state.cleared ? { ...state, cleared: false } : state;
+      return now.ask ? answer(now, key) : now.list ? pick(now, key, setup) : move(now, key, setup);
+    }
   }
 }
 
@@ -105,7 +108,7 @@ export function tap(state: State, spot: Spot, setup: Setup): State {
   if (state.where !== "menu" || state.ask) return state;
   if ("value" in spot) return state.list ? press({ ...state, list: { at: spot.value } }, "enter", setup) : state;
   if (state.list) return state;
-  if ("tab" in spot) return { ...state, tab: spot.tab, rows: [0] };
+  if ("tab" in spot) return { ...state, tab: spot.tab, rows: [0], cleared: false };
   return press({ ...state, rows: [...state.rows.slice(0, -1), spot.row] }, "enter", setup);
 }
 

@@ -38,7 +38,7 @@ function endOf({ stamp, known, number, colour }: Verdict) {
   if (!stamp)
     return [
       "Nice painting. No.",
-      "The cheat runs on your PC, so it can write whatever it likes on the paper. What it can’t get is a stamp that fits the new colour.",
+      "The cheat can write any colour it likes on the paper, but then the stamp doesn’t fit any more.",
     ];
   if (known)
     return [
@@ -48,14 +48,14 @@ function endOf({ stamp, known, number, colour }: Verdict) {
   if (!number)
     return [
       "I heard that one last night.",
-      "It is a real answer, and last night it was even true. That is why the server sends a new number every time.",
+      "It is a real answer, but to the number from last night. The server sends a new one every time.",
     ];
   if (!colour)
     return [
       "Something got up before Windows. Not tonight.",
-      "The cheat has left itself off the list. But its paint is in the bucket, so the colour of the list isn’t the one on the paper.",
+      "The cheat has left itself off the list, but its paint is in the bucket. So the list gives another colour than the paper.",
     ];
-  return ["Come in. Have fun.", "All of this takes a moment, and the only thing you see of it is that the game starts."];
+  return ["Come in. Have fun.", "All of this happens while the game starts."];
 }
 
 export function Question() {

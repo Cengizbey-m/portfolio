@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { keys, type Board } from "@/data/boards";
 import { unlock } from "@/lib/achievements";
 import { here, isDone, isGrey, nextGoal, press, setupFor, start, tap, valueOf } from "@/lib/bios";
@@ -30,7 +30,7 @@ type Props = {
   lesson: Lesson;
   /** More buttons, shown while the monitor is off. */
   tools?: ReactNode;
-  /** The way to the switches, for people with the real menu in front of them. */
+  /** The whole way at once, for people with the real menu in front of them. */
   ways?: ReactNode;
   /** The caption. */
   children: ReactNode;
@@ -42,6 +42,7 @@ export function Practice({ board, lesson, tools, ways, children }: Props) {
   const [state, setState] = useState(start);
   const screen = useRef<HTMLDivElement>(null);
   const ready = state.where === "windows" && isDone(state, setup);
+  const enter = keys[board.maker].split(" or ").at(-1)!;
 
   const go = (next: State) => {
     if (next === state) return;
@@ -90,7 +91,7 @@ export function Practice({ board, lesson, tools, ways, children }: Props) {
             ref={screen}
             className="pc-screen"
             data-where={state.where}
-            tabIndex={0}
+            tabIndex={state.where === "off" ? -1 : 0}
             role="application"
             aria-label="Practice BIOS. The arrow keys, Enter, Escape and F10 work in here."
           >
@@ -114,10 +115,9 @@ export function Practice({ board, lesson, tools, ways, children }: Props) {
       </div>
       <div className="fm-panel">
         {state.where === "off" ? tools : null}
-        {ways}
         <div className="fm-tools pc-keys">
           {state.where === "windows" ? button("power", "Restart") : null}
-          {state.where === "logo" ? button("setup", keys[board.maker].split(" or ").at(-1)) : null}
+          {state.where === "logo" ? button("setup", enter) : null}
           {state.where === "menu" && !state.ask ? (
             <>
               {button("left", "←", "Left")}
@@ -139,8 +139,11 @@ export function Practice({ board, lesson, tools, ways, children }: Props) {
           ) : null}
         </div>
         <p className="fm-says" role="status">
-          {hint(state, setup, ready, SAYS[lesson])}
+          {state.where === "logo"
+            ? `Press ${enter} now. Many people miss it the first time.`
+            : hint(state, setup, ready, SAYS[lesson])}
         </p>
+        {ways}
         <figcaption>
           <b /> {children}
         </figcaption>
@@ -161,32 +164,31 @@ const ASKS: Record<Question, string> = {
 const SAYS: Record<Lesson, { way: (path: string, set: string) => string; chosen: string; notYet: string; done: string }> = {
   tpm: {
     way: (path, set) => `The signs said: ${path}. It has to say “${set}”.`,
-    chosen: "That’s the one. Save with F10, or it never happened.",
-    notYet: "Windows still finds no TPM. Either the switch is off, or nobody saved. Restart and have another look.",
-    done: "Done. On your own PC it is the same walk with other wallpaper.",
+    chosen: "That’s the one. Now save with F10.",
+    notYet: "Windows still finds no TPM. Either the switch is off, or it wasn’t saved. Restart and have another look.",
+    done: "Done. On your own PC it works the same way, it only looks different.",
   },
   "secure-boot": {
     way: (path, set) => `Go to ${path}. It has to say “${set}”.`,
-    chosen: "The back door is shut and the bouncer stands at the front. Save with F10, or it never happened.",
-    notYet: "It still says Off. Two switches, and then F10. Restart and have another look.",
-    done: "On. From now on nobody gets up before the bouncer.",
+    chosen: "Both are set. Now save with F10.",
+    notYet: "It still says Off. It takes both switches and then F10. Restart and have another look.",
+    done: "It is on. From now on the PC checks every card before Windows starts.",
   },
 };
 
 function hint(state: State, setup: Setup, ready: boolean, says: (typeof SAYS)[Lesson]) {
   const next = nextGoal(state, setup);
   if (state.where === "off") return "Nothing on this screen can break. Your own PC doesn’t notice any of it.";
-  if (state.where === "logo") return "Now! This is the moment everybody misses the first time.";
   if (state.cleared) return "You pressed Clear and said yes. On a real PC the keys would be gone now, and your PIN with them.";
   if (ready) return says.done;
   if (state.where === "windows")
     return state.missed > 0 && !Object.keys(state.saved).length
-      ? "Windows was faster. It always is. Restart and press the key as soon as the logo shows."
+      ? "Windows was faster. Restart and press the key as soon as the logo shows."
       : says.notYet;
-  if (state.ask === "save") return "It really wants to know. Say yes.";
+  if (state.ask === "save") return "Say yes, or nothing is saved.";
   if (state.ask === "leave")
     return next ? "This way out saves nothing." : "Careful, that way your change is lost. Say no and press F10.";
-  if (state.ask === "clear") return "Read it twice. This is the button people are warned about.";
+  if (state.ask === "clear") return "This is the button to leave alone. Say no.";
   if (state.ask === "note") return "A real ASUS board shows a notice at this point, too. Read it, then press OK.";
   return next ? says.way(next.path.join(" > "), next.set) : says.chosen;
 }
@@ -196,7 +198,7 @@ function Logo({ board }: { board: Board }) {
     <div className="pc-logo">
       <b>{board.maker}</b>
       <p>Press {keys[board.maker]} to enter the BIOS</p>
-      <i style={{ animationDuration: `${LOGO}ms` }} />
+      <i style={{ "--time": `${LOGO}ms` } as CSSProperties} />
     </div>
   );
 }

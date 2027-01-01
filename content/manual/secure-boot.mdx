@@ -6,7 +6,7 @@ A PC starts like a house full of people in the morning, where everybody wakes th
 
 None of them can know what happened before they opened their eyes. So a cheat that gets up first can tell all the others that the house is empty, and they will believe it, because there is nobody else they could ask.
 
-A program that sneaks in at the front like that is called a <Word is="bootkit">bootkit</Word>. Looking for one from inside Windows doesn’t help much. Windows has a good look around and reports, in all honesty, that everything is fine.
+A program that sneaks in at the front like that is called a <Word is="bootkit">bootkit</Word>. Looking for one from inside Windows doesn’t help much. Windows only sees what the bootkit lets it see, so it reports that everything is fine.
 
 <Try>Move the stranger along the row and read what the anti-cheat says.</Try>
 
@@ -44,11 +44,11 @@ That is what the second list is for. It has the <Word is="hash">fingerprints</Wo
 
 ## The names of 2011
 
-Every name on the first list runs out some day, like a bank card. The three in most PCs were made in 2011 and ran out in 2026, on June 24, June 27 and October 19.
+The names a PC trusts run out some day, like a bank card. Most PCs have three from Microsoft that were made in 2011, and all of them ran out in 2026: the one that signs the lists on June 24, the one for the loaders of others, like Linux, on June 27, and the one for the loader of Windows on October 19.
 
 You probably didn’t notice. What was signed in time still gets in, so a PC that only has the old names starts as it always did and gets its normal Windows updates. It just doesn’t get new loaders any more, or additions to the second list, because nobody can sign those with a name that has run out.
 
-Most PCs got new names, made in 2023, through Windows Update. To see whether yours did, open Windows Security and go to Device security, Secure Boot. You want to read “all required certificate updates have been applied”. <Word is="certificate">Certificate</Word> is the real word for what is called a name here.
+Most PCs got new names, made in 2023, through Windows Update. To see whether yours did, open Windows Security and go to Device security, Secure Boot. You want to read “all required certificate updates have been applied”. A PC with Secure Boot off didn’t get them, so if yours is one, switch it on first, give Windows Update some time and look then. <Word is="certificate">Certificate</Word> is the real word for what is called a name here.
 
 </Spread>
 
@@ -57,10 +57,10 @@ Most PCs got new names, made in 2023, through Windows Update. To see whether you
 ## Before you flip this one
 
 1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. You need two lines from it, BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
-2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). Copy your files somewhere else before you use it, because it can’t undo what it does.
+2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). Copy your files somewhere else before you use it, because it can’t undo what it does. When it is done, go straight into the BIOS and switch CSM off, because from then on the disk only starts the new way. The next page shows where.
 3. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
 4. **Don’t load defaults.** An old BIOS has never heard of the names from 2023. Set back to its defaults, it may turn away Windows itself.
-5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. Your files are still there.
+5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. After MBR2GPT that only goes for Secure Boot, CSM has to stay off. Your files are still there.
 
 </Spread>
 
@@ -74,7 +74,7 @@ The other one is called <Word is="csm">CSM</Word>. It lets systems from before W
 
 Change both, in that order, and save. Some boards want a restart in between.
 
-Still grey after that? On ASUS the line “Secure Boot state” always is, and the one to change is called OS Type. On other boards the lists may be missing. Look for a line called “Restore factory keys” or something close to it, but update the BIOS before you use it, or you may get the lists of 2011 back.
+Still grey after that? On ASUS the line “Secure Boot state” always is, and the one to change is called OS Type. On other boards the lists may be missing, and a line called “Restore factory keys” or something close to it brings them back. Update the BIOS first, though, or you may get the lists of 2011. Take the file for exactly your board from the website of its maker, and don’t switch the PC off while it runs. After both, BitLocker may ask for the long key.
 
 <Try>Pick your board, press the power button, and be quick.</Try>
 

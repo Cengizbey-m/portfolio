@@ -57,12 +57,12 @@ export function Paint({ yesterday }: { yesterday: Mixed }) {
       <div className="fm-panel">
         <p className="fm-says" role="status">
           {same
-            ? "The same five programs in the same order give the same colour, today and in ten years."
+            ? "The same five programs in the same order always give the same colour."
             : first === 0 && others === 1
-              ? "Wrong from the first tin on, and it wasn’t even a cheat, you only updated your BIOS. BitLocker keeps its key behind this colour, so it may ask you for the long one now."
+              ? "A BIOS update does this, and it is no cheat. But BitLocker only opens the disk for the old colour, so after an update it may ask for the long key."
               : first < 4
-                ? `Tin ${first + 1} is different, so from there on every colour is wrong, no matter how honest the next tins are.`
-                : "Only the last tin is different, and that is enough."}
+                ? `Tin ${first + 1} is different, so every colour from there on is a different one, too.`
+                : "Only the last tin is different, but that already changes the colour in the bucket."}
         </p>
         <figcaption>
           <b /> Tap a tin to swap it. In a real TPM the bucket is called a PCR and holds a number, and the mixing is done by

@@ -114,7 +114,7 @@ export function Clerk() {
                 ? "No stamp yet."
                 : good
                   ? "The stamp fits. This paper was in the booth, and nobody has changed it since."
-                  : "The stamp doesn’t fit any more. It was made for what it said before, so this paper is worth nothing."}
+                  : "The stamp doesn’t fit any more, because it was made for the old text."}
         </p>
         <figcaption>
           <b /> The clerk is played by your browser, with a key it made a moment ago. The real one in your PC isn&rsquo;t asked

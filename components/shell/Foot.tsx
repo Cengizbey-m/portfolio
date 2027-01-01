@@ -59,7 +59,7 @@ export function Foot() {
         </div>
         <div className="wrap">
           <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line py-5 text-[0.875rem] text-soft">
-          <p>Drawn, written and built in Toronto. Type: Anybody and Albert Sans, both open source.</p>
+          <p>Made in Toronto. Type: Anybody and Albert Sans, both open source.</p>
           <p>
             Printed {formatDate(built)}
             {commit ? (

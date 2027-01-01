@@ -29,10 +29,10 @@ type Night = { office: Office; look: Look; listed: boolean; forged: boolean; tri
 function endOf({ look, listed, forged, tried }: Night) {
   if (!tried) return "The card is from Microsoft, and it is real. The coat looks a bit long, though.";
   if (look.enters) return "It had a real card, so in it went, and nobody asked who else was under the coat.";
-  if (listed && !forged) return "The card is as real as before, but this fingerprint is on the second list. Out.";
+  if (listed && !forged) return "The card is as real as before, but now this fingerprint is on the second list, so it stays out.";
   return listed
     ? "With another letter it has another fingerprint, which isn’t on the list. But now the card doesn’t fit any more, so it stays out all the same."
-    : "It isn’t on any list, but the card was signed for another file. Out.";
+    : "It isn’t on any list, but the card was signed for another file, so it stays out.";
 }
 
 /** Fig. 2.3: an old loader with a real card, and what it brings in under its coat. */
@@ -75,7 +75,7 @@ export function Coat() {
             strokeLinejoin="round"
             strokeLinecap="round"
           >
-            <path d="M-120 424h560" strokeWidth="8" />
+            <path d="M-2000 424h4000" strokeWidth="8" />
             <path d="M118 400v18M196 400v18" strokeWidth="9" />
             <path d="M124 426H94c-4 0-4-10 6-10h24zM190 426h30c4 0 4-10-6-10h-24z" fill="#0f1b2d" />
             {inside ? (

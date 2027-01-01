@@ -12,13 +12,13 @@ const write = (date: Date, options: Intl.DateTimeFormatOptions) =>
 
 function meaningOf({ starts, lists, loader }: ReturnType<typeof stateOn>, { renewed }: Pc) {
   if (!starts)
-    return "Windows has a new loader by now, with a new name on its card, and this BIOS only knows the old ones. The bouncer sends Windows home.";
+    return "Windows has a new loader by now, with a new name on its card, and this BIOS only knows the old ones. So Windows doesn’t start.";
   if (renewed)
     return "The new names came in time, so none of the three days makes a difference here. Most PCs are like this one.";
   if (!lists)
     return loader
       ? "It starts as if nothing had happened, but the second list doesn’t get any longer."
-      : "It still starts. But its loader stays the way it was in October, with every hole that is found from now on.";
+      : "It still starts. But its loader doesn’t get any repairs from now on.";
   return "All three names are still good, so there is nothing to do yet.";
 }
 

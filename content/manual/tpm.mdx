@@ -44,7 +44,7 @@ With so many games asking for it, you could think that this ends cheating. It do
 
 A cheat that shows up later, when Windows has been running for an hour, never comes near the booth. Finding that one is still the job of the <Word is="anti-cheat">anti-cheat</Word>, and it is why you keep meeting cheaters in games that ask for a TPM.
 
-Where the TPM really hurts them is afterwards. A new account costs nothing, but the clerk who was banned sits in a processor or on a mainboard, and somebody has to pay for the next one.
+Where the TPM really hurts them is afterwards. A new account costs nothing. But the clerk who was banned sits in the processor or on the mainboard, so coming back means buying a new one.
 
 </Spread>
 
@@ -53,7 +53,7 @@ Where the TPM really hurts them is afterwards. A new account costs nothing, but 
 ## Before you flip the switch
 
 1. **Look first.** Press the Windows key and R, type `tpm.msc` and press Enter. If it says “ready for use” and version 2.0, this part is done. If your game still complains, it probably wants [Secure Boot](/manual/secure-boot) as well. That is the next chapter.
-2. **Find the long key.** Windows may have locked your disk with <Word is="bitlocker">BitLocker</Word>, and after a change in the <Word is="bios">BIOS</Word> it can ask for a key with 48 digits. Open [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) on your phone and write it down. Microsoft can’t make you a new one. No key there? Look at Device encryption in Settings, under Privacy & security, and on Windows Pro at BitLocker in the Control Panel. If both are off or missing, there is no key to find.
+2. **Find the long key.** Windows may have locked your disk with <Word is="bitlocker">BitLocker</Word>, and after a change in the <Word is="bios">BIOS</Word> it can ask for a key with 48 digits. Open [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) on your phone and write it down. Microsoft can’t make you a new one. No key there? Look at Device encryption in Settings, under Privacy & security, and on Windows Pro at BitLocker in the Control Panel. If both are off or missing, there is no key to find. If one is on, somebody else may have set up this PC, and then the key is in their account. Don’t touch the BIOS before you have it.
 3. **Pause the lock.** On Windows Pro, BitLocker in the Control Panel has a line called “Suspend protection”. It comes back by itself after a restart. Windows Home doesn’t have that line, so there the key from step 2 has to do.
 4. **Leave “Clear TPM” alone.** It throws away every key the clerk has.
 5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. Your files are still there.
