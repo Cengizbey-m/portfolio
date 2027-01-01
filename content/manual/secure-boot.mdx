@@ -44,11 +44,11 @@ That is what the second list is for. It has the <Word is="hash">fingerprints</Wo
 
 ## The names of 2011
 
-The names a PC trusts run out some day, like a bank card. Most PCs have three from Microsoft that were made in 2011, and all of them ran out in 2026: the one that signs the lists on June 24, the one for the loaders of others, like Linux, on June 27, and the one for the loader of Windows on October 19.
+The names a PC trusts run out some day, like a bank card. Most PCs have three from Microsoft that were made in 2011, and all of them ran out in 2026. On June 24 it was the one that signs the lists, on June 27 the one for the loaders of others, like Linux, and on October 19 the one for the loader of Windows.
 
 You probably didn’t notice. What was signed in time still gets in, so a PC that only has the old names starts as it always did and gets its normal Windows updates. It just doesn’t get new loaders any more, or additions to the second list, because nobody can sign those with a name that has run out.
 
-Most PCs got new names, made in 2023, through Windows Update. To see whether yours did, open Windows Security and go to Device security, Secure Boot. You want to read “all required certificate updates have been applied”. A PC with Secure Boot off didn’t get them, so if yours is one, switch it on first, give Windows Update some time and look then. <Word is="certificate">Certificate</Word> is the real word for what is called a name here.
+Most PCs got new names, made in 2023, through Windows Update. To see whether yours did, open Windows Security and go to Device security, Secure Boot. You want to read “all required certificate updates have been applied”. A PC with Secure Boot off didn’t get them, so if yours is one, switch it on first, the way [the next pages](#before) show it. Then give Windows Update some time and look again. <Word is="certificate">Certificate</Word> is the real word for what is called a name here.
 
 </Spread>
 
@@ -57,10 +57,10 @@ Most PCs got new names, made in 2023, through Windows Update. To see whether you
 ## Before you flip this one
 
 1. **Look first.** Press the Windows key and R, type `msinfo32` and press Enter. You need two lines from it, BIOS Mode and Secure Boot State. Set them on the other page to what your PC says.
-2. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). Copy your files somewhere else before you use it, because it can’t undo what it does. When it is done, go straight into the BIOS and switch CSM off, because from then on the disk only starts the new way. The next page shows where.
-3. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
+2. **Have the long key ready.** It is the one from [chapter 1](/manual/tpm#before), at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). On Windows Pro, pause <Word is="bitlocker">BitLocker</Word> for the restart as well.
+3. **Legacy means stop.** Your disk has the <Word is="gpt">old layout</Word> then, and with the switch flipped Windows won’t start. Microsoft has a tool for that, [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt). It can’t undo what it does, so copy your files somewhere else first. If BitLocker is on, switch it off before the tool and on again at the very end. As soon as the tool is done, go straight into the BIOS and switch CSM off, because the disk only starts the new way now. The next page shows where.
 4. **Don’t load defaults.** An old BIOS has never heard of the names from 2023. Set back to its defaults, it may turn away Windows itself.
-5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. After MBR2GPT that only goes for Secure Boot, CSM has to stay off. Your files are still there.
+5. **Know the way back.** If Windows doesn’t start afterwards, go into the BIOS again and set the switch to what it was. After MBR2GPT, only set Secure Boot back and leave CSM off. Your files are still there.
 
 </Spread>
 

@@ -1,8 +1,9 @@
 /** The versions that never went online, each with its lowest grade on it. */
 const versions = [
-  { grade: "6.5", at: "translate(78 62) rotate(-9 52 75)" },
-  { grade: "7", at: "translate(206 40) rotate(3 52 75)" },
-  { grade: "8", at: "translate(330 58) rotate(11 52 75)" },
+  { grade: "6.5", at: "translate(62 66) rotate(-11 52 75)" },
+  { grade: "7", at: "translate(158 42) rotate(-3 52 75)" },
+  { grade: "8", at: "translate(256 44) rotate(4 52 75)" },
+  { grade: "8.5", at: "translate(352 64) rotate(12 52 75)" },
 ];
 
 export function Drawer() {

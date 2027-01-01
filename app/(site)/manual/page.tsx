@@ -91,16 +91,18 @@ export default function ManualPage() {
             <div className="fm-page fm-words">
               <h2>Who made it</h2>
               <p>
-                The idea is mine: take what people switch on because a game told them to, and explain it to somebody who has never
-                written a line of code, with pictures and things to try. The words, the drawings and the code were made with
-                Claude Code. All of it is{" "}
+                The idea is mine. A game won’t start, so people watch a video, go into the BIOS and switch something on, and
+                nobody tells them what it does. I wanted that explained to somebody who has never written a line of code, with
+                pictures and things to try.
+              </p>
+              <p>
+                The words, the drawings and the code were made with Claude Code. All of it is{" "}
                 <a href="https://github.com/Cengizbey-m/portfolio/tree/main/components/manual">on GitHub</a>, together with the
                 tests.
               </p>
               <p>
-                The rule is mine as well: it stays in the drawer until a gamer, a designer, a developer and a recruiter all give
-                it at least 9 out of 10. Claude plays all four and has sent it back three times, the last time because of a wrong
-                piece of advice in chapter 2.
+                Claude also had to read it as a gamer, a designer, a developer and a recruiter, and grade it. It went back into
+                the drawer four times, the last time because two steps in chapter 2 stood in the wrong order.
               </p>
               <Drawer />
               <p className="fm-foot">

@@ -15,10 +15,7 @@ const GUARD = ROW.findIndex(({ is }) => is === "guard");
 
 /** What it means to get up at this place, from the first to the last. */
 const PLACES = [
-  [
-    "Before the loader",
-    "This is a bootkit. It is up before Windows, and everybody after it only gets to see what it wants them to see.",
-  ],
+  ["Before the loader", "This is a bootkit. It is up before everybody else."],
   [
     "Before Windows",
     "Now the loader came first. But the stranger still starts before Windows, so Windows can’t rely on what it sees.",
@@ -29,7 +26,7 @@ const PLACES = [
     "One place ahead of the anti-cheat is enough. That is why the one from Valorant starts together with Windows.",
   ],
   ["Before the game", "Too late. The anti-cheat was up first and saw the stranger come in."],
-  ["Last", "Everybody else is running already, so it is seen at once."],
+  ["Last", "Everybody else is running already. Finding it now is the job of the anti-cheat."],
 ];
 
 /** Fig. 2.1: a row of programs in the order they start, and one that doesn't belong there. */
@@ -102,8 +99,7 @@ export function Queue() {
           {meaning}
         </p>
         <figcaption>
-          <b /> Real PCs start more than five programs, but the rule is the same one: whoever comes later sees only what the ones
-          before let it see.
+          <b /> A real PC starts many more programs than these five.
         </figcaption>
       </div>
     </figure>
