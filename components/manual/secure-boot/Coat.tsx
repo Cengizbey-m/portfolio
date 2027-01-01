@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fingerprint, letIn, type Look } from "@/lib/door";
+import { latestOnly } from "@/lib/latest";
 import { openBooth, stamp, type Booth } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
 import { Card } from "./Card";
@@ -33,27 +34,24 @@ function endOf({ look, listed, forged, tried }: Night) {
 
 /** Fig. 2.3: an old loader with a real card, and what it brings in under its coat. */
 export function Coat() {
-  const office = useRef<Promise<Office>>(undefined);
+  const first = useRef<Promise<Night>>(undefined);
   const [night, setNight] = useState<Night>();
+  const [only] = useState(latestOnly);
 
   useEffect(() => {
-    let gone = false;
-    office.current ??= open();
-    void office.current
-      .then((ready) => knock(ready, { listed: false, forged: false, tried: false }))
-      .then((first) => gone || setNight(first));
-    return () => {
-      gone = true;
-    };
-  }, []);
+    first.current ??= open().then((office) => knock(office, { listed: false, forged: false, tried: false }));
+    void only(first.current, setNight);
+  }, [only]);
 
   async function again(change?: Partial<Pick<Night, "listed" | "forged">>) {
     // First the coat goes in as it is, then the rest can be tried.
-    if (!night || night.tried === !change) return;
-    const next = await knock(night.office, { listed: night.listed, forged: night.forged, tried: true, ...change });
-    setNight(next);
-    if (next.look.enters) sfx.good();
-    else sfx.over();
+    const { office, listed, forged, tried } = night ?? (await first.current!);
+    if (tried === !change) return;
+    void only(knock(office, { listed, forged, tried: true, ...change }), (next) => {
+      setNight(next);
+      if (next.look.enters) sfx.good();
+      else sfx.over();
+    });
   }
 
   const { listed = false, forged = false, tried = false, look, office: ready } = night ?? {};

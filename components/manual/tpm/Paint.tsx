@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { latestOnly } from "@/lib/latest";
 import { sfx } from "@/lib/sound";
 import { TINS, mix, type Mixed } from "./tins";
 
@@ -10,11 +11,12 @@ const INK = { stroke: "#0f1b2d", strokeWidth: 5, strokeLinejoin: "round", stroke
 export function Paint({ yesterday }: { yesterday: Mixed }) {
   const [swapped, setSwapped] = useState<boolean[]>(TINS.map(() => false));
   const [today, setToday] = useState(yesterday);
+  const [only] = useState(latestOnly);
 
-  async function swap(tin: number) {
+  function swap(tin: number) {
     const next = swapped.map((is, i) => (i === tin ? !is : is));
     setSwapped(next);
-    setToday(await mix(next));
+    void only(mix(next), setToday);
     sfx.move();
   }
 

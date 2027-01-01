@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { latestOnly } from "@/lib/latest";
 import { judge, nameOf, newNumber, reply, type Answer, type Verdict } from "@/lib/question";
 import { openBooth, sealPath, type Booth } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
@@ -61,19 +62,22 @@ export function Question() {
   const booth = useRef<Promise<Booth>>(undefined);
   const [{ scene, run }, setStrip] = useState<{ scene?: Scene; run: number }>({ run: 0 });
 
-  useEffect(() => {
-    let gone = false;
-    booth.current ??= openBooth();
-    void booth.current.then((clerk) => play(EVENINGS[0], clerk)).then((scene) => gone || setStrip({ scene, run: 0 }));
-    return () => {
-      gone = true;
-    };
-  }, []);
+  const [only] = useState(latestOnly);
 
-  async function pick(evening: Evening) {
+  useEffect(() => {
+    booth.current ??= openBooth();
+    void only(
+      booth.current.then((clerk) => play(EVENINGS[0], clerk)),
+      (scene) => setStrip({ scene, run: 0 }),
+    );
+  }, [only]);
+
+  function pick(evening: Evening) {
     sfx.move();
-    const scene = await play(evening, await booth.current!);
-    setStrip((last) => ({ scene, run: last.run + 1 }));
+    void only(
+      booth.current!.then((clerk) => play(evening, clerk)),
+      (scene) => setStrip((last) => ({ scene, run: last.run + 1 })),
+    );
   }
 
   const verdict = scene?.verdict;

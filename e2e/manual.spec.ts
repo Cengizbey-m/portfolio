@@ -294,3 +294,35 @@ test("both switches of Secure Boot, by keyboard alone", async ({ page, isMobile 
   await page.keyboard.press("y");
   await expect(screen.locator("dd[data-on]")).toHaveText("On", { timeout: 10_000 });
 });
+
+/** A slow phone: the first signatures of a page take longer than the ones that somebody asks for afterwards. */
+const slowAtFirst = (page: Page, signatures: number) =>
+  page.addInitScript((slow) => {
+    const sign = crypto.subtle.sign.bind(crypto.subtle);
+    let asked = 0;
+    crypto.subtle.sign = async (...what: Parameters<SubtleCrypto["sign"]>) => {
+      if (asked++ < slow) await new Promise((done) => setTimeout(done, 900));
+      return sign(...what);
+    };
+  }, signatures);
+
+test("a click that comes before the cards are signed still counts", async ({ page }) => {
+  await slowAtFirst(page, 2);
+  await open(page, "/manual/secure-boot");
+  const door = figure(page, "bouncer");
+  await door.getByRole("button", { name: "Linux", exact: true }).click();
+  await figure(page, "coat").getByRole("button", { name: "Let it in" }).click();
+  await expect(says(page, "coat")).toContainText("in it went");
+  await page.waitForTimeout(300);
+  await expect(door.getByRole("img")).toHaveAccessibleName("Linux is let in.");
+});
+
+test("a slow first evening doesn't take the place of the one that was picked", async ({ page }) => {
+  await slowAtFirst(page, 1);
+  await open(page, "/manual/tpm");
+  const evening = figure(page, "question").getByRole("button", { name: "Old answer" });
+  await evening.click();
+  await expect(evening).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(1200);
+  await expect(evening).toHaveAttribute("aria-pressed", "true");
+});

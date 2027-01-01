@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { letIn, type Guest as AtTheDoor, type Lists, type Look } from "@/lib/door";
 import { openBooth, stamp } from "@/lib/seal";
+import { latestOnly } from "@/lib/latest";
 import { sfx } from "@/lib/sound";
 import { Bouncer, Boots } from "./Bouncer";
 import { Card } from "./Card";
@@ -45,20 +46,25 @@ export function Door() {
   const [scene, setScene] = useState<Scene>();
   const [onDuty, setOnDuty] = useState(true);
 
-  useEffect(() => {
-    let gone = false;
-    lists.current ??= hire();
-    void lists.current.then((hired) => arrive(GUESTS[0], hired)).then((first) => gone || setScene(first));
-    return () => {
-      gone = true;
-    };
-  }, []);
+  const [only] = useState(latestOnly);
 
-  async function pick(who: Who) {
-    const next = await arrive(who, await lists.current!);
-    setScene(next);
-    if (next.look.enters || !onDuty) sfx.good();
-    else sfx.over();
+  useEffect(() => {
+    lists.current ??= hire();
+    void only(
+      lists.current.then((hired) => arrive(GUESTS[0], hired)),
+      setScene,
+    );
+  }, [only]);
+
+  function pick(who: Who) {
+    void only(
+      lists.current!.then((hired) => arrive(who, hired)),
+      (next) => {
+        setScene(next);
+        if (next.look.enters || !onDuty) sfx.good();
+        else sfx.over();
+      },
+    );
   }
 
   const who = scene?.who ?? GUESTS[0];
