@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { once } from "@/lib/latest";
 import { hex } from "@/lib/question";
-import { askForKey, fits, openBooth, sealPath, stamp, type Booth, nudge } from "@/lib/seal";
+import { askForKey, fits, nudge, openBooth, sealPath, stamp } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
 import { StampingArm } from "./StampingArm";
 
@@ -14,7 +15,7 @@ const wait = (ms: number) =>
 
 /** The booth. The paper is pushed through the slot, stamped with a real signature and pushed back out. */
 export function Clerk() {
-  const booth = useRef<Promise<Booth>>(undefined);
+  const [booth] = useState(() => once(openBooth));
   const [text, setText] = useState("One seat in the ranked match, please.");
   const [seal, setSeal] = useState<Seal>();
   const [check, setCheck] = useState<Check>();
@@ -24,9 +25,8 @@ export function Clerk() {
   const latest = useRef(text);
   const [refused, setRefused] = useState(false);
 
-  useEffect(() => {
-    booth.current ??= openBooth();
-  }, []);
+  // The key takes a moment, so it is made before anybody asks.
+  useEffect(() => void booth(), [booth]);
 
   // While a new check runs, the last word stands.
   const good = check?.good;
@@ -36,12 +36,12 @@ export function Clerk() {
     setRefused(false);
     setInside(true);
     await wait(420);
-    const bytes = await stamp(await booth.current!, text);
+    const bytes = await stamp(await booth(), text);
     setClerk("stamps");
     await wait(520);
     sfx.good();
     setSeal({ bytes, picture: sealPath(bytes, 46) });
-    setCheck({ text, good: await fits(await booth.current!, text, bytes) });
+    setCheck({ text, good: await fits(await booth(), text, bytes) });
     setClerk("waits");
     setInside(false);
   }
@@ -51,14 +51,14 @@ export function Clerk() {
     setText(next);
     setRefused(false);
     if (!seal) return;
-    const good = await fits(await booth.current!, next, seal.bytes);
+    const good = await fits(await booth(), next, seal.bytes);
     setCheck((last) => (next === latest.current ? { text: next, good } : last));
   }
 
   async function beg() {
     if (inside) return;
     setClerk("refuses");
-    setRefused(await askForKey(await booth.current!).then(({ name }) => /^InvalidAccess/.test(name)));
+    setRefused(await askForKey(await booth()).then(({ name }) => /^InvalidAccess/.test(name)));
     await wait(900);
     setClerk("waits");
   }

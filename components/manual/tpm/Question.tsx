@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { latestOnly } from "@/lib/latest";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { latestOnly, once } from "@/lib/latest";
 import { judge, nameOf, newNumber, reply, type Answer, type Verdict } from "@/lib/question";
 import { openBooth, sealPath, type Booth } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
@@ -59,23 +59,23 @@ function endOf({ stamp, known, number, colour }: Verdict) {
 }
 
 export function Question() {
-  const booth = useRef<Promise<Booth>>(undefined);
+  const [booth] = useState(() => once(openBooth));
   const [{ scene, run }, setStrip] = useState<{ scene?: Scene; run: number }>({ run: 0 });
 
   const [only] = useState(latestOnly);
 
   useEffect(() => {
-    booth.current ??= openBooth();
+    if (only.asked()) return;
     void only(
-      booth.current.then((clerk) => play(EVENINGS[0], clerk)),
+      booth().then((clerk) => play(EVENINGS[0], clerk)),
       (scene) => setStrip({ scene, run: 0 }),
     );
-  }, [only]);
+  }, [only, booth]);
 
   function pick(evening: Evening) {
     sfx.move();
     void only(
-      booth.current!.then((clerk) => play(evening, clerk)),
+      booth().then((clerk) => play(evening, clerk)),
       (scene) => setStrip((last) => ({ scene, run: last.run + 1 })),
     );
   }

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { letIn, type Guest as AtTheDoor, type Lists, type Look } from "@/lib/door";
 import { openBooth, stamp } from "@/lib/seal";
-import { latestOnly } from "@/lib/latest";
+import { latestOnly, once } from "@/lib/latest";
 import { sfx } from "@/lib/sound";
 import { Bouncer, Boots } from "./Bouncer";
 import { Card } from "./Card";
@@ -42,23 +42,23 @@ function verdictOf({ who, look }: Scene, onDuty: boolean) {
 
 /** Fig. 2.2: the door, the bouncer and four guests. The cards are checked for real. */
 export function Door() {
-  const lists = useRef<Promise<Lists>>(undefined);
+  const [lists] = useState(() => once(hire));
   const [scene, setScene] = useState<Scene>();
   const [onDuty, setOnDuty] = useState(true);
 
   const [only] = useState(latestOnly);
 
   useEffect(() => {
-    lists.current ??= hire();
+    if (only.asked()) return;
     void only(
-      lists.current.then((hired) => arrive(GUESTS[0], hired)),
+      lists().then((hired) => arrive(GUESTS[0], hired)),
       setScene,
     );
-  }, [only]);
+  }, [only, lists]);
 
   function pick(who: Who) {
     void only(
-      lists.current!.then((hired) => arrive(who, hired)),
+      lists().then((hired) => arrive(who, hired)),
       (next) => {
         setScene(next);
         if (next.look.enters || !onDuty) sfx.good();

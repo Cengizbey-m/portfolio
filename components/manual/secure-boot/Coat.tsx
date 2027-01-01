@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { fingerprint, letIn, type Look } from "@/lib/door";
-import { latestOnly } from "@/lib/latest";
+import { latestOnly, once } from "@/lib/latest";
 import { openBooth, stamp, type Booth } from "@/lib/seal";
 import { sfx } from "@/lib/sound";
 import { Card } from "./Card";
@@ -21,6 +21,9 @@ async function open(): Promise<Office> {
   return { microsoft, card: await stamp(microsoft, FILE), prints: { file, forged, before } };
 }
 
+/** The evening before anybody has pressed a button. */
+const knockForTheFirstTime = async () => knock(await open(), { listed: false, forged: false, tried: false });
+
 type Night = { office: Office; look: Look; listed: boolean; forged: boolean; tried: boolean };
 
 function endOf({ look, listed, forged, tried }: Night) {
@@ -34,18 +37,17 @@ function endOf({ look, listed, forged, tried }: Night) {
 
 /** Fig. 2.3: an old loader with a real card, and what it brings in under its coat. */
 export function Coat() {
-  const first = useRef<Promise<Night>>(undefined);
+  const [first] = useState(() => once(knockForTheFirstTime));
   const [night, setNight] = useState<Night>();
   const [only] = useState(latestOnly);
 
   useEffect(() => {
-    first.current ??= open().then((office) => knock(office, { listed: false, forged: false, tried: false }));
-    void only(first.current, setNight);
-  }, [only]);
+    if (!only.asked()) void only(first(), setNight);
+  }, [only, first]);
 
   async function again(change?: Partial<Pick<Night, "listed" | "forged">>) {
     // First the coat goes in as it is, then the rest can be tried.
-    const { office, listed, forged, tried } = night ?? (await first.current!);
+    const { office, listed, forged, tried } = night ?? (await first());
     if (tried === !change) return;
     void only(knock(office, { listed, forged, tried: true, ...change }), (next) => {
       setNight(next);

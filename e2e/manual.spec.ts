@@ -326,3 +326,31 @@ test("a slow first evening doesn't take the place of the one that was picked", a
   await page.waitForTimeout(1200);
   await expect(evening).toHaveAttribute("aria-pressed", "true");
 });
+
+/** Clicks a button in the very moment React touches it, when the page is only half awake. */
+const clickAtOnce = (page: Page, css: string) =>
+  page.addInitScript((where) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+      const button = document.querySelector<HTMLButtonElement>(where);
+      if (button && Object.keys(button).some((key) => key.startsWith("__reactProps"))) button.click();
+      else port2.postMessage(0);
+    };
+    port2.postMessage(0);
+  }, css);
+
+test("the click that wakes the page up counts as well", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  await clickAtOnce(page, "#question .fm-tools button:nth-of-type(3)");
+  await page.goto("/manual/tpm");
+  await expect(figure(page, "question").getByRole("button", { name: "Old answer" })).toHaveAttribute("aria-pressed", "true");
+
+  await clickAtOnce(page, "#bouncer .fm-tools button:nth-of-type(2)");
+  await clickAtOnce(page, "#coat .fm-tools button:nth-of-type(1)");
+  await page.goto("/manual/secure-boot");
+  await expect(figure(page, "bouncer").getByRole("img")).toHaveAccessibleName("Linux is let in.");
+  await expect(says(page, "coat")).toContainText("in it went");
+  expect(errors).toEqual([]);
+});
