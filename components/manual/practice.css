@@ -73,6 +73,7 @@
 .pc-ways {
   display: grid;
   gap: 0.375rem;
+  margin-top: 1rem;
   counter-reset: way;
   line-height: 1.4;
 }

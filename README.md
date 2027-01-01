@@ -17,6 +17,7 @@ Built with Next.js (App Router), React and TypeScript, with Claude Code as a cod
 | `/` | Title screen, the shelf, experience, skills, contact |
 | `/projects`, `/projects/[slug]` | All covers, and the back of each box: pictures, facts, a case study, the version history |
 | `/arcade`, `/arcade/[game]` | Six small games for a handheld, with sound off until you ask for it |
+| `/manual`, `/manual/tpm`, `/manual/secure-boot` | The Fine Manual: what TPM 2.0 and Secure Boot do, for people who don't program |
 | `/resume` | One Letter page. `public/resume.pdf` is printed from it |
 | `/replay` | The year in code as a till receipt |
 | `/patch-notes` | What changed on this site, and in which commits |
@@ -36,6 +37,22 @@ npm run share             # the pictures that a link to a page shows
 ```
 
 Both open the drawings in Chromium, take a picture and pack it, so the site only ever serves pictures.
+
+## The manual runs the real thing
+
+`/manual` explains the switches that games ask people to flip. Every figure does in the browser what the page next to it talks
+about:
+
+| Figure | Code |
+| --- | --- |
+| The clerk signs a paper | `lib/seal.ts`, ECDSA with a key that the browser refuses to hand out |
+| The bucket of paint | `lib/mix.ts`, each program is hashed into one SHA-256 value, like a PCR in a real TPM |
+| What the game asks | `lib/question.ts`, a fresh number goes in and a signed answer comes back |
+| The bouncer | `lib/door.ts`, signatures and fingerprints against a list of names and a list of banned files |
+| The BIOS to practise in | `lib/bios.ts`, one function that says what a key does, with the menu paths of `data/boards.ts` |
+
+The texts are in `content/manual`, every chapter ends with its sources, and `e2e/manual.spec.ts` walks through it by keyboard and
+by finger.
 
 ## Where the numbers come from
 

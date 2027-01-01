@@ -3,8 +3,38 @@ import { expect, test, type Page } from "@playwright/test";
 const figure = (page: Page, id: string) => page.locator(`#${id} figure`);
 const says = (page: Page, id: string) => figure(page, id).locator(".fm-says");
 
+/** Opens a page and waits until React has picked it up. A click that comes earlier gets lost. */
+async function open(page: Page, path: string) {
+  await page.goto(path);
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector("main button, main input") ?? {}).some((key) => key.startsWith("__react")),
+  );
+}
+
+/** Moves the bar in the practice BIOS, with nothing but the keys of a real one. */
+function keys(page: Page) {
+  const screen = figure(page, "practice").getByRole("application");
+  const walk = async (key: string, bar: string, label: RegExp) => {
+    for (let i = 0; i < 14 && !label.test(await screen.locator(bar).innerText()); i++) await page.keyboard.press(key);
+    await expect(screen.locator(bar)).toHaveText(label);
+  };
+  return {
+    screen,
+    tab: (name: string) => walk("ArrowRight", ".bios-tabs [data-on]", new RegExp(`^${name}$`)),
+    open: async (label: string) => {
+      await walk("ArrowDown", ".bios-rows [data-on]", new RegExp(label));
+      await page.keyboard.press("Enter");
+    },
+    set: async (value: string) => {
+      await walk("ArrowDown", ".bios-box [data-on]", new RegExp(`^${value}$`));
+      await page.keyboard.press("Enter");
+      await expect(screen.locator(".bios-rows [data-on]")).toContainText(`[${value}]`);
+    },
+  };
+}
+
 test("the clerk signs with a real key, and the seal breaks with one letter", async ({ page }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const booth = figure(page, "clerk");
   const push = booth.getByRole("button", { name: "Push it through" });
   await push.press("Enter");
@@ -17,7 +47,7 @@ test("the clerk signs with a real key, and the seal breaks with one letter", asy
 });
 
 test("the server lets in the honest evening and nobody else", async ({ page }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const strip = figure(page, "question");
   const evenings = strip.getByRole("group", { name: "Pick an evening" }).getByRole("button");
   await expect(evenings).toHaveCount(5);
@@ -32,29 +62,19 @@ test("the server lets in the honest evening and nobody else", async ({ page }) =
 
 test("the signs lead through the practice BIOS, by keyboard alone", async ({ page, isMobile }) => {
   test.skip(isMobile, "a phone has no keys");
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   await figure(page, "before").getByRole("button", { name: "Gigabyte" }).click();
   await figure(page, "before").getByRole("button", { name: "AMD" }).click();
   await expect(figure(page, "before").locator(".signs li")).toHaveText(["Settings", "Miscellaneous", "AMD CPU fTPM", "Enabled"]);
 
-  const screen = figure(page, "practice").getByRole("application");
-  await figure(page, "practice").getByRole("button", { name: "Press the power button" }).click();
+  const { screen, ...go } = keys(page);
+  await figure(page, "practice").getByRole("button", { name: "Press the power button" }).press("Enter");
   await expect(screen).toContainText("Press Del to enter the BIOS");
   await page.keyboard.press("Delete");
-  const down = async (label: string) => {
-    for (let i = 0; i < 12 && !(await screen.locator(".bios-rows [data-on]").innerText()).includes(label); i++)
-      await page.keyboard.press("ArrowDown");
-    await expect(screen.locator(".bios-rows [data-on]")).toContainText(label);
-  };
-  for (let i = 0; i < 8 && (await screen.locator(".bios-tabs [data-on]").innerText()) !== "Settings"; i++)
-    await page.keyboard.press("ArrowRight");
-  await down("Miscellaneous");
-  await page.keyboard.press("Enter");
-  await down("AMD CPU fTPM");
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
-  await expect(screen.locator(".bios-rows [data-on]")).toContainText("[Enabled]");
+  await go.tab("Settings");
+  await go.open("Miscellaneous");
+  await go.open("AMD CPU fTPM");
+  await go.set("Enabled");
   await page.keyboard.press("F10");
   await page.keyboard.press("Shift+Y");
   await expect(screen).toContainText("The TPM is ready for use.", { timeout: 10_000 });
@@ -62,7 +82,7 @@ test("the signs lead through the practice BIOS, by keyboard alone", async ({ pag
 });
 
 test("the same walk with a finger, past the notice that ASUS shows", async ({ page, isMobile }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const signs = figure(page, "before");
   await signs.getByRole("button", { name: "ASUS" }).click();
   await signs.getByRole("button", { name: "Intel" }).click();
@@ -88,7 +108,7 @@ test("the same walk with a finger, past the notice that ASUS shows", async ({ pa
 });
 
 test("a laptop gets words to look out for instead of a way nobody knows", async ({ page }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const signs = figure(page, "before");
   await signs.getByRole("button", { name: "Another PC" }).click();
   await expect(signs.locator(".signs li").first()).toHaveText("Security, Advanced or Trusted Computing");
@@ -96,14 +116,14 @@ test("a laptop gets words to look out for instead of a way nobody knows", async 
 });
 
 test("an answer for people in a hurry can point at a page", async ({ page }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   await page.locator(".fm-hurry").getByRole("link", { name: "page 14" }).click();
   await expect(page).toHaveURL(/#before$/);
 });
 
 test("too slow for the logo: Windows starts, and nothing is broken", async ({ page }) => {
   await page.clock.install();
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const practice = figure(page, "practice");
   await practice.getByRole("button", { name: "Press the power button" }).click();
   await expect(practice.getByRole("application")).toContainText("to enter the BIOS");
@@ -113,7 +133,7 @@ test("too slow for the logo: Windows starts, and nothing is broken", async ({ pa
 });
 
 test("a dotted word opens its slip, and Escape puts it back", async ({ page }) => {
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   const word = page.locator("#paint").getByRole("button", { name: "firmware", exact: true });
   await word.press("Enter"); // Safari gives a clicked button no focus
   const slip = page.locator("#word-firmware");
@@ -124,7 +144,7 @@ test("a dotted word opens its slip, and Escape puts it back", async ({ page }) =
 });
 
 test("the words at the back can be searched", async ({ page }) => {
-  await page.goto("/manual");
+  await open(page, "/manual");
   const back = page.locator("#words");
   await expect(back.locator("dt").first()).toHaveText("2FA");
   await page.getByLabel("Find a word").fill("tpm");
@@ -139,7 +159,7 @@ test("the words at the back can be searched", async ({ page }) => {
 });
 
 test("whoever gets up first decides what the others see", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const row = figure(page, "first");
   await expect(says(page, "first")).toContainText("bootkit");
   await expect(row).toContainText("All quiet here.");
@@ -151,7 +171,7 @@ test("whoever gets up first decides what the others see", async ({ page }) => {
 });
 
 test("the bouncer checks real cards, until somebody sends the bouncer home", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const door = figure(page, "bouncer");
   const next = (name: string) => door.getByRole("button", { name, exact: true }).click();
   await next("Linux");
@@ -164,7 +184,7 @@ test("the bouncer checks real cards, until somebody sends the bouncer home", asy
 });
 
 test("a real card on an old file gets in, until the second list knows the file", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const coat = figure(page, "coat");
   const list = coat.getByRole("button", { name: "Send the new list" });
   await expect(list).toHaveAttribute("aria-disabled", "true");
@@ -177,7 +197,7 @@ test("a real card on an old file gets in, until the second list knows the file",
 });
 
 test("the names run out during 2026, and most PCs don't care", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const wall = figure(page, "names");
   await expect(says(page, "names")).toContainText("It still starts.");
   await wall.getByRole("slider").focus();
@@ -191,7 +211,7 @@ test("the names run out during 2026, and most PCs don't care", async ({ page }) 
 });
 
 test("Legacy means stop", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   await figure(page, "before").getByRole("button", { name: "Legacy" }).click();
   await expect(says(page, "before")).toContainText("Stop.");
   await figure(page, "before").getByRole("button", { name: "UEFI" }).click();
@@ -200,7 +220,7 @@ test("Legacy means stop", async ({ page }) => {
 });
 
 test("Secure Boot stays grey until the back door is shut", async ({ page, isMobile }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const practice = figure(page, "practice");
   const screen = practice.getByRole("application");
   const touch = async (label: string) => {
@@ -225,7 +245,7 @@ test("Secure Boot stays grey until the back door is shut", async ({ page, isMobi
 });
 
 test("the way to both switches is on the page before the practice BIOS is on", async ({ page }) => {
-  await page.goto("/manual/secure-boot");
+  await open(page, "/manual/secure-boot");
   const practice = figure(page, "practice");
   await practice.getByRole("button", { name: "ASUS" }).click();
   await expect(practice.locator(".pc-ways li")).toHaveText([/Launch CSM: Disabled$/, /OS Type: Windows UEFI mode$/]);
@@ -233,7 +253,7 @@ test("the way to both switches is on the page before the practice BIOS is on", a
 
 test("nothing keeps people waiting who asked for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/manual/tpm");
+  await open(page, "/manual/tpm");
   // Every rule of the page that asks for a delay, tried on an element of its own.
   const late = await page.evaluate(() => {
     const rules = (list: CSSRuleList): CSSRule[] =>
@@ -251,4 +271,26 @@ test("nothing keeps people waiting who asked for less motion", async ({ page }) 
   });
   expect(late.length).toBeGreaterThan(0);
   expect(Math.max(...late)).toBe(0);
+});
+
+test("both switches of Secure Boot, by keyboard alone", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a phone has no keys");
+  await open(page, "/manual/secure-boot");
+  const practice = figure(page, "practice");
+  const { screen, ...go } = keys(page);
+  await practice.getByRole("button", { name: "ASUS" }).press("Enter");
+  await practice.getByRole("button", { name: "Press the power button" }).press("Enter");
+  await expect(screen).toContainText("to enter the BIOS");
+  await page.keyboard.press("Delete");
+  await go.tab("Boot");
+  await go.open("CSM");
+  await go.open("Launch CSM");
+  await go.set("Disabled");
+  await page.keyboard.press("Escape");
+  await go.open("Secure Boot");
+  await go.open("OS Type");
+  await go.set("Windows UEFI mode");
+  await page.keyboard.press("F10");
+  await page.keyboard.press("y");
+  await expect(screen.locator("dd[data-on]")).toHaveText("On", { timeout: 10_000 });
 });

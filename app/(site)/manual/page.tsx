@@ -97,9 +97,9 @@ export default function ManualPage() {
                 tests.
               </p>
               <p>
-                The rule it had to pass is mine as well: nothing goes online before critics who have never seen it give it 9 out
-                of 10, as a gamer, a designer, a developer and a recruiter. The critics are Claude, too, each with a fresh memory.
-                The first version got between 6.5 and 8, and stayed in the drawer.
+                The rule is mine as well: nothing goes online below 9 out of 10. The critics are Claude, too, each with a fresh
+                memory, and they look at it as a gamer, a designer, a developer and a recruiter. The first version got between 6.5
+                and 8, the second between 7 and 8.5, and both stayed in the drawer.
               </p>
               <p className="fm-foot">
                 <b>
