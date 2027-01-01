@@ -322,7 +322,7 @@ test("a small phone shows every name and every fingerprint in one piece", async 
   expect(Math.max(...lines)).toBe(1);
   // The tabs along the top edge are all there, too.
   const tabs = page.locator(".fm-tabs a");
-  await expect(tabs.last()).toBeInViewport({ ratio: 1 });
+  await expect(tabs.last()).toBeInViewport({ ratio: 0.98 }); // Safari cuts a fraction of a pixel off the bottom
 });
 
 test("both switches of Secure Boot, by keyboard alone", async ({ page, isMobile }) => {
