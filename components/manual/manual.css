@@ -568,6 +568,7 @@
 }
 @media (max-width: 479px) {
   .fm-tabs ul {
+    padding-inline: 1.5rem;
     overflow-x: auto;
     scrollbar-width: none;
   }

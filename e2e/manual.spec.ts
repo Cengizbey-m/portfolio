@@ -309,15 +309,15 @@ test("a small phone shows every name and every fingerprint in one piece", async 
       }),
     );
   expect(Math.max(...over)).toBeLessThanOrEqual(0);
-  const lines = await figure(page, "coat")
-    .locator(".coat-print code, .coat-list li")
-    .evaluateAll((prints) =>
-      prints.map((print) => {
-        const range = document.createRange();
-        range.selectNodeContents(print);
-        return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
-      }),
-    );
+  const prints = figure(page, "coat").locator(".coat-print code, .coat-list li");
+  await expect(prints.filter({ hasText: /^[0-9A-F ]+$/ })).toHaveCount(2); // a slow browser is still counting
+  const lines = await prints.evaluateAll((prints) =>
+    prints.map((print) => {
+      const range = document.createRange();
+      range.selectNodeContents(print);
+      return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
   expect(lines.length).toBeGreaterThan(1);
   expect(Math.max(...lines)).toBe(1);
   // The tabs along the top edge are all there, too.
