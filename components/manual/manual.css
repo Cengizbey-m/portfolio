@@ -119,6 +119,9 @@
   padding-left: 2.75rem;
   counter-increment: step;
 }
+.fm-words > ol > li > p + p {
+  margin-top: 0.625rem;
+}
 .fm-words > ol > li::before {
   content: counter(step);
   position: absolute;
