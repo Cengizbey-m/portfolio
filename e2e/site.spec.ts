@@ -155,3 +155,15 @@ test("the PDF was printed from the resume that is on the page", async ({ page, r
   expect(pdf.headers()["content-type"]).toBe("application/pdf");
   await expect(link).toHaveAttribute("download", "Muhammed-Cengiz-Full-Stack-Developer.pdf");
 });
+
+for (const refuses of [true, false])
+  test(`contact: the copy button shows the address when the browser ${refuses ? "refuses" : "has no clipboard"}`, async ({ page }) => {
+    await page.addInitScript((refuses) => {
+      const value = refuses ? { writeText: () => Promise.reject(new Error("no")) } : undefined;
+      Object.defineProperty(navigator, "clipboard", { value, configurable: true });
+    }, refuses);
+    await page.goto("/contact");
+    const copy = page.getByRole("main").getByRole("button", { name: "Copy the address" });
+    await copy.click();
+    await expect(page.getByRole("main").getByRole("button", { name: /@/ })).toBeVisible();
+  });
